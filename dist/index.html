@@ -21,7 +21,7 @@
     .shell{width:min(var(--max),calc(100% - 40px));margin:auto;position:relative}
     nav{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(145,169,161,.2)}
     .brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.02em}
-    .brand-mark{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--acid);font:500 .78rem var(--mono);box-shadow:inset 0 0 0 1px rgba(154,247,219,.04)}
+    .brand-logo{width:38px;height:38px;display:block;object-fit:contain;filter:drop-shadow(0 0 12px rgba(154,247,219,.16))}
     .nav-links{display:flex;align-items:center;gap:26px;color:var(--muted);font-size:.9rem}
     .nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
     .nav-cta,.button{border:1px solid var(--line);border-radius:999px;padding:10px 17px;background:rgba(16,35,31,.72);transition:.2s ease}
@@ -42,7 +42,7 @@
     .signal:after{width:310px;height:310px;animation-direction:reverse;animation-duration:19s;border-style:dashed}
     @keyframes spin{to{transform:rotate(1turn)}}
     .signal-core{width:222px;height:222px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 36% 30%,#1c4137,var(--panel) 62%);border:1px solid #477d6e;box-shadow:0 0 70px rgba(154,247,219,.12);z-index:2}
-    .signal-core strong{font-size:2.25rem;line-height:1;letter-spacing:-.05em}.signal-core span{display:block;margin-top:12px;color:var(--muted);font:400 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .signal-core img{display:block;width:132px;height:132px;margin:auto;object-fit:contain;filter:drop-shadow(0 0 22px rgba(154,247,219,.2))}.signal-core span{display:block;margin-top:8px;color:var(--muted);font:400 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
     .orbit{position:absolute;z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0a1714;color:#c8d8d3;font:400 .7rem var(--mono)}
     .o1{top:25px;right:80px}.o2{right:4px;top:210px}.o3{right:70px;bottom:25px}.o4{left:8px;bottom:120px}.o5{left:16px;top:95px}
     .divider{border-top:1px solid rgba(145,169,161,.22)}
@@ -79,7 +79,7 @@
 <body>
   <header class="shell">
     <nav aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="ESRA home"><span class="brand-mark">E/8</span><span>ESRA</span></a>
+      <a class="brand" href="#top" aria-label="ESRA home"><img class="brand-logo" src="https://raw.githubusercontent.com/rrpauls/esra-agents/main/assets/logo-inverse.svg" alt="" width="38" height="38"><span>ESRA</span></a>
       <div class="nav-links"><a href="#architecture">Architecture</a><a href="#cycle">Cycle</a><a href="#evidence">Evidence</a><a class="nav-cta" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">View on GitHub</a></div>
     </nav>
   </header>
@@ -94,7 +94,7 @@
         <p class="micro">OPEN SPECIFICATION · APACHE-2.0 · ESRA 1.2</p>
       </div>
       <div class="signal" aria-label="ESRA system model">
-        <div class="signal-core"><div><strong>ESRA</strong><span>evidence before evolution</span></div></div>
+        <div class="signal-core"><div><img src="https://raw.githubusercontent.com/rrpauls/esra-agents/main/assets/logo-inverse.svg" alt="ESRA Agents logo" width="132" height="132" decoding="async"><span>evidence before evolution</span></div></div>
         <span class="orbit o1">observe</span><span class="orbit o2">align</span><span class="orbit o3">experiment</span><span class="orbit o4">verify</span><span class="orbit o5">learn</span>
       </div>
     </section>
