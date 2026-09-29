@@ -43,7 +43,7 @@
     .signal:after{width:310px;height:310px;animation-direction:reverse;animation-duration:19s;border-style:dashed}
     @keyframes spin{to{transform:rotate(1turn)}}
     .signal-core{width:222px;height:222px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 36% 30%,#1c4137,var(--panel) 62%);border:1px solid #477d6e;box-shadow:0 0 70px rgba(154,247,219,.12);z-index:2}
-    .signal-core img{display:block;width:156px;height:156px;margin:auto;object-fit:contain;opacity:.56;filter:invert(1) grayscale(1) brightness(1.35) drop-shadow(0 0 22px rgba(154,247,219,.2))}
+    .signal-core img{display:block;width:156px;height:156px;margin:auto;object-fit:contain}
     .orbit{position:absolute;z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0a1714;color:#c8d8d3;font:400 .7rem var(--mono)}
     .o1{top:25px;right:80px}.o2{right:4px;top:210px}.o3{right:70px;bottom:25px}.o4{left:8px;bottom:120px}.o5{left:16px;top:95px}
     .divider{border-top:1px solid rgba(145,169,161,.22)}
@@ -95,7 +95,7 @@
         <p class="micro">OPEN SPECIFICATION · APACHE-2.0</p>
       </div>
       <div class="signal" aria-label="ESRA system model">
-        <div class="signal-core"><img src="assets/logo-wireframe.svg" alt="ESRA wireframe logo" width="156" height="156" decoding="async"></div>
+        <div class="signal-core"><img src="assets/logo-wireframe-inverse-sign.svg" alt="ESRA inverse wireframe logo" width="156" height="156" decoding="async"></div>
         <span class="orbit o1">observe</span><span class="orbit o2">align</span><span class="orbit o3">experiment</span><span class="orbit o4">verify</span><span class="orbit o5">learn</span>
       </div>
     </section>
