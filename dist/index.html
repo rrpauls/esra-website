@@ -26,6 +26,7 @@
     .nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
     .nav-cta,.button{border:1px solid var(--line);border-radius:999px;padding:10px 17px;background:rgba(16,35,31,.72);transition:.2s ease}
     .nav-cta:hover,.nav-cta:focus-visible,.button:hover,.button:focus-visible{border-color:var(--acid);transform:translateY(-1px)}
+    .github-link{display:inline-flex;align-items:center;gap:8px}.github-link svg{width:18px;height:18px;flex:none;fill:currentColor}
     .hero{min-height:690px;display:grid;grid-template-columns:1.06fr .94fr;gap:70px;align-items:center;padding:78px 0 94px}
     .eyebrow,.section-kicker,.label{font:500 .76rem/1.3 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--acid)}
     h1{margin:20px 0 26px;font-size:clamp(3.6rem,8.4vw,7.7rem);line-height:.88;letter-spacing:-.075em;max-width:780px}
@@ -42,7 +43,7 @@
     .signal:after{width:310px;height:310px;animation-direction:reverse;animation-duration:19s;border-style:dashed}
     @keyframes spin{to{transform:rotate(1turn)}}
     .signal-core{width:222px;height:222px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 36% 30%,#1c4137,var(--panel) 62%);border:1px solid #477d6e;box-shadow:0 0 70px rgba(154,247,219,.12);z-index:2}
-    .signal-core img{display:block;width:132px;height:132px;margin:auto;object-fit:contain;filter:drop-shadow(0 0 22px rgba(154,247,219,.2))}.signal-core span{display:block;margin-top:8px;color:var(--muted);font:400 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .signal-core img{display:block;width:156px;height:156px;margin:auto;object-fit:contain;opacity:.56;filter:invert(1) grayscale(1) brightness(1.35) drop-shadow(0 0 22px rgba(154,247,219,.2))}
     .orbit{position:absolute;z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0a1714;color:#c8d8d3;font:400 .7rem var(--mono)}
     .o1{top:25px;right:80px}.o2{right:4px;top:210px}.o3{right:70px;bottom:25px}.o4{left:8px;bottom:120px}.o5{left:16px;top:95px}
     .divider{border-top:1px solid rgba(145,169,161,.22)}
@@ -79,8 +80,8 @@
 <body>
   <header class="shell">
     <nav aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="ESRA home"><img class="brand-logo" src="https://raw.githubusercontent.com/rrpauls/esra-agents/main/assets/logo-inverse.svg" alt="" width="38" height="38"><span>ESRA</span></a>
-      <div class="nav-links"><a href="#architecture">Architecture</a><a href="#cycle">Cycle</a><a href="#evidence">Evidence</a><a class="nav-cta" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">View on GitHub</a></div>
+      <a class="brand" href="#top" aria-label="ESRA home"><img class="brand-logo" src="assets/logo-sign.svg" alt="" width="38" height="38"><span>ESRA</span></a>
+      <div class="nav-links"><a href="#architecture">Architecture</a><a href="#cycle">Cycle</a><a href="#evidence">Evidence</a><a class="nav-cta github-link" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.28 5.68.42.36.79 1.06.79 2.14v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg><span>View on GitHub</span></a></div>
     </nav>
   </header>
 
@@ -91,10 +92,10 @@
         <h1>Improve the <span>improvement.</span></h1>
         <p class="lede">ESRA turns agent self-improvement from an assumption into a bounded, observable process. ESRA Agents makes that process portable across AI hosts—without giving autonomy a blank cheque.</p>
         <div class="hero-actions"><a class="button primary" href="#cycle">Explore the cycle</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Get ESRA Agents</a></div>
-        <p class="micro">OPEN SPECIFICATION · APACHE-2.0 · ESRA 1.2</p>
+        <p class="micro">OPEN SPECIFICATION · APACHE-2.0</p>
       </div>
       <div class="signal" aria-label="ESRA system model">
-        <div class="signal-core"><div><img src="https://raw.githubusercontent.com/rrpauls/esra-agents/main/assets/logo-inverse.svg" alt="ESRA Agents logo" width="132" height="132" decoding="async"><span>evidence before evolution</span></div></div>
+        <div class="signal-core"><img src="assets/logo-wireframe.svg" alt="ESRA wireframe logo" width="156" height="156" decoding="async"></div>
         <span class="orbit o1">observe</span><span class="orbit o2">align</span><span class="orbit o3">experiment</span><span class="orbit o4">verify</span><span class="orbit o5">learn</span>
       </div>
     </section>
@@ -134,11 +135,11 @@
       <div class="shell proof reveal">
         <div><div class="section-kicker">Current evidence</div><h2>Built to separate “works” from “proven.”</h2><p>ESRA’s status language stays intentionally precise. Package checks, conformance, and isolated host tests are useful evidence; none of them silently become a universal production claim.</p><div class="boundary">Native host maturity remains evidence-gated. Stable autonomous capability requires the shared host gate and a seven-day soak.</div></div>
         <div class="status-list" aria-label="Current ESRA status">
-          <div class="status-row"><span>ESRA specification</span><span class="chip">1.2 · verified</span></div>
+          <div class="status-row"><span>ESRA specification</span><span class="chip">verified</span></div>
           <div class="status-row"><span>Portable core and evidence export</span><span class="chip">verified</span></div>
           <div class="status-row"><span>Guarded skill promotion</span><span class="chip">verified locally</span></div>
-          <div class="status-row"><span>OpenClaw native adapter</span><span class="chip open">v0.2.2 · prerelease</span></div>
-          <div class="status-row"><span>Hermes and Antigravity packages</span><span class="chip open">v0.3.0 · gated</span></div>
+          <div class="status-row"><span>OpenClaw native adapter</span><span class="chip open">prerelease</span></div>
+          <div class="status-row"><span>Hermes and Antigravity packages</span><span class="chip open">gated</span></div>
           <div class="status-row"><span>ChatGPT / Codex portable skills</span><span class="chip">available</span></div>
         </div>
       </div>
