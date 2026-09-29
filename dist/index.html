@@ -41,17 +41,18 @@
     .button.primary{background:var(--acid);border-color:var(--acid);color:#07110f}
     .button.primary:hover,.button.primary:focus-visible{background:#c3ffed}
     .micro{margin-top:24px;color:var(--muted);font:400 .78rem/1.6 var(--mono)}
-    .signal{--orbit-outer:min(330px,43%);--orbit-middle:calc(var(--orbit-outer)*.742);--orbit-inner:calc(var(--orbit-outer)*.5);position:relative;width:100%;max-width:768px;aspect-ratio:1;min-height:0;display:grid;place-items:center;justify-self:center}
-    .signal:before,.signal:after{content:'';position:absolute;border:1px solid var(--line);border-radius:50%;animation:spin 28s linear infinite}
+    .signal{--orbit-outer:min(330px,43%);--orbit-middle:calc(var(--orbit-outer)*.742);--orbit-inner:calc(var(--orbit-outer)*.5);--period-outer:38s;--period-middle:22s;position:relative;width:100%;max-width:768px;aspect-ratio:1;min-height:0;display:grid;place-items:center;justify-self:center}
+    .signal:before,.signal:after{content:'';position:absolute;border:1px solid var(--line);border-radius:50%}
     .signal:before{width:calc(var(--orbit-outer)*2);height:calc(var(--orbit-outer)*2)}
-    .signal:after{width:calc(var(--orbit-middle)*2);height:calc(var(--orbit-middle)*2);animation-direction:reverse;animation-duration:19s;border-style:dashed}
-    @keyframes spin{to{transform:rotate(1turn)}}
+    .signal:after{width:calc(var(--orbit-middle)*2);height:calc(var(--orbit-middle)*2);border-style:dashed}
     .signal-core{width:calc(var(--orbit-inner)*2);height:calc(var(--orbit-inner)*2);border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 36% 30%,#1c4137,var(--panel) 62%);border:1px solid #477d6e;box-shadow:0 0 70px rgba(154,247,219,.12);z-index:2}
     .svg-effects{position:absolute;width:0;height:0;overflow:hidden}
     .signal-core img{display:block;width:156px;height:156px;margin:auto;object-fit:contain;filter:url(#hero-logo-tone)}
     @property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
-    .orbit{--theta:calc(var(--start) + var(--spin));position:absolute;left:calc(50% + cos(var(--theta))*var(--radius));top:calc(50% + sin(var(--theta))*var(--radius));z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0a1714;color:#c8d8d3;font:400 .7rem var(--mono);transform:translate(-50%,-50%);animation:orbit-labels 120s linear infinite;will-change:left,top}
-    .o1{--start:270deg;--radius:var(--orbit-outer)}.o2{--start:342deg;--radius:var(--orbit-middle)}.o3{--start:54deg;--radius:var(--orbit-outer)}.o4{--start:126deg;--radius:var(--orbit-inner)}.o5{--start:198deg;--radius:var(--orbit-middle)}
+    .orbit{--theta:calc(var(--start) + var(--spin));position:absolute;left:calc(50% + cos(var(--theta))*var(--radius));top:calc(50% + sin(var(--theta))*var(--radius));z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0a1714;color:#c8d8d3;font:400 .7rem var(--mono);transform:translate(-50%,-50%);animation:orbit-labels var(--period) linear infinite;will-change:left,top}
+    .orbit.outer{--radius:var(--orbit-outer);--period:var(--period-outer)}
+    .orbit.middle{--radius:var(--orbit-middle);--period:var(--period-middle)}
+    .o1{--start:270deg}.o2{--start:315deg}.o3{--start:0deg}.o4{--start:45deg}.o5{--start:90deg}.o6{--start:135deg}.o7{--start:180deg}.o8{--start:225deg}
     @keyframes orbit-labels{to{--spin:360deg}}
     .divider{border-top:1px solid rgba(145,169,161,.22)}
     section{padding:105px 0}
@@ -118,7 +119,7 @@
       </div>
       <div class="signal" aria-label="ESRA system model">
         <div class="signal-core"><img src="assets/logo-wireframe-inverse-sign.svg" alt="ESRA wireframe logo" width="156" height="156" decoding="async"></div>
-        <span class="orbit o1">observe</span><span class="orbit o2">align</span><span class="orbit o3">experiment</span><span class="orbit o4">verify</span><span class="orbit o5">learn</span>
+        <span class="orbit outer o1">observe</span><span class="orbit middle o2">trigger</span><span class="orbit outer o3">propose</span><span class="orbit middle o4">align</span><span class="orbit outer o5">experiment</span><span class="orbit middle o6">evaluate</span><span class="orbit outer o7">promote</span><span class="orbit middle o8">learn</span>
       </div>
     </section>
 
