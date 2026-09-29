@@ -9,7 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307110f'/%3E%3Cpath d='M15 20h34M15 32h25M15 44h34' stroke='%23ff7a45' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='4' fill='%239af7db'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
     :root{--ink:#effaf6;--muted:#91a9a1;--bg:#07110f;--panel:#0d1b18;--panel-2:#10231f;--line:#24433a;--acid:#9af7db;--ember:#ff7a45;--gold:#ffd166;--max:1180px;--sans:'Manrope',sans-serif;--mono:'DM Mono',monospace}
     *{box-sizing:border-box}
@@ -43,7 +47,8 @@
     .signal:after{width:310px;height:310px;animation-direction:reverse;animation-duration:19s;border-style:dashed}
     @keyframes spin{to{transform:rotate(1turn)}}
     .signal-core{width:222px;height:222px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 36% 30%,#1c4137,var(--panel) 62%);border:1px solid #477d6e;box-shadow:0 0 70px rgba(154,247,219,.12);z-index:2}
-    .signal-core img{display:block;width:156px;height:156px;margin:auto;object-fit:contain}
+    .svg-effects{position:absolute;width:0;height:0;overflow:hidden}
+    .signal-core img{display:block;width:156px;height:156px;margin:auto;object-fit:contain;filter:url(#hero-logo-tone)}
     .orbit{position:absolute;z-index:3;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0a1714;color:#c8d8d3;font:400 .7rem var(--mono)}
     .o1{top:25px;right:80px}.o2{right:4px;top:210px}.o3{right:70px;bottom:25px}.o4{left:8px;bottom:120px}.o5{left:16px;top:95px}
     .divider{border-top:1px solid rgba(145,169,161,.22)}
@@ -78,6 +83,21 @@
   </style>
 </head>
 <body>
+  <svg class="svg-effects" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="hero-logo-tone" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB">
+        <feFlood flood-color="#24433a" result="tone"/>
+        <feComposite in="tone" in2="SourceAlpha" operator="in" result="mark"/>
+        <feGaussianBlur in="mark" stdDeviation="3" result="glow-near"/>
+        <feGaussianBlur in="mark" stdDeviation="9" result="glow-far"/>
+        <feMerge>
+          <feMergeNode in="glow-far"/>
+          <feMergeNode in="glow-near"/>
+          <feMergeNode in="mark"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
   <header class="shell">
     <nav aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="ESRA home"><img class="brand-logo" src="assets/logo-sign.svg" alt="" width="38" height="38"><span>ESRA</span></a>
@@ -95,7 +115,7 @@
         <p class="micro">OPEN SPECIFICATION · APACHE-2.0</p>
       </div>
       <div class="signal" aria-label="ESRA system model">
-        <div class="signal-core"><img src="assets/logo-wireframe-inverse-sign.svg" alt="ESRA inverse wireframe logo" width="156" height="156" decoding="async"></div>
+        <div class="signal-core"><img src="assets/logo-wireframe-inverse-sign.svg" alt="ESRA wireframe logo" width="156" height="156" decoding="async"></div>
         <span class="orbit o1">observe</span><span class="orbit o2">align</span><span class="orbit o3">experiment</span><span class="orbit o4">verify</span><span class="orbit o5">learn</span>
       </div>
     </section>
