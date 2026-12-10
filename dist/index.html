@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ESRA · Reliable evolution for AI agents</title>
-  <meta name="description" content="ESRA is an open architecture for bounded, evidence-driven improvement in AI agents. ESRA Agents is its canonical cross-host implementation.">
+  <title>ESRA · Structured improvement for AI agents</title>
+  <meta name="description" content="ESRA is an open architecture for testing improvements in AI-assisted workflows and agents. ESRA Agents provides portable skills and runtime tools.">
   <meta name="theme-color" content="#07110f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,9 +112,9 @@
     <section class="hero shell">
       <div class="reveal">
         <div class="eyebrow">Evolutionary Self-Recursive Architecture</div>
-        <h1>Improve the <span>improvement.</span></h1>
-        <p class="lede">ESRA turns agent self-improvement from an assumption into a bounded, observable process. ESRA Agents makes that process portable across AI hosts—without giving autonomy a blank cheque.</p>
-        <div class="hero-actions"><a class="button primary" href="#cycle">Explore the cycle</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Get ESRA Agents</a></div>
+        <h1>Make improvement <span>testable.</span></h1>
+        <p class="lede">ESRA is an open framework for improving how people and AI agents work together. It provides a structured way to identify problems, test changes, and decide what to keep. ESRA Agents implements this approach for selected AI environments.</p>
+        <div class="hero-actions"><a class="button primary" href="#cycle">Explore the cycle</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Explore ESRA Agents</a></div>
         <p class="micro">OPEN SPECIFICATION · APACHE-2.0</p>
       </div>
       <div class="signal" aria-label="ESRA system model">
@@ -125,51 +125,51 @@
 
     <section id="architecture" class="divider">
       <div class="shell reveal">
-        <div class="section-head"><div class="section-kicker">Two layers, one contract</div><div><h2>A specification and the implementation that proves it.</h2><p>The boundary is deliberate: ESRA defines what reliable evolution means. ESRA Agents implements the portable skills, runtime behavior, evidence records, and thin host adapters.</p></div></div>
+        <div class="section-head"><div class="section-kicker">Two layers, one contract</div><div><h2>An open specification and its reference implementation.</h2><p>ESRA defines the improvement process and its constraints. ESRA Agents implements portable skills, runtime tools, evidence records, and host-specific adapters. Implementation and validation are separate from demonstrating effectiveness in practice.</p></div></div>
         <div class="duo">
-          <article class="card"><div class="card-number">01</div><h3>ESRA</h3><p>The runtime-neutral architecture: contracts, schemas, benchmarks, safety boundaries, and the protocol for one auditable improvement cycle.</p><a href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">Read the specification</a></article>
-          <article class="card"><div class="card-number">02</div><h3>ESRA Agents</h3><p>The canonical cross-host implementation: five selective skills, a dependency-free runtime, guarded promotion, export, and adapters that stay thin by design.</p><a href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Explore the implementation</a></article>
+          <article class="card"><div class="card-number">01</div><h3>ESRA</h3><p>The runtime-neutral architecture: data contracts, conformance tests, safety boundaries, and a protocol for structured improvement cycles.</p><a href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">Read the specification</a></article>
+          <article class="card"><div class="card-number">02</div><h3>ESRA Agents</h3><p>The canonical cross-host implementation: selectively invoked skills, a shared runtime, evidence export, and controlled promotion tools. Capabilities depend on the host.</p><a href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Explore the implementation</a></article>
         </div>
       </div>
     </section>
 
     <section id="cycle" class="divider">
       <div class="shell cycle-wrap reveal">
-        <div class="cycle-copy"><div class="section-kicker">The bounded loop</div><h2>One cycle. Eight disciplined moves.</h2><p>Select a stage to see how ESRA moves from observation to learning while preserving intent, evidence, and rollback.</p><div class="stage-list" role="list" aria-label="ESRA cycle stages"></div></div>
+        <div class="cycle-copy"><div class="section-kicker">The bounded loop</div><h2>One cycle. Eight stages.</h2><p>Select a stage to see how the protocol connects observation, testing, decisions, and learning. Not every task requires a full cycle.</p><div class="stage-list" role="list" aria-label="ESRA cycle stages"></div></div>
         <div class="terminal" aria-live="polite"><div class="terminal-top"><i></i><i></i><i></i></div><div class="terminal-body"><div class="term-path">cycle://esra/1.2</div><div class="term-index" id="termIndex">STAGE 01 / 08</div><h3 id="termTitle">Observe</h3><p class="term-text" id="termText">Capture a concrete signal: a failure, anomaly, recurring friction, or opportunity. Record what happened without inventing an explanation.</p><div class="term-gate"><span>OUTPUT <strong id="termOutput">evidence record</strong></span><span>CONTROL <strong id="termControl">no mutation</strong></span></div></div></div>
       </div>
     </section>
 
     <section class="divider">
       <div class="shell reveal">
-        <div class="section-head"><div class="section-kicker">Design discipline</div><div><h2>Autonomy that earns its next step.</h2><p>Routine work bypasses ESRA. Significant improvement moves through explicit gates, and protected surfaces remain under human control.</p></div></div>
+        <div class="section-head"><div class="section-kicker">Design discipline</div><div><h2>Improvement within defined boundaries.</h2><p>Routine work can proceed without a full review. Significant changes are subject to explicit checks, and changes to protected surfaces require human approval.</p></div></div>
         <div class="principles">
-          <article class="principle"><b>01</b><h3>Selective, not constant</h3><p>Use ESRA when the stakes or learning value justify a cycle—not as ceremony around ordinary work.</p></article>
-          <article class="principle"><b>02</b><h3>Evidence before promotion</h3><p>Proposals are tested against a declared hypothesis, evaluation method, and success threshold.</p></article>
-          <article class="principle"><b>03</b><h3>Exact revision control</h3><p>Only the revision that was evaluated can be authorized for guarded local promotion.</p></article>
-          <article class="principle"><b>04</b><h3>Privacy by construction</h3><p>Persist allowlisted metadata and hashes—not prompts, transcripts, tool payloads, secrets, or raw run IDs.</p></article>
+          <article class="principle"><b>01</b><h3>Selective, not constant</h3><p>Use a focused skill or a full cycle when the expected learning value justifies the effort.</p></article>
+          <article class="principle"><b>02</b><h3>Evidence before promotion</h3><p>Test proposals against a stated hypothesis, comparison baseline, evaluation method, and success threshold.</p></article>
+          <article class="principle"><b>03</b><h3>Exact revision control</h3><p>In guarded autonomous mode, authorization is bound to the exact evaluated revision.</p></article>
+          <article class="principle"><b>04</b><h3>Limited evidence retention</h3><p>Lifecycle hooks are designed to retain allowlisted metadata and hashes rather than prompts, transcripts, tool payloads, secrets, or raw run IDs.</p></article>
           <article class="principle"><b>05</b><h3>Thin host adapters</h3><p>Portable contracts stay neutral while lifecycle events, permissions, and paths remain host-specific.</p></article>
-          <article class="principle"><b>06</b><h3>Rollback is part of learning</h3><p>Canary rollout and recovery evidence are first-class parts of the improvement record.</p></article>
+          <article class="principle"><b>06</b><h3>Rollback is part of learning</h3><p>Where supported, monitor local changes and use canary rollout and rollback to respond to regressions.</p></article>
         </div>
       </div>
     </section>
 
     <section id="evidence" class="divider">
       <div class="shell proof reveal">
-        <div><div class="section-kicker">Current evidence</div><h2>Built to separate “works” from “proven.”</h2><p>ESRA’s status language stays intentionally precise. Package checks, conformance, and isolated host tests are useful evidence; none of them silently become a universal production claim.</p><div class="boundary">Native host maturity remains evidence-gated. Stable autonomous capability requires the shared host gate and a seven-day soak.</div></div>
+        <div><div class="section-kicker">Current evidence</div><h2>Implementation status and evidence.</h2><p>ESRA is under active development. Package validation, conformance checks, and isolated host tests provide limited implementation evidence. They do not establish general gains in quality, speed, or cost, nor autonomous model learning.</p><div class="boundary">Live integration varies by host. Stable autonomous operation still requires the <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/AUTONOMOUS_HOST_GATE.md" target="_blank" rel="noreferrer">host gate</a> and a seven-day soak. See <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/INSTALLATION-VERIFICATION.md" target="_blank" rel="noreferrer">installation evidence</a> for scope and remaining checks.</div></div>
         <div class="status-list" aria-label="Current ESRA status">
-          <div class="status-row"><span>ESRA specification</span><span class="chip">verified</span></div>
-          <div class="status-row"><span>Portable core and evidence export</span><span class="chip">verified</span></div>
-          <div class="status-row"><span>Guarded skill promotion</span><span class="chip">verified locally</span></div>
-          <div class="status-row"><span>OpenClaw native adapter</span><span class="chip open">prerelease</span></div>
-          <div class="status-row"><span>Hermes and Antigravity packages</span><span class="chip open">gated</span></div>
-          <div class="status-row"><span>ChatGPT / Codex portable skills</span><span class="chip">available</span></div>
+          <div class="status-row"><span>ESRA specification 1.2</span><span class="chip">published</span></div>
+          <div class="status-row"><span>Portable core and evidence export</span><span class="chip">implemented</span></div>
+          <div class="status-row"><span>Guarded skill promotion</span><span class="chip">isolated tests</span></div>
+          <div class="status-row"><span>Latest tagged release: v0.3.0</span><span class="chip open">prerelease</span></div>
+          <div class="status-row"><span>Development branch: 0.4.1</span><span class="chip open">unreleased</span></div>
+          <div class="status-row"><span>Live host validation</span><span class="chip open">incomplete</span></div>
         </div>
       </div>
     </section>
 
     <section class="cta divider">
-      <div class="shell"><div class="cta-box reveal"><div><div class="section-kicker">Start with the contract</div><h2>Make improvement inspectable.</h2></div><div class="cta-copy"><p>Read the architecture, choose a host, and verify every claim at the boundary where it is supposed to hold.</p><div class="hero-actions"><a class="button primary" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">Open ESRA</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Open ESRA Agents</a></div></div></div></div>
+      <div class="shell"><div class="cta-box reveal"><div><div class="section-kicker">Start with the contract</div><h2>Make improvement inspectable.</h2></div><div class="cta-copy"><p>Read the specification, check the installation requirements for your host, and try a small comparative experiment before adopting a change.</p><div class="hero-actions"><a class="button primary" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">Open ESRA</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Open ESRA Agents</a></div></div></div></div>
     </section>
   </main>
 
@@ -178,13 +178,13 @@
   <script>
     const stages=[
       {title:'Observe',text:'Capture a concrete signal: a failure, anomaly, recurring friction, or opportunity. Record what happened without inventing an explanation.',output:'evidence record',control:'no mutation'},
-      {title:'Trigger',text:'Decide whether the signal warrants a full ESRA cycle. Routine work exits here; recursion guards prevent a cycle from spawning itself.',output:'trigger decision',control:'bounded entry'},
+      {title:'Trigger',text:'Decide whether the signal warrants a full cycle. Routine work can exit here; the protocol requires guards against recursive re-entry.',output:'trigger decision',control:'bounded entry'},
       {title:'Propose',text:'State one specific improvement hypothesis, the intended benefit, the affected surface, and the conditions under which it should be rejected.',output:'candidate revision',control:'one hypothesis'},
       {title:'Align',text:'Check the proposal against user intent, values, safety boundaries, scope, privacy rules, and protected surfaces before any experiment begins.',output:'alignment record',control:'human boundary'},
       {title:'Experiment',text:'Run the smallest reversible test that can distinguish the proposal from the current behavior. Keep the change isolated and measurable.',output:'experiment card',control:'safe sandbox'},
       {title:'Evaluate',text:'Use declared criteria, replay, or blind evaluation. Separate observed results from interpretation and keep failure evidence.',output:'evaluation receipt',control:'evidence gate'},
-      {title:'Promote',text:'Authorize only the exact evaluated revision with a one-time token. Use a canary when host-native mutation is available.',output:'promotion token',control:'exact revision'},
-      {title:'Learn',text:'Retain the compact lesson, monitor the canary, and roll back on regression. The cycle closes with evidence, not confidence theater.',output:'audit trail',control:'canary + rollback'}
+      {title:'Promote',text:'Decide whether the evaluated change should be adopted. Actual changes require the applicable authorization and host controls; guarded local promotion uses revision-bound tokens.',output:'promotion decision',control:'authorization'},
+      {title:'Learn',text:'Record the lesson and its limitations. Where a change was applied, monitor the outcome and roll it back if needed.',output:'audit trail',control:'monitor + recover'}
     ];
     const list=document.querySelector('.stage-list');
     stages.forEach((stage,index)=>{const button=document.createElement('button');button.className='stage'+(index===0?' active':'');button.type='button';button.textContent=String(index+1).padStart(2,'0')+'  '+stage.title;button.addEventListener('click',()=>{document.querySelectorAll('.stage').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.querySelector('#termIndex').textContent='STAGE '+String(index+1).padStart(2,'0')+' / 08';document.querySelector('#termTitle').textContent=stage.title;document.querySelector('#termText').textContent=stage.text;document.querySelector('#termOutput').textContent=stage.output;document.querySelector('#termControl').textContent=stage.control;});list.appendChild(button)});
