@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ESRA · Framework Assessment</title><meta name="description" content="An illustrative host-readiness self-assessment for ESRA."><meta name="theme-color" content="#fdf9f0"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="broadsheet.css"></head>
+<body><header class="shell"><div class="dateline"><span>Open specification · Apache-2.0</span><span>Assessment://ESRA/1.2</span><span>Host readiness check</span></div><nav aria-label="Primary navigation"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-sign.svg" alt="" width="42" height="42"><span><span class="brand-name">ESRA</span><small>Evolutionary Self-Recursive Architecture</small></span></a><div class="nav-links"><a href="index.html#architecture">Architecture</a><a href="index.html#cycle">Cycle</a><a href="index.html#discipline">Discipline</a><a href="assessment.html" aria-current="page">Assessment</a><a class="nav-cta" href="https://github.com/rrpauls/esra">View on GitHub ↗</a></div></nav></header>
+<main class="shell"><section class="assessment-intro"><div class="eyebrow">Framework assessment tool</div><h1>Evaluate host readiness before enabling autonomous cycles.</h1><p class="lede">Review six ESRA design discipline boundaries. This illustrative, non-normative self-assessment identifies possible gaps; it cannot establish conformance, authorization, readiness for autonomous promotion, or completion of the host gate.</p></section>
+<div class="assessment-grid"><form id="criteria" aria-label="Host self-assessment"><noscript>JavaScript is required for interactive scoring. See the normative host gate linked in the ledger.</noscript></form><aside class="ledger" aria-label="Readiness ledger"><div class="ledger-header"><span>Readiness ledger</span><span id="score">Not assessed</span></div><p class="label">Self-reported results</p><h2 id="mode" aria-live="polite">Complete all six criteria</h2><meter id="meter" min="0" max="18" value="0" aria-label="Illustrative score"></meter><p id="summary">No score is assumed in advance.</p><div class="boundary"><strong>Normative gate: not verified</strong><p>Stable autonomous operation requires documented host verification and a seven-day soak. This tool cannot waive or satisfy either requirement.</p><a href="https://github.com/rrpauls/esra-agents/blob/main/docs/AUTONOMOUS_HOST_GATE.md">Read host gate ↗</a></div><h3 style="margin-top:24px">Remaining gaps</h3><ul id="gaps"></ul><div class="ledger-actions"><button class="button primary" id="copy" type="button" disabled>Copy readiness report</button><button class="button" id="reset" type="button">Reset assessment</button></div><p id="feedback" aria-live="polite"></p><textarea id="report" readonly hidden aria-label="Readiness report"></textarea></aside></div></main><footer class="shell"><span>ESRA · Evolutionary Self-Recursive Architecture</span><span>Open source under Apache-2.0</span></footer>
+<script>
+const criteria=[
+['Selectivity & triggering','How does your runtime decide when a task warrants a full improvement cycle?',['Manual only','Human invokes every run'],['Heuristic','Skill-level triggers'],['Cycle gate','Learning-value threshold'],'Review cycle-trigger selectivity and recursive re-entry guards.'],
+['Evidence before promotion','Are proposed changes tested against a stated hypothesis and comparison baseline?',['Ad hoc','No baseline recorded'],['Informal A/B','Spot-checked outputs'],['Locked spec','Baseline and pass bar'],'Require a stated hypothesis, comparison baseline and declared success threshold.'],
+['Exact revision control','Is promotion authorization strictly bound to the evaluated revision?',['Unpinned','Mutable workspace state'],['Branch ref','Mutable tag or branch pointer'],['Exact revision','Bound to evaluated SHA'],'Bind promotion authorization to the exact evaluated revision.'],
+['Limited evidence retention','Do lifecycle hooks retain only allowlisted metadata and hashes instead of raw prompts?',['Full logs','Raw transcripts retained'],['Redacted','Partial secret scrubbing'],['Allowlisted','Metadata and hashes only'],'Restrict lifecycle persistence to allowlisted metadata and hashes.'],
+['Thin host adapters','Are portable contracts decoupled from host-specific lifecycle events and file paths?',['Coupled','Hardcoded host paths'],['Config map','Shared environment overrides'],['Thin adapter','Neutral core contract'],'Decouple portable contracts from host-specific integrations.'],
+['Canary & rollback','Can promoted skills be monitored locally and rolled back on regression?',['None','Overwrites in place'],['Manual','Git revert on report'],['Canary','Monitored rollout and rollback'],'Establish local canary monitoring and regression rollback.']
+];
+const form=document.querySelector('#criteria'), get=id=>document.getElementById(id);
+criteria.forEach((c,i)=>{
+ const block=document.createElement('section');block.className='criterion';
+ const head=document.createElement('div');head.className='criterion-head';
+ const h=document.createElement('h2');h.id='criterion-'+i;h.textContent=String(i+1).padStart(2,'0')+' '+c[0];head.append(h);
+ const score=document.createElement('span');score.className='label';score.id='score-'+i;score.textContent='Unanswered';head.append(score);block.append(head);
+ const p=document.createElement('p');p.textContent=c[1];block.append(p);
+ const options=document.createElement('div');options.className='options';options.setAttribute('role','group');options.setAttribute('aria-labelledby',h.id);
+ c.slice(2,5).forEach((opt,j)=>{const label=document.createElement('label');label.className='option';const radio=document.createElement('input');radio.type='radio';radio.name='q'+i;radio.value=String(j+1);radio.setAttribute('aria-label',(j+1)+' · '+opt.join(' — '));const name=document.createElement('strong');name.textContent=(j+1)+' · '+opt[0];const detail=document.createElement('small');detail.textContent=opt[1];label.append(radio,name,detail);options.append(label)});
+ block.append(options);form.append(block);
+});
+function render(){
+ const scores=criteria.map((_,i)=>Number(form.elements['q'+i].value)||0);
+ const total=scores.reduce((a,b)=>a+b,0),complete=scores.every(Boolean);
+ get('score').textContent=complete?total+' / 18 PTS':scores.filter(Boolean).length+' / 6 ANSWERED';
+ get('meter').value=total;
+ scores.forEach((s,i)=>get('score-'+i).textContent=s?'Score: '+s+' / 3':'Unanswered');
+ const mode=!complete?'Complete all six criteria':scores.every(s=>s===3)?'Document host evidence':scores.some(s=>s===1)?'Foundational gaps identified':'Further boundary hardening';
+ get('mode').textContent=mode;
+ get('summary').textContent=complete?'Illustrative score only. Review each gap; a high total never substitutes for any mandatory control.':'Answer every criterion to see the illustrative score.';
+ get('gaps').replaceChildren();const gaps=[];
+ scores.forEach((s,i)=>{if(s<3){const msg=s?criteria[i][6]:'Not assessed: '+criteria[i][0];gaps.push(msg);const li=document.createElement('li');li.textContent=msg;get('gaps').append(li)}});
+ if(!gaps.length){const li=document.createElement('li');li.textContent='No gaps reported in these six questions. Independent host verification remains required.';get('gaps').append(li)}
+ get('report').value=['ESRA illustrative readiness self-assessment',complete?'Score: '+total+'/18':'Incomplete',mode,'Normative host gate: NOT VERIFIED',...criteria.map((c,i)=>c[0]+': '+(scores[i]?scores[i]+'/3 — '+c[scores[i]+1][0]:'unanswered')),...gaps.map(g=>'Gap: '+g)].join('\n');
+ get('copy').disabled=!complete;get('report').hidden=true;get('feedback').textContent='';
+}
+form.addEventListener('change',render);
+get('reset').addEventListener('click',()=>{form.reset();render()});
+get('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(get('report').value);get('feedback').textContent='Report copied.'}catch{get('report').hidden=false;get('report').focus();get('report').select();get('feedback').textContent='Clipboard unavailable. Copy the selected report manually.'}});
+render();
+</script></body></html>
