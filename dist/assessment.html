@@ -1,45 +1,309 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ESRA · Framework Assessment</title><meta name="description" content="An illustrative host-readiness self-assessment for ESRA."><meta name="theme-color" content="#fdf9f0"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="broadsheet.css"></head>
-<body><header class="shell"><div class="dateline"><span>Open specification · Apache-2.0</span><span>Assessment://ESRA/1.2</span><span>Host readiness check</span></div><nav aria-label="Primary navigation"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-sign.svg" alt="" width="42" height="42"><span><span class="brand-name">ESRA</span><small>Evolutionary Self-Recursive Architecture</small></span></a><div class="nav-links"><a href="index.html#architecture">Architecture</a><a href="index.html#cycle">Cycle</a><a href="index.html#discipline">Discipline</a><a href="assessment.html" aria-current="page">Assessment</a><a class="nav-cta" href="https://github.com/rrpauls/esra">View on GitHub ↗</a></div></nav></header>
-<main class="shell"><section class="assessment-intro"><div class="eyebrow">Illustrative host self-assessment</div><h1>Review host readiness before enabling autonomous cycles.</h1><p class="lede">Answer six questions about ESRA design discipline boundaries to identify possible gaps in your host. This illustrative, non-normative self-assessment cannot establish conformance, authorization, readiness for autonomous promotion, or completion of the host gate.</p></section>
-<div class="assessment-grid"><form id="criteria" aria-label="Host self-assessment"><noscript>JavaScript is required for interactive scoring. See the normative host gate linked in the ledger.</noscript></form><aside class="ledger" aria-label="Readiness ledger"><div class="ledger-header"><span>Readiness ledger</span><span id="score">Not assessed</span></div><p class="label">Self-reported results</p><h2 id="mode" aria-live="polite">Complete all six criteria</h2><meter id="meter" min="0" max="18" value="0" aria-label="Illustrative score"></meter><p id="summary">No score is assumed in advance.</p><div class="boundary"><strong>Normative gate: not verified</strong><p>Stable autonomous operation requires documented host verification and a seven-day soak. This tool cannot waive or satisfy either requirement.</p><a href="https://github.com/rrpauls/esra-agents/blob/main/docs/AUTONOMOUS_HOST_GATE.md">Read host gate ↗</a></div><h3 style="margin-top:24px">Remaining gaps</h3><ul id="gaps"></ul><div class="ledger-actions"><button class="button primary" id="copy" type="button" disabled>Copy readiness report</button><button class="button" id="reset" type="button">Reset assessment</button></div><p id="feedback" aria-live="polite"></p><textarea id="report" readonly hidden aria-label="Readiness report"></textarea></aside></div></main><footer class="shell"><span>ESRA · Evolutionary Self-Recursive Architecture</span><span>Open source under Apache-2.0</span></footer>
-<script>
-const criteria=[
-['Selectivity & triggering','How does your runtime decide when a task warrants a full improvement cycle?',['Manual only','Human invokes every run'],['Heuristic','Skill-level triggers'],['Cycle gate','Learning-value threshold'],'Review cycle-trigger selectivity and recursive re-entry guards.'],
-['Evidence before promotion','Are proposed changes tested against a stated hypothesis and comparison baseline?',['Ad hoc','No baseline recorded'],['Informal A/B','Spot-checked outputs'],['Locked spec','Baseline and pass bar'],'Require a stated hypothesis, comparison baseline and declared success threshold.'],
-['Exact revision control','Is promotion authorization strictly bound to the evaluated revision?',['Unpinned','Mutable workspace state'],['Branch ref','Mutable tag or branch pointer'],['Exact revision','Bound to evaluated SHA'],'Bind promotion authorization to the exact evaluated revision.'],
-['Limited evidence retention','Do lifecycle hooks retain only allowlisted metadata and hashes instead of raw prompts?',['Full logs','Raw transcripts retained'],['Redacted','Partial secret scrubbing'],['Allowlisted','Metadata and hashes only'],'Restrict lifecycle persistence to allowlisted metadata and hashes.'],
-['Thin host adapters','Are portable contracts decoupled from host-specific lifecycle events and file paths?',['Coupled','Hardcoded host paths'],['Config map','Shared environment overrides'],['Thin adapter','Neutral core contract'],'Decouple portable contracts from host-specific integrations.'],
-['Canary & rollback','Can promoted skills be monitored locally and rolled back on regression?',['None','Overwrites in place'],['Manual','Git revert on report'],['Canary','Monitored rollout and rollback'],'Establish local canary monitoring and regression rollback.']
-];
-const form=document.querySelector('#criteria'), get=id=>document.getElementById(id);
-criteria.forEach((c,i)=>{
- const block=document.createElement('section');block.className='criterion';
- const head=document.createElement('div');head.className='criterion-head';
- const h=document.createElement('h2');h.id='criterion-'+i;h.textContent=String(i+1).padStart(2,'0')+' '+c[0];head.append(h);
- const score=document.createElement('span');score.className='label';score.id='score-'+i;score.textContent='Unanswered';head.append(score);block.append(head);
- const p=document.createElement('p');p.textContent=c[1];block.append(p);
- const options=document.createElement('div');options.className='options';options.setAttribute('role','group');options.setAttribute('aria-labelledby',h.id);
- c.slice(2,5).forEach((opt,j)=>{const label=document.createElement('label');label.className='option';const radio=document.createElement('input');radio.type='radio';radio.name='q'+i;radio.value=String(j+1);radio.setAttribute('aria-label',(j+1)+' · '+opt.join(' — '));const name=document.createElement('strong');name.textContent=(j+1)+' · '+opt[0];const detail=document.createElement('small');detail.textContent=opt[1];label.append(radio,name,detail);options.append(label)});
- block.append(options);form.append(block);
-});
-function render(){
- const scores=criteria.map((_,i)=>Number(form.elements['q'+i].value)||0);
- const total=scores.reduce((a,b)=>a+b,0),complete=scores.every(Boolean);
- get('score').textContent=complete?total+' / 18 PTS':scores.filter(Boolean).length+' / 6 ANSWERED';
- get('meter').value=total;
- scores.forEach((s,i)=>get('score-'+i).textContent=s?'Score: '+s+' / 3':'Unanswered');
- const mode=!complete?'Complete all six criteria':scores.every(s=>s===3)?'Document host evidence':scores.some(s=>s===1)?'Foundational gaps identified':'Further boundary hardening';
- get('mode').textContent=mode;
- get('summary').textContent=complete?'Illustrative score only. Review each gap; a high total never substitutes for any mandatory control.':'Answer every criterion to see the illustrative score.';
- get('gaps').replaceChildren();const gaps=[];
- scores.forEach((s,i)=>{if(s<3){const msg=s?criteria[i][6]:'Not assessed: '+criteria[i][0];gaps.push(msg);const li=document.createElement('li');li.textContent=msg;get('gaps').append(li)}});
- if(!gaps.length){const li=document.createElement('li');li.textContent='No gaps reported in these six questions. Independent host verification remains required.';get('gaps').append(li)}
- get('report').value=['ESRA illustrative readiness self-assessment',complete?'Score: '+total+'/18':'Incomplete',mode,'Normative host gate: NOT VERIFIED',...criteria.map((c,i)=>c[0]+': '+(scores[i]?scores[i]+'/3 — '+c[scores[i]+1][0]:'unanswered')),...gaps.map(g=>'Gap: '+g)].join('\n');
- get('copy').disabled=!complete;get('report').hidden=true;get('feedback').textContent='';
-}
-form.addEventListener('change',render);
-get('reset').addEventListener('click',()=>{form.reset();render()});
-get('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(get('report').value);get('feedback').textContent='Report copied.'}catch{get('report').hidden=false;get('report').focus();get('report').select();get('feedback').textContent='Clipboard unavailable. Copy the selected report manually.'}});
-render();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESRA · Integration Navigator</title>
+  <meta name="description" content="Plan a source-grounded ESRA integration for your host, mode, and verified controls. Browser-local only.">
+  <meta name="theme-color" content="#fdf9f0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="broadsheet.css">
+</head>
+<body>
+  <header class="shell">
+    <div class="dateline">
+      <span>Open specification · Apache-2.0</span>
+      <span>Navigator://ESRA/1.2</span>
+      <span>Local browser planner</span>
+    </div>
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo-sign.svg" alt="" width="42" height="42">
+        <span><span class="brand-name">ESRA</span><small>Evolutionary Self-Recursive Architecture</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#architecture">Architecture</a>
+        <a href="index.html#cycle">Cycle</a>
+        <a href="index.html#playground">Playground</a>
+        <a href="index.html#discipline">Discipline</a>
+        <a href="assessment.html" aria-current="page">Navigator</a>
+        <a class="nav-cta" href="https://github.com/rrpauls/esra">View on GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="assessment-intro">
+      <div class="eyebrow">ESRA Integration Navigator</div>
+      <h1>Plan a source-grounded setup for your host.</h1>
+      <p class="lede">Select your host environment, intended operating mode, and current control evidence. Manual control is a valid, safe choice — not inferior by definition. Self-reported controls never establish conformance, authorization, or autonomous readiness, and mandatory gates cannot be averaged away. All inputs and outputs stay local to your browser.</p>
+    </section>
+
+    <div class="assessment-grid">
+      <form id="navigatorForm" aria-label="ESRA Integration Navigator inputs">
+        <noscript>JavaScript is required for interactive planning. See the canonical INSTALL.md and AUTONOMOUS_HOST_GATE.md linked in the ledger.</noscript>
+
+        <section class="nav-block">
+          <div class="criterion-head">
+            <h2>01 Host / environment</h2>
+            <span class="label" id="hostHooksLabel">hooks: runtime-dependent</span>
+          </div>
+          <p class="sim-prose">Choose the host where ESRA skills or hooks will run. Unverified or web-only hosts are identified honestly without assuming local hook support.</p>
+          <label class="label" for="hostSelect" style="display:block;margin-bottom:8px">Target host</label>
+          <select id="hostSelect" class="nav-select"></select>
+          <div class="host-meta" id="hostMeta"></div>
+        </section>
+
+        <section class="nav-block">
+          <div class="criterion-head">
+            <h2>02 Intended operating mode</h2>
+            <span class="label" id="modeSupportLabel">Supported</span>
+          </div>
+          <p class="sim-prose">Choose how much automation you intend to enable. Start with manual or observational mode before opting into tactical Joker or autonomous cycles.</p>
+          <div class="mode-list" id="modeList" role="radiogroup" aria-label="Intended operating mode"></div>
+        </section>
+
+        <section class="nav-block" style="border-bottom:0">
+          <div class="criterion-head">
+            <h2>03 Current controls &amp; evidence</h2>
+            <span class="label" id="verifiedSummary">0 / 6 VERIFIED</span>
+          </div>
+          <p class="sim-prose">Mark each control as Verified, Partial, Missing, or Unknown / N/A. Unknown or missing mandatory controls hold autonomous promotion.</p>
+          <div id="controlsList"></div>
+        </section>
+      </form>
+
+      <aside class="ledger" aria-label="Integration plan ledger">
+        <div class="ledger-header">
+          <span>Integration plan</span>
+          <span id="ledgerMeta">0 / 6 VERIFIED</span>
+        </div>
+        <p class="label" style="margin-top:14px">Mode &amp; gate verdict</p>
+        <div class="verdict-box" id="verdictBox">
+          <h2 id="verdictLabel" aria-live="polite" style="margin:0 0 8px;font-size:1.35rem">Manual / selective mode ready</h2>
+          <p id="verdictDetail" style="margin:0"></p>
+        </div>
+
+        <h3 style="margin-top:20px">Integration steps</h3>
+        <ol id="stepsList"></ol>
+
+        <h3 style="margin-top:20px">Mandatory blockers &amp; notes</h3>
+        <ul id="blockersList"></ul>
+
+        <h3 style="margin-top:20px">Required evidence &amp; docs</h3>
+        <ul class="ledger-links" id="docsList"></ul>
+
+        <div class="ledger-actions">
+          <button class="button primary" id="copyBrief" type="button">Copy Markdown brief</button>
+          <button class="button" id="downloadBrief" type="button">Download .md brief</button>
+          <button class="button" id="resetNav" type="button">Reset navigator</button>
+        </div>
+        <p id="navFeedback" aria-live="polite"></p>
+        <textarea id="briefPreview" readonly hidden aria-label="Generated Markdown brief"></textarea>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="shell">
+    <span>ESRA · Evolutionary Self-Recursive Architecture</span>
+    <span>Open source under Apache-2.0</span>
+  </footer>
+
+  <script src="navigator.js"></script>
+  <script>
+    (function () {
+      const api = window.EsraNavigator;
+      if (!api) return;
+      const get = id => document.getElementById(id);
+      const hostSelect = get('hostSelect');
+      const modeList = get('modeList');
+      const controlsList = get('controlsList');
+
+      let selectedMode = 'manual';
+      const controlStates = {};
+      api.CONTROLS.forEach(c => { controlStates[c.id] = 'unknown'; });
+
+      Object.keys(api.HOSTS).forEach(id => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = api.HOSTS[id].name;
+        hostSelect.append(opt);
+      });
+
+      Object.keys(api.MODES).forEach(id => {
+        const m = api.MODES[id];
+        const label = document.createElement('label');
+        label.className = 'mode-card';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'mode';
+        radio.value = id;
+        radio.checked = id === selectedMode;
+        radio.addEventListener('change', () => {
+          selectedMode = id;
+          render();
+        });
+        const title = document.createElement('strong');
+        title.textContent = m.label;
+        const small = document.createElement('small');
+        small.textContent = m.summary;
+        label.append(radio, title, small);
+        modeList.append(label);
+      });
+
+      const stateLabels = {
+        verified: 'Verified',
+        partial: 'Partial',
+        missing: 'Missing',
+        unknown: 'Unknown / N/A'
+      };
+
+      api.CONTROLS.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'control-card';
+        const h3 = document.createElement('h3');
+        h3.textContent = c.title;
+        const p = document.createElement('p');
+        p.textContent = c.question;
+        const pills = document.createElement('div');
+        pills.className = 'state-pills';
+        pills.setAttribute('role', 'radiogroup');
+        pills.setAttribute('aria-label', c.title);
+
+        api.CONTROL_STATES.forEach(st => {
+          const lbl = document.createElement('label');
+          lbl.className = 'state-pill';
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'ctrl-' + c.id;
+          radio.value = st;
+          radio.checked = controlStates[c.id] === st;
+          radio.addEventListener('change', () => {
+            controlStates[c.id] = st;
+            render();
+          });
+          const span = document.createElement('span');
+          span.textContent = stateLabels[st];
+          lbl.append(radio, span);
+          pills.append(lbl);
+        });
+
+        card.append(h3, p, pills);
+        controlsList.append(card);
+      });
+
+      function render() {
+        const result = api.evaluateIntegration({
+          host: hostSelect.value,
+          mode: selectedMode,
+          controls: controlStates
+        });
+
+        get('hostHooksLabel').textContent = 'hooks: ' + result.host.hooks;
+        get('hostMeta').textContent = 'Verified status: ' + result.host.verification + ' Caveat: ' + result.host.caveats;
+        get('modeSupportLabel').textContent = result.modeSupported ? 'Supported on host' : 'Unsupported on host';
+        get('verifiedSummary').textContent = result.verifiedCount + ' / ' + api.CONTROLS.length + ' VERIFIED';
+        get('ledgerMeta').textContent = result.verifiedCount + ' / ' + api.CONTROLS.length + ' VERIFIED';
+
+        const box = get('verdictBox');
+        const code = result.verdict.code;
+        box.className = 'verdict-box ' + (
+          code === 'AUTONOMOUS_BLOCKED' || code === 'UNSUPPORTED_MODE' ? 'blocked' :
+          code === 'GATED_HOLD' ? 'warn' : 'ok'
+        );
+        get('verdictLabel').textContent = result.verdict.label;
+        get('verdictDetail').textContent = result.verdict.detail;
+
+        const stepsEl = get('stepsList');
+        stepsEl.replaceChildren();
+        result.host.steps.forEach(step => {
+          const li = document.createElement('li');
+          li.textContent = step;
+          stepsEl.append(li);
+        });
+
+        const blockersEl = get('blockersList');
+        blockersEl.replaceChildren();
+        if (result.blockers.length === 0 && result.warnings.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = 'No missing controls flagged for this mode. Independent host verification remains required.';
+          blockersEl.append(li);
+        } else {
+          result.blockers.forEach(b => {
+            const li = document.createElement('li');
+            li.textContent = '[Blocker · ' + b.state + '] ' + b.title + ': ' + b.action;
+            blockersEl.append(li);
+          });
+          result.warnings.forEach(w => {
+            const li = document.createElement('li');
+            li.textContent = '[Note · ' + w.state + '] ' + w.title + ': ' + w.action;
+            blockersEl.append(li);
+          });
+        }
+
+        const docsEl = get('docsList');
+        docsEl.replaceChildren();
+        result.requiredEvidence.forEach(doc => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = doc.url;
+          a.target = '_blank';
+          a.rel = 'noreferrer';
+          a.textContent = doc.label + ' ↗';
+          li.append(a);
+          docsEl.append(li);
+        });
+
+        get('briefPreview').value = result.markdownBrief;
+        get('briefPreview').hidden = true;
+        get('navFeedback').textContent = '';
+      }
+
+      hostSelect.addEventListener('change', render);
+
+      get('copyBrief').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(get('briefPreview').value);
+          get('navFeedback').textContent = 'Markdown brief copied to clipboard.';
+        } catch {
+          get('briefPreview').hidden = false;
+          get('briefPreview').focus();
+          get('briefPreview').select();
+          get('navFeedback').textContent = 'Clipboard unavailable. Copy the selected brief manually.';
+        }
+      });
+
+      get('downloadBrief').addEventListener('click', () => {
+        const blob = new Blob([get('briefPreview').value], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'esra-integration-brief-' + hostSelect.value + '.md';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        get('navFeedback').textContent = 'Downloaded Markdown brief locally.';
+      });
+
+      get('resetNav').addEventListener('click', () => {
+        hostSelect.value = 'codex';
+        selectedMode = 'manual';
+        const manualRadio = modeList.querySelector('input[value="manual"]');
+        if (manualRadio) manualRadio.checked = true;
+        api.CONTROLS.forEach(c => {
+          controlStates[c.id] = 'unknown';
+          const radio = controlsList.querySelector('input[name="ctrl-' + c.id + '"][value="unknown"]');
+          if (radio) radio.checked = true;
+        });
+        render();
+      });
+
+      render();
+    }());
+  </script>
+</body>
+</html>

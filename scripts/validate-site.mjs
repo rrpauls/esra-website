@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
+import { runEsraSiteTests } from './test-esra-site.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const hosting = JSON.parse(readFileSync(resolve(root, '.openai/hosting.json'), 'utf8'));
@@ -36,6 +37,10 @@ function inspect(directory) {
       const manifest = JSON.parse(readFileSync(path, 'utf8'));
       for (const icon of manifest.icons ?? []) checkFile(icon.src, path);
     }
+    if (entry.name.endsWith('.js')) {
+      try { new Script(readFileSync(path, 'utf8'), { filename: relative(dist, path) }); }
+      catch (error) { errors.push(`${relative(dist, path)}: ${error.message}`); }
+    }
     if (!entry.name.endsWith('.html')) continue;
     pages++;
     const html = readFileSync(path, 'utf8');
@@ -59,9 +64,15 @@ function inspect(directory) {
 
 statSync(resolve(dist, 'index.html'));
 inspect(dist);
+let testsPassed = 0;
+try {
+  testsPassed = runEsraSiteTests();
+} catch (error) {
+  errors.push(`unit test failure: ${error.message}`);
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${pages} HTML page(s), local assets, manifest icons, page anchors and inline JavaScript.`);
+  console.log(`Validated ${pages} HTML page(s), local assets, manifest icons, page anchors, JavaScript syntax and ${testsPassed} deterministic tests.`);
 }
