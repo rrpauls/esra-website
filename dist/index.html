@@ -52,7 +52,7 @@
 
     <section id="cycle" class="divider">
       <div class="shell cycle-wrap reveal">
-        <div class="cycle-copy"><div class="section-kicker">The bounded loop</div><h2>One cycle. Eight stages.</h2><p>Select a stage to see how the protocol connects observation, testing, decisions, and learning. Not every task requires a full cycle.</p><div class="stage-list" role="list" aria-label="ESRA cycle stages"></div></div>
+        <div class="cycle-copy"><div class="section-kicker">The bounded loop</div><h2>One cycle. Eight stages.</h2><p>Select a stage to see how the protocol connects observation, testing, decisions, and learning. Not every task requires a full cycle.</p><div class="stage-list" role="group" aria-label="ESRA cycle stages"></div></div>
         <div class="terminal" aria-live="polite"><div class="terminal-top"><span>Stage inspector</span><div class="step-actions"><button type="button" id="prev" aria-label="Previous stage">←</button><button type="button" id="next" aria-label="Next stage">→</button></div></div><div class="terminal-body"><div class="term-path">cycle://esra/1.2</div><div class="term-index" id="termIndex">STAGE 01 / 08</div><h3 id="termTitle">Observe</h3><p class="term-text" id="termText">Capture a concrete signal: a failure, anomaly, recurring friction, or opportunity. Record what happened without inventing an explanation.</p><div class="term-gate"><span>OUTPUT <strong id="termOutput">evidence record</strong></span><span>CONTROL <strong id="termControl">no mutation</strong></span></div></div></div>
       </div>
     </section>
@@ -109,7 +109,7 @@
     function selectStage(index){
       active=(index+stages.length)%stages.length;
       const stage=stages[active];
-      buttons.forEach((button,i)=>{button.classList.toggle('active',i===active);button.setAttribute('aria-pressed',String(i===active))});
+      buttons.forEach((button,i)=>{button.classList.toggle('active',i===active);if(i===active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')});
       document.querySelector('#termIndex').textContent='STAGE '+String(active+1).padStart(2,'0')+' / 08';
       document.querySelector('#termTitle').textContent=stage.title;
       document.querySelector('#termText').textContent=stage.text;

@@ -33,6 +33,8 @@ h1 span{display:inline}
 h2{font-size:clamp(1.9rem,3.5vw,3rem)}
 h3{font-size:1.55rem}
 .lede{color:var(--muted);max-width:65ch}
+/* Use the publication's serif face for sustained reading; retain mono for controls and labels. */
+.lede,.section-head p,.card p,.cycle-copy>p,.term-text,.principle p,.proof p,.boundary,.cta-copy p,.criterion p,.ledger p:not(.label),.ledger li{font-family:var(--serif);font-size:1rem;line-height:1.7}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
 .micro{font-size:.7rem;text-transform:uppercase;color:var(--muted);margin:20px 0 0}
 .signal{position:relative;display:grid;place-items:center;aspect-ratio:4/3;width:100%;isolation:isolate}
@@ -59,7 +61,9 @@ h3{font-size:1.55rem}
 .stage-list{display:grid;gap:0;border-top:1px solid var(--ink)}
 .stage{border:0;border-bottom:1px solid var(--line);padding:12px 16px;text-align:left;background:transparent;display:flex;gap:12px;align-items:center;font-size:.84rem;min-height:50px}
 .stage:hover,.stage.active{background:var(--wash);box-shadow:inset 3px 0 var(--ink)}
-.stage.active{font-weight:600}
+.stage.active{font-weight:600;background:var(--ink);color:var(--paper)}
+.stage.active::after{content:'Current';margin-left:auto;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.stage.active:focus-visible{outline-offset:-4px;outline-color:var(--paper)}
 .stage strong{font-weight:500}
 .terminal{border:2px solid var(--ink);background:var(--panel);padding:7px;position:sticky;top:18px}
 .terminal-top{border:1px solid var(--line);border-bottom:1px solid var(--ink);padding:10px 14px;font-size:.72rem;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -77,13 +81,13 @@ h3{font-size:1.55rem}
 .principle{padding:22px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
 .principle b{display:block;font-size:.75rem;margin-bottom:18px}
 .principle h3{font-size:1.25rem}
-.principle p{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.principle p{font-size:1rem;color:var(--muted);margin:10px 0 0}
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .status-list{border-top:2px solid var(--ink)}
 .status-row{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:15px;font-size:.85rem}
-.chip{border:1px solid var(--ink);padding:3px 7px;font-size:.68rem;text-transform:uppercase;white-space:nowrap}
+.chip{border:1px solid var(--ink);padding:3px 7px;font-size:.75rem;text-transform:uppercase;white-space:nowrap}
 .chip.open{border-style:dashed}
-.boundary{border-left:3px solid var(--ink);background:var(--panel);padding:16px;margin-top:20px;font-size:.85rem}
+.boundary{border-left:3px solid var(--ink);background:var(--panel);padding:16px;margin-top:20px;font-size:1rem}
 .cta-box{border:2px solid var(--ink);outline:1px solid var(--line);outline-offset:-7px;background:var(--panel);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .cta-box h2{margin-top:12px}
 .cta-copy p{margin:0;color:var(--muted)}
@@ -94,16 +98,16 @@ footer{border-top:3px double var(--ink);display:flex;justify-content:space-betwe
 .criterion:first-child{padding-top:0}
 .criterion-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .criterion h2{font-size:1.4rem}
-.criterion p{color:var(--muted);font-size:.86rem}
+.criterion p{color:var(--muted);font-size:1rem}
 .options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .option{border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;min-height:94px;cursor:pointer;font-size:.76rem}
 .option:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .option input{accent-color:var(--ink);align-self:start;margin:0}
-.option small{font-size:.7rem}
+.option small{font-size:.78rem}
 .ledger{position:sticky;top:18px;border:2px solid var(--ink);padding:20px;background:var(--panel)}
 .ledger-header{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-size:.74rem;font-weight:600}
 .ledger h2{margin:12px 0;font-size:1.7rem}
-.ledger p,.ledger li{font-size:.83rem;color:var(--muted)}
+.ledger p,.ledger li{color:var(--muted)}
 .ledger ul{padding-left:20px}
 .ledger meter{width:100%;height:12px;accent-color:var(--ink)}
 .ledger-actions{display:grid;gap:8px;margin-top:18px}
