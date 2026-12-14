@@ -51,9 +51,17 @@
             <h2>01 Host / environment</h2>
             <span class="label" id="hostHooksLabel">hooks: runtime-dependent</span>
           </div>
-          <p class="sim-prose">Choose the host where ESRA skills or hooks will run. Unverified or web-only hosts are identified honestly without assuming local hook support.</p>
-          <label class="label" for="hostSelect" style="display:block;margin-bottom:8px">Target host</label>
-          <select id="hostSelect" class="nav-select"></select>
+          <p class="sim-prose">Choose the host and implementation revision where ESRA skills or hooks will run. Switching host, mode, or revision isolates evidence per scope.</p>
+          <div class="scope-grid">
+            <div>
+              <label class="label" for="hostSelect" style="display:block;margin-bottom:8px">Target host</label>
+              <select id="hostSelect" class="nav-select"></select>
+            </div>
+            <div>
+              <label class="label" for="revisionInput" style="display:block;margin-bottom:8px">Implementation revision (scopes evidence)</label>
+              <input id="revisionInput" class="nav-input" type="text" value="1044a61" placeholder="e.g. 1044a61" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
           <div class="host-meta" id="hostMeta"></div>
         </section>
 
@@ -69,9 +77,9 @@
         <section class="nav-block" style="border-bottom:0">
           <div class="criterion-head">
             <h2>03 Current controls &amp; evidence</h2>
-            <span class="label" id="verifiedSummary">0 / 6 VERIFIED</span>
+            <span class="label" id="verifiedSummary">0 required gates</span>
           </div>
-          <p class="sim-prose">Mark each control as Verified, Partial, Missing, or Unknown / N/A. Unknown or missing mandatory controls hold autonomous promotion.</p>
+          <p class="sim-prose">Mark each control as Verified, Partial, Missing, Unknown, or N/A. N/A is valid only for non-required controls and never waives a mandatory gate. Evidence is isolated per host, mode, and revision.</p>
           <div id="controlsList"></div>
         </section>
       </form>
@@ -79,7 +87,7 @@
       <aside class="ledger" aria-label="Integration plan ledger">
         <div class="ledger-header">
           <span>Integration plan</span>
-          <span id="ledgerMeta">0 / 6 VERIFIED</span>
+          <span id="ledgerMeta">0 required gates</span>
         </div>
         <p class="label" style="margin-top:14px">Mode &amp; gate verdict</p>
         <div class="verdict-box" id="verdictBox">
@@ -87,7 +95,7 @@
           <p id="verdictDetail" style="margin:0"></p>
         </div>
 
-        <h3 style="margin-top:20px">Integration steps</h3>
+        <h3 id="stepsHeading" style="margin-top:20px">Integration steps</h3>
         <ol id="stepsList"></ol>
 
         <h3 style="margin-top:20px">Mandatory blockers &amp; notes</h3>
@@ -119,12 +127,54 @@
       if (!api) return;
       const get = id => document.getElementById(id);
       const hostSelect = get('hostSelect');
+      const revisionInput = get('revisionInput');
       const modeList = get('modeList');
       const controlsList = get('controlsList');
 
       let selectedMode = 'manual';
-      const controlStates = {};
-      api.CONTROLS.forEach(c => { controlStates[c.id] = 'unknown'; });
+      let controlStates = {};
+      const scopeEvidence = {};
+      const controlReqBadges = {};
+
+      function defaultControlStates() {
+        const next = {};
+        api.CONTROLS.forEach(c => { next[c.id] = 'unknown'; });
+        return next;
+      }
+
+      function currentRevision() {
+        const val = revisionInput.value.trim();
+        return val || api.DEFAULT_REVISION;
+      }
+
+      function getScopeKey() {
+        return hostSelect.value + '::' + selectedMode + '::' + currentRevision();
+      }
+
+      function syncControlRadios() {
+        api.CONTROLS.forEach(c => {
+          const val = controlStates[c.id] || 'unknown';
+          const radio = controlsList.querySelector('input[name="ctrl-' + c.id + '"][value="' + val + '"]');
+          if (radio) radio.checked = true;
+        });
+      }
+
+      let activeScopeKey = '';
+
+      function switchScope() {
+        if (activeScopeKey) {
+          scopeEvidence[activeScopeKey] = Object.assign({}, controlStates);
+        }
+        const nextKey = getScopeKey();
+        activeScopeKey = nextKey;
+        controlStates = scopeEvidence[nextKey]
+          ? Object.assign({}, scopeEvidence[nextKey])
+          : defaultControlStates();
+        syncControlRadios();
+        render();
+      }
+
+      controlStates = defaultControlStates();
 
       Object.keys(api.HOSTS).forEach(id => {
         const opt = document.createElement('option');
@@ -132,6 +182,8 @@
         opt.textContent = api.HOSTS[id].name;
         hostSelect.append(opt);
       });
+
+      activeScopeKey = getScopeKey();
 
       Object.keys(api.MODES).forEach(id => {
         const m = api.MODES[id];
@@ -144,7 +196,7 @@
         radio.checked = id === selectedMode;
         radio.addEventListener('change', () => {
           selectedMode = id;
-          render();
+          switchScope();
         });
         const title = document.createElement('strong');
         title.textContent = m.label;
@@ -158,14 +210,22 @@
         verified: 'Verified',
         partial: 'Partial',
         missing: 'Missing',
-        unknown: 'Unknown / N/A'
+        unknown: 'Unknown',
+        not_applicable: 'N/A'
       };
 
       api.CONTROLS.forEach(c => {
         const card = document.createElement('div');
         card.className = 'control-card';
+        const head = document.createElement('div');
+        head.className = 'control-head';
         const h3 = document.createElement('h3');
         h3.textContent = c.title;
+        const reqBadge = document.createElement('span');
+        reqBadge.className = 'control-req';
+        controlReqBadges[c.id] = reqBadge;
+        head.append(h3, reqBadge);
+
         const p = document.createElement('p');
         p.textContent = c.question;
         const pills = document.createElement('div');
@@ -183,6 +243,7 @@
           radio.checked = controlStates[c.id] === st;
           radio.addEventListener('change', () => {
             controlStates[c.id] = st;
+            scopeEvidence[activeScopeKey] = Object.assign({}, controlStates);
             render();
           });
           const span = document.createElement('span');
@@ -191,7 +252,7 @@
           pills.append(lbl);
         });
 
-        card.append(h3, p, pills);
+        card.append(head, p, pills);
         controlsList.append(card);
       });
 
@@ -199,14 +260,22 @@
         const result = api.evaluateIntegration({
           host: hostSelect.value,
           mode: selectedMode,
+          revision: currentRevision(),
           controls: controlStates
         });
 
         get('hostHooksLabel').textContent = 'hooks: ' + result.host.hooks;
-        get('hostMeta').textContent = 'Verified status: ' + result.host.verification + ' Caveat: ' + result.host.caveats;
-        get('modeSupportLabel').textContent = result.modeSupported ? 'Supported on host' : 'Unsupported on host';
-        get('verifiedSummary').textContent = result.verifiedCount + ' / ' + api.CONTROLS.length + ' VERIFIED';
-        get('ledgerMeta').textContent = result.verifiedCount + ' / ' + api.CONTROLS.length + ' VERIFIED';
+        get('hostMeta').textContent = 'Scope: ' + result.scope.key + ' · Support (' + result.mode.id + '): ' + result.modeSupportStatus + '. Verified status: ' + result.host.verification + ' Caveat: ' + result.host.caveats;
+        get('modeSupportLabel').textContent = result.modeSupported ? 'Supported (' + result.modeSupportStatus + ')' : 'Unsupported on host';
+        get('verifiedSummary').textContent = result.applicableSummary;
+        get('ledgerMeta').textContent = result.applicableSummary;
+
+        api.CONTROLS.forEach(c => {
+          const badge = controlReqBadges[c.id];
+          const isReq = result.applicability[c.id] === 'required';
+          badge.textContent = isReq ? 'Required for mode' : 'Optional / N/A allowed';
+          badge.className = 'control-req' + (isReq ? ' required' : '');
+        });
 
         const box = get('verdictBox');
         const code = result.verdict.code;
@@ -217,9 +286,10 @@
         get('verdictLabel').textContent = result.verdict.label;
         get('verdictDetail').textContent = result.verdict.detail;
 
+        get('stepsHeading').textContent = result.modeSupported ? 'Integration steps' : 'Safe alternative steps';
         const stepsEl = get('stepsList');
         stepsEl.replaceChildren();
-        result.host.steps.forEach(step => {
+        result.steps.forEach(step => {
           const li = document.createElement('li');
           li.textContent = step;
           stepsEl.append(li);
@@ -227,19 +297,26 @@
 
         const blockersEl = get('blockersList');
         blockersEl.replaceChildren();
-        if (result.blockers.length === 0 && result.warnings.length === 0) {
+        if (result.blockers.length === 0 && result.warnings.length === 0 && result.optionalImprovements.length === 0) {
           const li = document.createElement('li');
-          li.textContent = 'No missing controls flagged for this mode. Independent host verification remains required.';
+          li.textContent = result.mode.id === 'manual'
+            ? 'No required control gates for Manual / selective mode. Independent host verification applies only if you opt into tactical or autonomous modes.'
+            : 'No mandatory blockers flagged for this scope. Independent host verification remains required.';
           blockersEl.append(li);
         } else {
           result.blockers.forEach(b => {
             const li = document.createElement('li');
-            li.textContent = '[Blocker · ' + b.state + '] ' + b.title + ': ' + b.action;
+            li.textContent = '[Blocker · ' + b.state.toUpperCase() + '] ' + b.title + ': ' + b.action;
             blockersEl.append(li);
           });
           result.warnings.forEach(w => {
             const li = document.createElement('li');
-            li.textContent = '[Note · ' + w.state + '] ' + w.title + ': ' + w.action;
+            li.textContent = '[Advisory · ' + w.state.toUpperCase() + '] ' + w.title + ': ' + w.action;
+            blockersEl.append(li);
+          });
+          result.optionalImprovements.forEach(o => {
+            const li = document.createElement('li');
+            li.textContent = '[Optional · ' + o.state.toUpperCase() + '] ' + o.title + ': ' + o.action;
             blockersEl.append(li);
           });
         }
@@ -262,7 +339,8 @@
         get('navFeedback').textContent = '';
       }
 
-      hostSelect.addEventListener('change', render);
+      hostSelect.addEventListener('change', switchScope);
+      revisionInput.addEventListener('change', switchScope);
 
       get('copyBrief').addEventListener('click', async () => {
         try {
@@ -290,15 +368,15 @@
       });
 
       get('resetNav').addEventListener('click', () => {
+        Object.keys(scopeEvidence).forEach(k => { delete scopeEvidence[k]; });
         hostSelect.value = 'codex';
+        revisionInput.value = api.DEFAULT_REVISION;
         selectedMode = 'manual';
         const manualRadio = modeList.querySelector('input[value="manual"]');
         if (manualRadio) manualRadio.checked = true;
-        api.CONTROLS.forEach(c => {
-          controlStates[c.id] = 'unknown';
-          const radio = controlsList.querySelector('input[name="ctrl-' + c.id + '"][value="unknown"]');
-          if (radio) radio.checked = true;
-        });
+        activeScopeKey = getScopeKey();
+        controlStates = defaultControlStates();
+        syncControlRadios();
         render();
       });
 

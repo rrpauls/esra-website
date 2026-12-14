@@ -68,7 +68,7 @@ export function runEsraSiteTests() {
   assert.equal(webAuto.verdict.code, 'UNSUPPORTED_MODE');
   count++;
 
-  // 7. Navigator: manual mode is valid and never inferior
+  // 7. Navigator: manual mode is valid, never inferior, and has no irrelevant warnings or 0/6 score
   const manualRes = navigator.evaluateIntegration({
     host: 'unknown',
     mode: 'manual',
@@ -76,11 +76,16 @@ export function runEsraSiteTests() {
   });
   assert.equal(manualRes.verdict.code, 'MANUAL_READY');
   assert.match(manualRes.verdict.detail, /not inferior by definition/i);
+  assert.equal(manualRes.blockers.length, 0);
+  assert.equal(manualRes.warnings.length, 0);
+  assert.equal(manualRes.requiredCount, 0);
+  assert.match(manualRes.applicableSummary, /0 required gates/);
+  assert.doesNotMatch(manualRes.markdownBrief, /0 \/ 6/);
   count++;
 
-  // 8. Navigator: autonomous mode cannot average away a single missing/unknown mandatory gate
+  // 8. Navigator: autonomous mode cannot average away a single missing/unknown mandatory gate (on supported host)
   const partialAuto = navigator.evaluateIntegration({
-    host: 'codex',
+    host: 'hermes',
     mode: 'autonomous',
     controls: {
       selectivity: 'verified',
@@ -95,6 +100,7 @@ export function runEsraSiteTests() {
   assert.equal(partialAuto.blockers.length, 1);
   assert.equal(partialAuto.blockers[0].id, 'soak');
   assert.match(partialAuto.markdownBrief, /Autonomous mode BLOCKED/);
+  assert.ok(partialAuto.unknowns.includes(partialAuto.blockers[0].title));
   count++;
 
   // 9. Navigator: cline pre-stop audit caveat is surfaced
@@ -104,11 +110,73 @@ export function runEsraSiteTests() {
     controls: {
       selectivity: 'verified',
       privacy: 'verified',
-      adapter: 'verified'
+      adapter: 'verified',
+      evaluation: 'not_applicable',
+      revision: 'not_applicable',
+      soak: 'not_applicable'
     }
   });
   assert.equal(clineRes.verdict.code, 'TACTICAL_ELIGIBLE');
+  assert.equal(clineRes.requiredCount, 3);
+  assert.equal(clineRes.requiredVerifiedCount, 3);
+  assert.equal(clineRes.optionalImprovements.length, 0);
   assert.match(clineRes.host.caveats, /pre-stop audit is unsupported/i);
+  count++;
+
+  // 10. Navigator: N/A cannot waive a mandatory gate
+  const naMandatory = navigator.evaluateIntegration({
+    host: 'codex',
+    mode: 'tactical',
+    controls: {
+      selectivity: 'not_applicable',
+      privacy: 'verified',
+      adapter: 'verified'
+    }
+  });
+  assert.equal(naMandatory.verdict.code, 'GATED_HOLD');
+  assert.equal(naMandatory.blockers.length, 1);
+  assert.equal(naMandatory.blockers[0].state, 'not_applicable');
+  assert.match(naMandatory.blockers[0].action, /cannot waive a mandatory control/i);
+  count++;
+
+  // 11. Navigator: CLI hosts without native autonomous controller reject autonomous mode with safe alternative steps
+  const codexAuto = navigator.evaluateIntegration({
+    host: 'codex',
+    mode: 'autonomous',
+    controls: {
+      selectivity: 'verified',
+      evaluation: 'verified',
+      revision: 'verified',
+      privacy: 'verified',
+      adapter: 'verified',
+      soak: 'verified'
+    }
+  });
+  assert.equal(codexAuto.modeSupported, false);
+  assert.equal(codexAuto.verdict.code, 'UNSUPPORTED_MODE');
+  assert.match(codexAuto.steps[0], /Do not enable/i);
+  assert.match(codexAuto.markdownBrief, /Safe Alternative Steps/);
+  count++;
+
+  // 12. Navigator: all self-reported controls verified still requires independent audit and cross-host qualification
+  const hermesReady = navigator.evaluateIntegration({
+    host: 'hermes',
+    mode: 'autonomous',
+    revision: '1044a61',
+    controls: {
+      selectivity: 'verified',
+      evaluation: 'verified',
+      revision: 'verified',
+      privacy: 'verified',
+      adapter: 'verified',
+      soak: 'verified'
+    }
+  });
+  assert.equal(hermesReady.verdict.code, 'AUTONOMOUS_READY_FOR_GATE_AUDIT');
+  assert.equal(hermesReady.scope.key, 'hermes::autonomous::1044a61');
+  assert.match(hermesReady.verdict.detail, /self-reported pending independent audit/i);
+  assert.match(hermesReady.markdownBrief, /a39573c/);
+  assert.match(hermesReady.markdownBrief, /1044a61/);
   count++;
 
   return count;
