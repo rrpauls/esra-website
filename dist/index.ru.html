@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESRA · Структурированное улучшение агентов ИИ</title>
+  <meta name="description" content="ESRA — открытая архитектура для проверки улучшений в рабочих процессах с ИИ и агентах. ESRA Agents предоставляет переносимые навыки и инструменты среды выполнения.">
+  <meta name="theme-color" content="#fdf9f0">
+  <link rel="canonical" href="https://rrpauls.github.io/esra-website/index.ru.html">
+  <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/esra-website/">
+  <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/esra-website/index.ru.html">
+  <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/esra-website/index.lv.html">
+  <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/esra-website/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="broadsheet.css">
+</head>
+<body>
+  
+  <header class="shell"><div class="dateline"><span>Открытая спецификация · Apache-2.0</span><span>Цикл протокола://ESRA/1.2</span><span>Спецификация, независимая от среды выполнения</span></div>
+    <nav aria-label="Основная навигация">
+      <a class="brand" href="#top" aria-label="Главная страница ESRA"><img class="brand-logo" src="assets/logo-sign.svg" alt="" width="38" height="38"><span><span class="brand-name">ESRA</span><small>Эволюционная саморекурсивная архитектура</small></span></a>
+      <div class="nav-links"><a href="#architecture">Архитектура</a><a href="#cycle">Цикл</a><a href="#playground">Демонстрация</a><a href="#discipline">Дисциплина</a><a href="#evidence">Подтверждения</a><a href="assessment.ru.html">Навигатор</a><a class="nav-cta github-link" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.28 5.68.42.36.79 1.06.79 2.14v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg><span>Посмотреть на GitHub</span></a></div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="reveal">
+        <div class="eyebrow">Структурированное улучшение для агентов ИИ</div>
+        <h1>Сделайте улучшения <span>проверяемыми.</span></h1>
+        <p class="lede">ESRA — это открытая платформа для улучшения совместной работы людей и агентов ИИ. Она предлагает структурированный способ выявления проблем, тестирования изменений и принятия решения о том, что оставить. ESRA Agents реализуют этот подход для выбранных сред искусственного интеллекта.</p>
+        <div class="hero-actions"><a class="button primary" href="#playground">Попробовать демонстрацию</a><a class="button" href="#cycle">Изучите цикл</a><a class="button" href="assessment.ru.html">Навигатор интеграции</a></div>
+        <p class="micro">ОТКРЫТАЯ СПЕЦИФИКАЦИЯ · APACHE-2.0</p>
+      </div>
+      <figure class="hero-figure"><div class="figure-plate"><div class="signal" aria-label="Восьмиэтапный ограниченный цикл улучшения">
+        <div class="signal-core"><img src="assets/logo-sign.svg" alt="Логотип ESRA" width="156" height="156" decoding="async"></div>
+        <span class="orbit outer o1">наблюдать</span><span class="orbit middle o2">запуск</span><span class="orbit outer o3">предлагать</span><span class="orbit middle o4">согласовать</span><span class="orbit outer o5">эксперимент</span><span class="orbit middle o6">оценивать</span><span class="orbit outer o7">продвигать</span><span class="orbit middle o8">учиться</span>
+      </div></div><figcaption class="figure-caption"><span>Рис. 01 — Ограниченный рекурсивный цикл</span><span>8 этапов · контролируемые изменения</span></figcaption></figure>
+    </section>
+
+    <section id="architecture" class="divider">
+      <div class="shell reveal">
+        <div class="section-head"><div class="section-kicker">Два уровня, один контракт</div><div><h2>Открытая спецификация и ее эталонная реализация.</h2><p>ESRA определяет процесс улучшения и его ограничения. ESRA Agents реализуют переносимые навыки, инструменты среды выполнения, записи доказательств и адаптеры для конкретного хоста. Реализация и проверка сами по себе не доказывают эффективность на практике.</p></div></div>
+        <div class="duo">
+          <article class="card"><div class="card-number">01 · Уровень спецификации / независимый от среды выполнения</div><h3>ESRA</h3><p>Архитектура, независимая от среды выполнения: контракты данных, тесты на соответствие, границы безопасности и протокол для структурированных циклов улучшений.</p><a href="https://github.com/rrpauls/esra/blob/main/docs/ESRA_Technical_Specification.md" target="_blank" rel="noreferrer">Прочтите спецификацию</a></article>
+          <article class="card"><div class="card-number">02 · Уровень реализации / для разных сред</div><h3>ESRA Agents</h3><p>Каноническая реализация для разных сред: выборочно вызываемые навыки, общая среда выполнения, экспорт доказательств и инструменты контролируемого продвижения. Возможности зависят от хоста.</p><a href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Изучите реализацию</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cycle" class="divider">
+      <div class="shell cycle-wrap reveal">
+        <div class="cycle-copy"><div class="section-kicker">Ограниченный цикл · Обзор архитектуры</div><h2>Один цикл. Восемь этапов.</h2><p>Выберите переход, чтобы изучить контракт, связывающий наблюдение, проверку, решения и обучение. ESRA разделяет три ограниченных цикла: наблюдение во время задачи, Tactical Joker по выбору и стратегический обзор между сессиями. Методологические этапы отделены от операционных переходов и состояний автономного кандидата. Не каждой задаче нужен полный цикл; используйте <a href="#playground">интерактивную демонстрацию</a> ниже для симуляции решений проверок.</p><div class="stage-list" role="group" aria-label="Этапы цикла ESRA"></div></div>
+        <div class="terminal" aria-live="polite"><div class="terminal-top"><span>Просмотр этапа (обзор)</span><div class="step-actions"><button type="button" id="prev" aria-label="Предыдущий этап">←</button><button type="button" id="next" aria-label="Следующий этап">→</button></div></div><div class="terminal-body"><div class="term-path">cycle://esra/1.2</div><div class="term-index" id="termIndex">ЭТАП 01 / 08</div><h3 id="termTitle">Наблюдать</h3><p class="term-text" id="termText">Зафиксируйте конкретный сигнал: сбой, аномалию, повторяющуюся проблему или возможность. Опишите произошедшее, не выдумывая объяснений.</p><div class="term-gate"><span>ВЫХОД <strong id="termOutput">запись доказательств</strong></span><span>КОНТРОЛЬ <strong id="termControl">без изменений</strong></span></div></div></div>
+      </div>
+    </section>
+
+    <section id="playground" class="divider">
+      <div class="shell reveal">
+        <div class="section-head">
+          <div class="section-kicker">Интерактивная демонстрация</div>
+          <h2>Проверьте в симуляции проверки, эскалацию Joker и откат.</h2>
+          <p>Пройдите пошаговую детерминированную симуляцию условного сбоя в работе агента прямо в браузере. Меняйте условия проверок, чтобы увидеть, когда Tactical Joker эскалирует проблему, когда рутинная работа проходит без цикла и почему этапы согласования, оценки и внедрения блокируют небезопасные или непроверенные изменения.</p>
+        </div>
+        <div class="sim-banner" role="note">
+          <span>Иллюстративный синтетический пример · Детерминированная симуляция в браузере</span>
+          <span>Без работающего ИИ · Без реального бенчмарка · Без утверждений об измеренной эффективности</span>
+        </div>
+        <div class="sim-scenarios" id="simScenarios" role="group" aria-label="Сценарии симуляции"></div>
+        <div class="sim-toggles" aria-label="Изменение условий проверок">
+          <label class="sim-toggle"><input type="checkbox" id="optProtected"><span>Цель — защищённая часть ядра</span></label>
+          <label class="sim-toggle"><input type="checkbox" id="optInsufficient"><span>Симулировать неоднозначный результат повторной проверки на этапе оценки</span></label>
+          <label class="sim-toggle"><input type="checkbox" id="optStale"><span>Симулировать устаревшую версию при внедрении</span></label>
+          <label class="sim-toggle"><input type="checkbox" id="optHumanApproved"><span>Предоставить явное одобрение человека</span></label>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <div class="sim-track" id="simTrack" role="group" aria-label="Этапы симулируемого цикла"></div>
+            <div class="joker-box" id="simJokerBox" aria-live="polite">
+              <div class="joker-head"><span>Цикл Tactical Joker (выполняется)</span><span class="sim-badge" id="jokerVerdict">ESCALATE</span></div>
+              <div class="joker-meta">
+                <div><span class="label">Шаг</span><div id="jokerBeat">Beat 2 / 2</div></div>
+                <div><span class="label">Уровень</span><div id="jokerLevel">R2 Structural</div></div>
+              </div>
+              <p class="sim-source-note" id="jokerPhase" style="margin:8px 0 0">Exhale -&gt; ESCALATE</p>
+              <ul class="joker-exclusions" id="jokerExclusions"></ul>
+            </div>
+          </div>
+          <div class="sim-inspector" aria-live="polite">
+            <div class="sim-inspector-top">
+              <span id="simScenarioTitle">Сценарий: успешный ограниченный цикл</span>
+              <div class="step-actions">
+                <button type="button" id="simPrev" aria-label="Предыдущий этап симуляции">←</button>
+                <button type="button" id="simNext" aria-label="Следующий этап симуляции">→</button>
+                <button type="button" id="simRunGate" style="padding:0 10px">Выполнить до результата</button>
+                <button type="button" id="simReset" style="padding:0 10px">Сбросить</button>
+              </div>
+            </div>
+            <div class="sim-inspector-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <span class="term-index" id="simStepIndex" style="margin:0">ЭТАП 01 / 08</span>
+                <span class="sim-badge" id="simVerdictBadge">ESCALATE</span>
+              </div>
+              <h3 id="simStageTitle">Наблюдать</h3>
+              <p class="sim-prose" id="simAccessible"></p>
+              <div class="sim-tech" id="simTechnical"></div>
+              <pre class="sim-artifact" id="simArtifact"></pre>
+              <div class="sim-log">
+                <h4>Журнал переходов состояний до текущего шага</h4>
+                <ul id="simLog"></ul>
+              </div>
+              <p class="sim-source-note">Основные контракты: <a href="https://github.com/rrpauls/esra/blob/main/docs/ESRA_Loop_Execution_Protocol.md" target="_blank" rel="noreferrer">Loop Protocol v1.2</a> · <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/oversight/0010-tactical-joker-loop-and-minimax-adapter.md" target="_blank" rel="noreferrer">ADR 0010 (Тактический Joker)</a> · <a href="https://github.com/rrpauls/esra-agents/blob/main/skills/esra-joker/SKILL.md" target="_blank" rel="noreferrer">навык esra-joker</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="discipline" class="divider">
+      <div class="shell reveal">
+        <div class="section-head"><div class="section-kicker">Принципы разработки</div><div><h2>Улучшение в определенных границах.</h2><p>Рутинная работа может продолжаться без полной проверки. Значительные изменения подлежат явной проверке, а изменения в защищённых областях требуют одобрения человека.</p></div></div>
+        <div class="principles">
+          <article class="principle"><b>01</b><h3>Выборочно, а не постоянно</h3><p>Используйте целенаправленный навык или полный цикл, когда ожидаемая ценность обучения оправдывает усилия.</p></article>
+          <article class="principle"><b>02</b><h3>Доказательства перед продвижением</h3><p>Тестируйте предложения на соответствие заявленной гипотезе, базовому уровню сравнения, методу оценки и порогу успеха.</p></article>
+          <article class="principle"><b>03</b><h3>Точный контроль версий</h3><p>В защищенном автономном режиме авторизация привязана к точной оцененной версии.</p></article>
+          <article class="principle"><b>04</b><h3>Ограниченное сохранение доказательств</h3><p>Хуки жизненного цикла предназначены для сохранения разрешённых метаданных и хэшей, а не запросов, стенограмм, данных инструментов, секретов или исходных идентификаторов запуска.</p></article>
+          <article class="principle"><b>05</b><h3>Тонкие хост-адаптеры</h3><p>Переносимые контракты остаются нейтральными, а события жизненного цикла, разрешения и пути остаются зависящими от хоста.</p></article>
+          <article class="principle"><b>06</b><h3>Откат — часть обучения</h3><p>Там, где это поддерживается, отслеживайте локальные изменения и используйте канареечное развертывание и откат для реагирования на регрессии.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="divider">
+      <div class="shell proof reveal">
+        <div><div class="section-kicker">Текущие доказательства</div><h2>Статус реализации и доказательства.</h2><p>ESRA находится в стадии активной разработки. Проверка пакетов, проверки соответствия и тесты изолированных хостов предоставляют ограниченные доказательства реализации. Они не подтверждают общего улучшения качества, скорости или стоимости, а также автономного обучения моделей.</p><div class="boundary">Интеграция с работающей средой зависит от хоста. Для стабильной автономной работы по-прежнему необходимы <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/AUTONOMOUS_HOST_GATE.md" target="_blank" rel="noreferrer">обязательная проверка хоста</a> и семидневная проверка стабильности. Сведения об охвате и оставшихся проверках см. в <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/INSTALLATION-VERIFICATION.md" target="_blank" rel="noreferrer">результатах проверки установки</a> .</div></div>
+        <div class="status-list" aria-label="Текущий статус ESRA">
+          <div class="status-row"><span>Спецификация ESRA 1.2</span><span class="chip">опубликовано</span></div>
+          <div class="status-row"><span>Переносимое ядро (6 навыков) и Tactical Joker</span><span class="chip">реализован</span></div>
+          <div class="status-row"><span>Адаптеры хуков CLI (Codex, Hermes, Antigravity, mcode, Cline, OpenCode)</span><span class="chip">хуки проверены</span></div>
+          <div class="status-row"><span>Контролируемое внедрение навыков</span><span class="chip">изолированные тесты</span></div>
+          <div class="status-row"><span><a href="https://github.com/rrpauls/esra-agents/releases">Релизы агентов ESRA</a></span><span class="chip open">v0.3.0 предварительный выпуск · 0.4.1 edge</span></div>
+          <div class="status-row"><span>Семидневная проверка автономной работы и подтверждение для разных сред</span><span class="chip open">ожидается</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta divider">
+      <div class="shell"><div class="cta-box reveal"><div><div class="section-kicker">Начните с контракта</div><h2>Сделайте улучшения доступными для проверки.</h2></div><div class="cta-copy"><p>Прочтите спецификацию, спланируйте настройку хоста на основе документации в навигаторе интеграции и проведите небольшой сравнительный эксперимент до принятия изменений.</p><div class="hero-actions"><a class="button primary" href="assessment.ru.html">Открыть навигатор интеграции</a><a class="button" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">Открыть ESRA</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Открыть ESRA Agents</a></div></div></div></div>
+    </section>
+  </main>
+
+  <footer class="shell"><span>ESRA · Эволюционная саморекурсивная архитектура</span><span>Открытый исходный код под Apache-2.0</span></footer>
+
+  <script>
+    const stages=[
+      {title:'Observe',text:'Capture a concrete signal: a failure, anomaly, recurring friction, or opportunity. Record what happened without inventing an explanation.',output:'evidence record',control:'no mutation'},
+      {title:'Trigger',text:'Decide whether the signal warrants a full cycle. Routine work can exit here; the protocol requires guards against recursive re-entry.',output:'trigger decision',control:'bounded entry'},
+      {title:'Propose',text:'State one specific improvement hypothesis, the intended benefit, the affected surface, and the conditions under which it should be rejected.',output:'candidate revision',control:'one hypothesis'},
+      {title:'Align',text:'Check the proposal against user intent, values, safety boundaries, scope, privacy rules, and protected surfaces before any experiment begins.',output:'alignment record',control:'human boundary'},
+      {title:'Experiment',text:'Run the smallest reversible test that can distinguish the proposal from the current behavior. Keep the change isolated and measurable.',output:'experiment card',control:'safe sandbox'},
+      {title:'Evaluate',text:'Use declared criteria, replay, or blind evaluation. Separate observed results from interpretation and keep failure evidence.',output:'evaluation receipt',control:'evidence gate'},
+      {title:'Promote',text:'Decide whether the evaluated change should be adopted. Actual changes require the applicable authorization and host controls; guarded local promotion uses revision-bound tokens.',output:'promotion decision',control:'authorization'},
+      {title:'Learn',text:'Record the lesson and its limitations. Where a change was applied, monitor the outcome and roll it back if needed.',output:'audit trail',control:'monitor + recover'}
+    ];
+    const list=document.querySelector('.stage-list');
+    const buttons=[];
+    let active=0;
+    function selectStage(index){
+      active=(index+stages.length)%stages.length;
+      const stage=stages[active];
+      buttons.forEach((button,i)=>{button.classList.toggle('active',i===active);if(i===active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')});
+      document.querySelector('#termIndex').textContent='STAGE '+String(active+1).padStart(2,'0')+' / 08';
+      document.querySelector('#termTitle').textContent=stage.title;
+      document.querySelector('#termText').textContent=stage.text;
+      document.querySelector('#termOutput').textContent=stage.output;
+      document.querySelector('#termControl').textContent=stage.control;
+    }
+    stages.forEach((stage,index)=>{const button=document.createElement('button');button.className='stage';button.type='button';button.textContent=String(index+1).padStart(2,'0')+'  '+stage.title;button.addEventListener('click',()=>selectStage(index));list.appendChild(button);buttons.push(button)});
+    document.querySelector('#prev').addEventListener('click',()=>selectStage(active-1));
+    document.querySelector('#next').addEventListener('click',()=>selectStage(active+1));
+    selectStage(0);
+  </script>
+  <script src="playground.js"></script>
+  <script src="translations.js"></script>
+  <script src="language.js"></script>
+  <script>
+    (function () {
+      const api = window.EsraPlayground;
+      if (!api) return;
+      const get = id => document.getElementById(id);
+      const scenariosEl = get('simScenarios');
+      const trackEl = get('simTrack');
+      const optProtected = get('optProtected');
+      const optInsufficient = get('optInsufficient');
+      const optStale = get('optStale');
+      const optHuman = get('optHumanApproved');
+
+      let currentScenario = 'success';
+      let currentStep = 0;
+
+      function badgeClass(status, verdict) {
+        if (status === 'blocked' || String(verdict).indexOf('BLOCK') !== -1) return 'sim-badge blocked';
+        if (status === 'bypassed' || String(verdict).indexOf('BYPASS') !== -1) return 'sim-badge bypass';
+        if (status === 'complete') return 'sim-badge ok';
+        return 'sim-badge';
+      }
+
+      function readOverrides() {
+        return {
+          targetProtected: optProtected.checked,
+          insufficientEvidence: optInsufficient.checked,
+          staleRevision: optStale.checked,
+          humanApproved: optHuman.checked
+        };
+      }
+
+      function applyDefaultOverrides(scenarioId) {
+        const defaults = api.SCENARIOS[scenarioId].defaultOverrides;
+        optProtected.checked = defaults.targetProtected;
+        optInsufficient.checked = defaults.insufficientEvidence;
+        optStale.checked = defaults.staleRevision;
+        optHuman.checked = defaults.humanApproved;
+      }
+
+      function render() {
+        const trace = api.computeTrace(currentScenario, readOverrides());
+        if (currentStep >= trace.steps.length) currentStep = trace.steps.length - 1;
+        if (currentStep < 0) currentStep = 0;
+
+        Array.from(scenariosEl.children).forEach(btn => {
+          const active = btn.dataset.scenario === currentScenario;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        trackEl.replaceChildren();
+        trace.steps.forEach((step, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sim-step' + (idx === currentStep ? ' active' : '');
+          if (idx === currentStep) btn.setAttribute('aria-current', 'step');
+
+          const left = document.createElement('span');
+          left.className = 'sim-step-name';
+          left.textContent = String(idx + 1).padStart(2, '0') + '  ' + step.stage;
+
+          const badge = document.createElement('span');
+          badge.className = badgeClass(step.status, step.verdict);
+          badge.textContent = step.verdict;
+
+          btn.append(left, badge);
+          btn.addEventListener('click', () => {
+            currentStep = idx;
+            render();
+          });
+          trackEl.append(btn);
+        });
+
+        const step = trace.steps[currentStep];
+        get('simScenarioTitle').textContent = 'Scenario: ' + trace.scenario.label;
+        get('simStepIndex').textContent = 'STAGE ' + String(currentStep + 1).padStart(2, '0') + ' / 08';
+        get('simStageTitle').textContent = step.stage;
+        get('simVerdictBadge').className = badgeClass(step.status, step.verdict);
+        get('simVerdictBadge').textContent = step.verdict;
+        get('simAccessible').textContent = step.accessible;
+        get('simTechnical').textContent = 'Transition: ' + step.transition + ' — ' + step.technical;
+        get('simArtifact').textContent = JSON.stringify(step.artifact, null, 2);
+
+        const joker = step.joker || trace.steps[0].joker;
+        get('jokerVerdict').className = badgeClass(joker.active ? 'active' : 'complete', joker.verdict);
+        get('jokerVerdict').textContent = joker.verdict;
+        get('jokerBeat').textContent = joker.beat;
+        get('jokerLevel').textContent = joker.level;
+        get('jokerPhase').textContent = joker.phase;
+        const exclEl = get('jokerExclusions');
+        exclEl.replaceChildren();
+        if (joker.exclusions && joker.exclusions.length) {
+          joker.exclusions.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            exclEl.append(li);
+          });
+        } else {
+          const li = document.createElement('li');
+          li.textContent = 'No exclusions recorded (tactical loop inactive).';
+          exclEl.append(li);
+        }
+
+        const logEl = get('simLog');
+        logEl.replaceChildren();
+        trace.steps.slice(0, currentStep + 1).forEach(s => {
+          const li = document.createElement('li');
+          li.textContent = s.stage + ': ' + s.transition + ' [' + s.verdict + ']';
+          logEl.append(li);
+        });
+      }
+
+      Object.keys(api.SCENARIOS).forEach(id => {
+        const sc = api.SCENARIOS[id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sim-tab';
+        btn.dataset.scenario = id;
+        btn.textContent = sc.shortLabel;
+        btn.addEventListener('click', () => {
+          currentScenario = id;
+          currentStep = 0;
+          applyDefaultOverrides(id);
+          render();
+        });
+        scenariosEl.append(btn);
+      });
+
+      [optProtected, optInsufficient, optStale, optHuman].forEach(el => {
+        el.addEventListener('change', render);
+      });
+
+      get('simPrev').addEventListener('click', () => {
+        currentStep = (currentStep - 1 + 8) % 8;
+        render();
+      });
+      get('simNext').addEventListener('click', () => {
+        currentStep = (currentStep + 1) % 8;
+        render();
+      });
+      get('simRunGate').addEventListener('click', () => {
+        const trace = api.computeTrace(currentScenario, readOverrides());
+        const firstBlocked = trace.steps.findIndex(s => s.status === 'blocked');
+        const firstBypass = trace.steps.findIndex(s => s.verdict === 'BYPASS_ROUTINE');
+        currentStep = firstBlocked !== -1 ? firstBlocked : (firstBypass !== -1 ? firstBypass : trace.steps.length - 1);
+        render();
+      });
+      get('simReset').addEventListener('click', () => {
+        currentStep = 0;
+        applyDefaultOverrides(currentScenario);
+        render();
+      });
+
+      applyDefaultOverrides(currentScenario);
+      render();
+    }());
+  </script>
+</body>
+</html>

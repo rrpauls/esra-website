@@ -6,6 +6,11 @@
   <title>ESRA · Integration Navigator</title>
   <meta name="description" content="Plan a source-grounded ESRA integration for your host, mode, and verified controls. Browser-local only.">
   <meta name="theme-color" content="#fdf9f0">
+  <link rel="canonical" href="https://rrpauls.github.io/esra-website/assessment.html">
+  <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/esra-website/assessment.html">
+  <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/esra-website/assessment.ru.html">
+  <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/esra-website/assessment.lv.html">
+  <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/esra-website/assessment.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +126,8 @@
   </footer>
 
   <script src="navigator.js"></script>
+  <script src="translations.js"></script>
+  <script src="language.js"></script>
   <script>
     (function () {
       const api = window.EsraNavigator;
@@ -334,7 +341,10 @@
           docsEl.append(li);
         });
 
-        get('briefPreview').value = result.markdownBrief;
+        get('briefPreview').dataset.sourceMarkdown = result.markdownBrief;
+        get('briefPreview').value = window.ESRA_I18N
+          ? window.ESRA_I18N.translateMarkdown(result.markdownBrief)
+          : result.markdownBrief;
         get('briefPreview').hidden = true;
         get('navFeedback').textContent = '';
       }
@@ -378,6 +388,13 @@
         controlStates = defaultControlStates();
         syncControlRadios();
         render();
+      });
+
+      window.addEventListener('esra:languagechange', event => {
+        const brief = get('briefPreview');
+        if (brief.dataset.sourceMarkdown && window.ESRA_I18N) {
+          brief.value = window.ESRA_I18N.translateMarkdown(brief.dataset.sourceMarkdown);
+        }
       });
 
       render();

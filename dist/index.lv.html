@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESRA · Strukturēti uzlabojumi AI aģentiem</title>
+  <meta name="description" content="ESRA ir atvērta arhitektūra uzlabojumu pārbaudei MI darbplūsmās un aģentos. ESRA Agents nodrošina pārnesamas prasmes un izpildvides rīkus.">
+  <meta name="theme-color" content="#fdf9f0">
+  <link rel="canonical" href="https://rrpauls.github.io/esra-website/index.lv.html">
+  <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/esra-website/">
+  <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/esra-website/index.ru.html">
+  <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/esra-website/index.lv.html">
+  <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/esra-website/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="broadsheet.css">
+</head>
+<body>
+  
+  <header class="shell"><div class="dateline"><span>Atvērta specifikācija · Apache-2.0</span><span>Protokola cikls://ESRA/1.2</span><span>No izpildvides neatkarīga specifikācija</span></div>
+    <nav aria-label="Galvenā navigācija">
+      <a class="brand" href="#top" aria-label="ESRA sākumlapa"><img class="brand-logo" src="assets/logo-sign.svg" alt="" width="38" height="38"><span><span class="brand-name">ESRA</span><small>Evolucionārā pašrekursīvā arhitektūra</small></span></a>
+      <div class="nav-links"><a href="#architecture">Arhitektūra</a><a href="#cycle">Cikls</a><a href="#playground">Demonstrācija</a><a href="#discipline">Disciplīna</a><a href="#evidence">Pierādījumi</a><a href="assessment.lv.html">Navigators</a><a class="nav-cta github-link" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.28 5.68.42.36.79 1.06.79 2.14v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg><span>Skatīt vietnē GitHub</span></a></div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="reveal">
+        <div class="eyebrow">Strukturēta AI aģentu pilnveide</div>
+        <h1>Padariet uzlabojumus <span>pārbaudāmus.</span></h1>
+        <p class="lede">ESRA ir atvērts ietvars cilvēku un AI aģentu sadarbības uzlabošanai. Tā piedāvā strukturētu veidu, kā identificēt problēmas, pārbaudīt izmaiņas un izlemt, ko paturēt. ESRA Agents ievieš šo pieeju atsevišķām AI vidēm.</p>
+        <div class="hero-actions"><a class="button primary" href="#playground">Izmēģināt demonstrāciju</a><a class="button" href="#cycle">Izpētiet ciklu</a><a class="button" href="assessment.lv.html">Integrācijas navigators</a></div>
+        <p class="micro">ATVĒRTA SPECIFIKĀCIJA · APACHE-2.0</p>
+      </div>
+      <figure class="hero-figure"><div class="figure-plate"><div class="signal" aria-label="Astoņu posmu ierobežots pilnveides cikls">
+        <div class="signal-core"><img src="assets/logo-sign.svg" alt="ESRA logotips" width="156" height="156" decoding="async"></div>
+        <span class="orbit outer o1">novērot</span><span class="orbit middle o2">palaišana</span><span class="orbit outer o3">ierosināt</span><span class="orbit middle o4">saskaņot</span><span class="orbit outer o5">eksperiments</span><span class="orbit middle o6">novērtēt</span><span class="orbit outer o7">ieviest</span><span class="orbit middle o8">mācīties</span>
+      </div></div><figcaption class="figure-caption"><span>01. att. — Ierobežota rekursīva cilpa</span><span>8 posmi · kontrolētas izmaiņas</span></figcaption></figure>
+    </section>
+
+    <section id="architecture" class="divider">
+      <div class="shell reveal">
+        <div class="section-head"><div class="section-kicker">Divi slāņi, viens kontrakts</div><div><h2>Atvērta specifikācija un tās etalonrealizācija.</h2><p>ESRA nosaka uzlabošanas procesu un tā ierobežojumus. ESRA Agents ievieš pārnesamas prasmes, izpildvides rīkus, pierādījumu ierakstus un konkrētai videi paredzētus adapterus. Īstenošana un apstiprināšana ir atsevišķi no efektivitātes demonstrēšanas praksē.</p></div></div>
+        <div class="duo">
+          <article class="card"><div class="card-number">01 · Specifikācijas slānis / neatkarīgs no izpildvides</div><h3>ESRA</h3><p>No izpildvides neatkarīga arhitektūra: datu kontrakti, atbilstības testi, drošības robežas un strukturētu uzlabošanas ciklu protokols.</p><a href="https://github.com/rrpauls/esra/blob/main/docs/ESRA_Technical_Specification.md" target="_blank" rel="noreferrer">Izlasiet specifikāciju</a></article>
+          <article class="card"><div class="card-number">02 · Realizācijas slānis / dažādām vidēm</div><h3>ESRA Agents</h3><p>Kanoniskā realizācija dažādām vidēm: pēc vajadzības izsaucamas prasmes, kopīga izpildvide, pierādījumu eksports un kontrolētas ieviešanas rīki. Iespējas ir atkarīgas no resursdatora.</p><a href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Izpētiet ieviešanu</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cycle" class="divider">
+      <div class="shell cycle-wrap reveal">
+        <div class="cycle-copy"><div class="section-kicker">Ierobežotais cikls · Arhitektūras pārskats</div><h2>Viens cikls. Astoņi posmi.</h2><p>Izvēlieties pāreju, lai izpētītu kontraktu, kas sasaista novērošanu, testēšanu, lēmumus un mācīšanos. ESRA nošķir trīs ierobežotus ciklus: novērošanu uzdevuma laikā, izvēles Tactical Joker un stratēģisko pārskatīšanu starp sesijām. Metodoloģiskie posmi ir nošķirti no operacionālajām pārejām un autonomā kandidāta stāvokļiem. Ne katram uzdevumam vajadzīgs pilns cikls; izmantojiet <a href="#playground">interaktīvo demonstrāciju</a> tālāk, lai simulētu pārbaužu lēmumus.</p><div class="stage-list" role="group" aria-label="ESRA cikla posmi"></div></div>
+        <div class="terminal" aria-live="polite"><div class="terminal-top"><span>Posma apskats</span><div class="step-actions"><button type="button" id="prev" aria-label="Iepriekšējais posms">←</button><button type="button" id="next" aria-label="Nākamais posms">→</button></div></div><div class="terminal-body"><div class="term-path">cycle://esra/1.2</div><div class="term-index" id="termIndex">POSMS 01/08</div><h3 id="termTitle">Novērot</h3><p class="term-text" id="termText">Fiksējiet konkrētu signālu: kļūmi, anomāliju, atkārtotu problēmu vai iespēju. Aprakstiet notikušo, neizdomājot skaidrojumu.</p><div class="term-gate"><span>IZEJA <strong id="termOutput">pierādījumu ieraksts</strong></span><span>KONTROLE <strong id="termControl">bez izmaiņām</strong></span></div></div></div>
+      </div>
+    </section>
+
+    <section id="playground" class="divider">
+      <div class="shell reveal">
+        <div class="section-head">
+          <div class="section-kicker">Interaktīva demonstrācija</div>
+          <h2>Izmēģiniet pārbaužu, Joker eskalācijas un atcelšanas simulāciju.</h2>
+          <p>Soli pa solim izpētiet deterministisku ilustratīvas aģenta darbplūsmas kļūmes simulāciju pārlūkā. Mainiet pārbaužu nosacījumus, lai redzētu, kad Tactical Joker eskalē problēmu, kad ikdienas darbs turpinās bez cikla un kāpēc saskaņošanas, novērtēšanas un ieviešanas posmi aptur nedrošas vai nepārbaudītas izmaiņas.</p>
+        </div>
+        <div class="sim-banner" role="note">
+          <span>Sintētisks ilustratīvs piemērs · Deterministiska simulācija pārlūkā</span>
+          <span>Bez darbojošās MI sistēmas · Bez reāla etalontesta · Bez apgalvojumiem par empīriskiem rezultātiem</span>
+        </div>
+        <div class="sim-scenarios" id="simScenarios" role="group" aria-label="Simulācijas scenāriji"></div>
+        <div class="sim-toggles" aria-label="Pārbaužu nosacījumu maiņa">
+          <label class="sim-toggle"><input type="checkbox" id="optProtected"><span>Mērķis ir aizsargāta kodola daļa</span></label>
+          <label class="sim-toggle"><input type="checkbox" id="optInsufficient"><span>Simulēt nepārliecinošu atkārtotu pārbaudi novērtēšanas posmā</span></label>
+          <label class="sim-toggle"><input type="checkbox" id="optStale"><span>Simulēt novecojušu versiju ieviešanas posmā</span></label>
+          <label class="sim-toggle"><input type="checkbox" id="optHumanApproved"><span>Dot nepārprotamu cilvēka apstiprinājumu</span></label>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <div class="sim-track" id="simTrack" role="group" aria-label="Simulētā cikla posmi"></div>
+            <div class="joker-box" id="simJokerBox" aria-live="polite">
+              <div class="joker-head"><span>Tactical Joker cikls (izpildē)</span><span class="sim-badge" id="jokerVerdict">ESCALATE</span></div>
+              <div class="joker-meta">
+                <div><span class="label">Solis</span><div id="jokerBeat">Beat 2 / 2</div></div>
+                <div><span class="label">Līmenis</span><div id="jokerLevel">R2 Structural</div></div>
+              </div>
+              <p class="sim-source-note" id="jokerPhase" style="margin:8px 0 0">Exhale -&gt; ESCALATE</p>
+              <ul class="joker-exclusions" id="jokerExclusions"></ul>
+            </div>
+          </div>
+          <div class="sim-inspector" aria-live="polite">
+            <div class="sim-inspector-top">
+              <span id="simScenarioTitle">Scenārijs: veiksmīgs ierobežots cikls</span>
+              <div class="step-actions">
+                <button type="button" id="simPrev" aria-label="Iepriekšējais simulācijas posms">←</button>
+                <button type="button" id="simNext" aria-label="Nākamais simulācijas posms">→</button>
+                <button type="button" id="simRunGate" style="padding:0 10px">Izpildīt līdz rezultātam</button>
+                <button type="button" id="simReset" style="padding:0 10px">Atiestatīt</button>
+              </div>
+            </div>
+            <div class="sim-inspector-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <span class="term-index" id="simStepIndex" style="margin:0">POSMS 01/08</span>
+                <span class="sim-badge" id="simVerdictBadge">ESCALATE</span>
+              </div>
+              <h3 id="simStageTitle">Novērot</h3>
+              <p class="sim-prose" id="simAccessible"></p>
+              <div class="sim-tech" id="simTechnical"></div>
+              <pre class="sim-artifact" id="simArtifact"></pre>
+              <div class="sim-log">
+                <h4>Stāvokļu pāreju žurnāls līdz pašreizējam solim</h4>
+                <ul id="simLog"></ul>
+              </div>
+              <p class="sim-source-note">Pamatkontrakti: <a href="https://github.com/rrpauls/esra/blob/main/docs/ESRA_Loop_Execution_Protocol.md" target="_blank" rel="noreferrer">Loop Protocol v1.2</a> · <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/oversight/0010-tactical-joker-loop-and-minimax-adapter.md" target="_blank" rel="noreferrer">ADR 0010 (Taktiskais Joker)</a> · <a href="https://github.com/rrpauls/esra-agents/blob/main/skills/esra-joker/SKILL.md" target="_blank" rel="noreferrer">esra-joker prasme</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="discipline" class="divider">
+      <div class="shell reveal">
+        <div class="section-head"><div class="section-kicker">Izstrādes principi</div><div><h2>Uzlabojumi noteiktās robežās.</h2><p>Ikdienas darbu var turpināt bez pilnīgas pārskatīšanas. Nozīmīgām izmaiņām tiek veiktas skaidras pārbaudes, un izmaiņām aizsargātajās jomās ir nepieciešams cilvēka apstiprinājums.</p></div></div>
+        <div class="principles">
+          <article class="principle"><b>01</b><h3>Pēc vajadzības, nevis pastāvīgi</h3><p>Izmantojiet konkrētam uzdevumam piemērotu prasmi vai pilnu ciklu, ja paredzamā mācīšanās vērtība attaisno pūles.</p></article>
+          <article class="principle"><b>02</b><h3>Pierādījumi pirms ieviešanas</h3><p>Pārbaudiet priekšlikumus attiecībā pret izvirzīto hipotēzi, salīdzinājuma bāzes variantu, novērtēšanas metodi un panākumu slieksni.</p></article>
+          <article class="principle"><b>03</b><h3>Precīzas versijas kontrole</h3><p>Kontrolētā autonomā režīmā atļauja ir piesaistīta tieši novērtētajai versijai.</p></article>
+          <article class="principle"><b>04</b><h3>Ierobežota pierādījumu saglabāšana</h3><p>Dzīves cikla āķi paredzēti tikai atļauto metadatu un jaucējvērtību saglabāšanai, nevis uzvedņu, sarunu, rīku datu, slepenu datu vai pilnu izpildes identifikatoru glabāšanai.</p></article>
+          <article class="principle"><b>05</b><h3>Vienkārši vides adapteri</h3><p>Pārnesamie kontrakti paliek neatkarīgi, savukārt dzīves cikla notikumi, atļaujas un ceļi ir atkarīgi no konkrētās vides.</p></article>
+          <article class="principle"><b>06</b><h3>Atcelšana ir daļa no mācīšanās</h3><p>Ja vide to atbalsta, uzraugiet lokālās izmaiņas un izmantojiet pakāpenisku ieviešanu un atcelšanu, lai reaģētu uz regresiju.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="divider">
+      <div class="shell proof reveal">
+        <div><div class="section-kicker">Pašreizējie pierādījumi</div><h2>Īstenošanas statuss un pierādījumi.</h2><p>ESRA aktīvi attīstās. Pakotņu validācija, atbilstības pārbaudes un izolēti vides testi nodrošina ierobežotus pierādījumus par realizāciju. Tie nepierāda vispārēju kvalitātes vai ātruma uzlabojumu vai izmaksu samazinājumu, kā arī autonomu modeļa mācīšanos.</p><div class="boundary">Faktiskā integrācija atšķiras atkarībā no vides. Stabilai autonomai darbībai joprojām nepieciešama <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/AUTONOMOUS_HOST_GATE.md" target="_blank" rel="noreferrer">obligāta resursdatora pārbaude</a> un septiņu dienu stabilitātes pārbaude. Par aptvērumu un atlikušajām pārbaudēm skatiet <a href="https://github.com/rrpauls/esra-agents/blob/main/docs/INSTALLATION-VERIFICATION.md" target="_blank" rel="noreferrer">instalācijas pārbaudes rezultātus</a> .</div></div>
+        <div class="status-list" aria-label="Pašreizējais ESRA statuss">
+          <div class="status-row"><span>ESRA specifikācija 1.2</span><span class="chip">publicēts</span></div>
+          <div class="status-row"><span>Pārnesams kodols (6 prasmes) un Tactical Joker</span><span class="chip">īstenots</span></div>
+          <div class="status-row"><span>CLI āķu adapteri (Codex, Hermes, Antigravity, mcode, Cline, OpenCode)</span><span class="chip">āķi pārbaudīti</span></div>
+          <div class="status-row"><span>Kontrolēta prasmju ieviešana</span><span class="chip">izolēti testi</span></div>
+          <div class="status-row"><span><a href="https://github.com/rrpauls/esra-agents/releases">ESRA aģentu izlaidumi</a></span><span class="chip open">v0.3.0 priekšlaidums · 0.4.1 edge</span></div>
+          <div class="status-row"><span>Autonomās darbības septiņu dienu pārbaude un apstiprināšana dažādās vidēs</span><span class="chip open">gaida pārbaudi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta divider">
+      <div class="shell"><div class="cta-box reveal"><div><div class="section-kicker">Sāciet ar kontraktu</div><h2>Padariet uzlabojumus pārbaudāmus.</h2></div><div class="cta-copy"><p>Izlasiet specifikāciju, integrācijas navigatorā izplānojiet vides iestatīšanu, balstoties uz dokumentāciju, un pirms izmaiņu pieņemšanas veiciet nelielu salīdzinošu eksperimentu.</p><div class="hero-actions"><a class="button primary" href="assessment.lv.html">Atvērt integrācijas navigatoru</a><a class="button" href="https://github.com/rrpauls/esra" target="_blank" rel="noreferrer">Atveriet ESRA</a><a class="button" href="https://github.com/rrpauls/esra-agents" target="_blank" rel="noreferrer">Atveriet ESRA aģentus</a></div></div></div></div>
+    </section>
+  </main>
+
+  <footer class="shell"><span>ESRA · Evolucionārā pašrekursīvā arhitektūra</span><span>Atvērtais pirmkods · Apache-2.0</span></footer>
+
+  <script>
+    const stages=[
+      {title:'Observe',text:'Capture a concrete signal: a failure, anomaly, recurring friction, or opportunity. Record what happened without inventing an explanation.',output:'evidence record',control:'no mutation'},
+      {title:'Trigger',text:'Decide whether the signal warrants a full cycle. Routine work can exit here; the protocol requires guards against recursive re-entry.',output:'trigger decision',control:'bounded entry'},
+      {title:'Propose',text:'State one specific improvement hypothesis, the intended benefit, the affected surface, and the conditions under which it should be rejected.',output:'candidate revision',control:'one hypothesis'},
+      {title:'Align',text:'Check the proposal against user intent, values, safety boundaries, scope, privacy rules, and protected surfaces before any experiment begins.',output:'alignment record',control:'human boundary'},
+      {title:'Experiment',text:'Run the smallest reversible test that can distinguish the proposal from the current behavior. Keep the change isolated and measurable.',output:'experiment card',control:'safe sandbox'},
+      {title:'Evaluate',text:'Use declared criteria, replay, or blind evaluation. Separate observed results from interpretation and keep failure evidence.',output:'evaluation receipt',control:'evidence gate'},
+      {title:'Promote',text:'Decide whether the evaluated change should be adopted. Actual changes require the applicable authorization and host controls; guarded local promotion uses revision-bound tokens.',output:'promotion decision',control:'authorization'},
+      {title:'Learn',text:'Record the lesson and its limitations. Where a change was applied, monitor the outcome and roll it back if needed.',output:'audit trail',control:'monitor + recover'}
+    ];
+    const list=document.querySelector('.stage-list');
+    const buttons=[];
+    let active=0;
+    function selectStage(index){
+      active=(index+stages.length)%stages.length;
+      const stage=stages[active];
+      buttons.forEach((button,i)=>{button.classList.toggle('active',i===active);if(i===active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')});
+      document.querySelector('#termIndex').textContent='STAGE '+String(active+1).padStart(2,'0')+' / 08';
+      document.querySelector('#termTitle').textContent=stage.title;
+      document.querySelector('#termText').textContent=stage.text;
+      document.querySelector('#termOutput').textContent=stage.output;
+      document.querySelector('#termControl').textContent=stage.control;
+    }
+    stages.forEach((stage,index)=>{const button=document.createElement('button');button.className='stage';button.type='button';button.textContent=String(index+1).padStart(2,'0')+'  '+stage.title;button.addEventListener('click',()=>selectStage(index));list.appendChild(button);buttons.push(button)});
+    document.querySelector('#prev').addEventListener('click',()=>selectStage(active-1));
+    document.querySelector('#next').addEventListener('click',()=>selectStage(active+1));
+    selectStage(0);
+  </script>
+  <script src="playground.js"></script>
+  <script src="translations.js"></script>
+  <script src="language.js"></script>
+  <script>
+    (function () {
+      const api = window.EsraPlayground;
+      if (!api) return;
+      const get = id => document.getElementById(id);
+      const scenariosEl = get('simScenarios');
+      const trackEl = get('simTrack');
+      const optProtected = get('optProtected');
+      const optInsufficient = get('optInsufficient');
+      const optStale = get('optStale');
+      const optHuman = get('optHumanApproved');
+
+      let currentScenario = 'success';
+      let currentStep = 0;
+
+      function badgeClass(status, verdict) {
+        if (status === 'blocked' || String(verdict).indexOf('BLOCK') !== -1) return 'sim-badge blocked';
+        if (status === 'bypassed' || String(verdict).indexOf('BYPASS') !== -1) return 'sim-badge bypass';
+        if (status === 'complete') return 'sim-badge ok';
+        return 'sim-badge';
+      }
+
+      function readOverrides() {
+        return {
+          targetProtected: optProtected.checked,
+          insufficientEvidence: optInsufficient.checked,
+          staleRevision: optStale.checked,
+          humanApproved: optHuman.checked
+        };
+      }
+
+      function applyDefaultOverrides(scenarioId) {
+        const defaults = api.SCENARIOS[scenarioId].defaultOverrides;
+        optProtected.checked = defaults.targetProtected;
+        optInsufficient.checked = defaults.insufficientEvidence;
+        optStale.checked = defaults.staleRevision;
+        optHuman.checked = defaults.humanApproved;
+      }
+
+      function render() {
+        const trace = api.computeTrace(currentScenario, readOverrides());
+        if (currentStep >= trace.steps.length) currentStep = trace.steps.length - 1;
+        if (currentStep < 0) currentStep = 0;
+
+        Array.from(scenariosEl.children).forEach(btn => {
+          const active = btn.dataset.scenario === currentScenario;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        trackEl.replaceChildren();
+        trace.steps.forEach((step, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sim-step' + (idx === currentStep ? ' active' : '');
+          if (idx === currentStep) btn.setAttribute('aria-current', 'step');
+
+          const left = document.createElement('span');
+          left.className = 'sim-step-name';
+          left.textContent = String(idx + 1).padStart(2, '0') + '  ' + step.stage;
+
+          const badge = document.createElement('span');
+          badge.className = badgeClass(step.status, step.verdict);
+          badge.textContent = step.verdict;
+
+          btn.append(left, badge);
+          btn.addEventListener('click', () => {
+            currentStep = idx;
+            render();
+          });
+          trackEl.append(btn);
+        });
+
+        const step = trace.steps[currentStep];
+        get('simScenarioTitle').textContent = 'Scenario: ' + trace.scenario.label;
+        get('simStepIndex').textContent = 'STAGE ' + String(currentStep + 1).padStart(2, '0') + ' / 08';
+        get('simStageTitle').textContent = step.stage;
+        get('simVerdictBadge').className = badgeClass(step.status, step.verdict);
+        get('simVerdictBadge').textContent = step.verdict;
+        get('simAccessible').textContent = step.accessible;
+        get('simTechnical').textContent = 'Transition: ' + step.transition + ' — ' + step.technical;
+        get('simArtifact').textContent = JSON.stringify(step.artifact, null, 2);
+
+        const joker = step.joker || trace.steps[0].joker;
+        get('jokerVerdict').className = badgeClass(joker.active ? 'active' : 'complete', joker.verdict);
+        get('jokerVerdict').textContent = joker.verdict;
+        get('jokerBeat').textContent = joker.beat;
+        get('jokerLevel').textContent = joker.level;
+        get('jokerPhase').textContent = joker.phase;
+        const exclEl = get('jokerExclusions');
+        exclEl.replaceChildren();
+        if (joker.exclusions && joker.exclusions.length) {
+          joker.exclusions.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            exclEl.append(li);
+          });
+        } else {
+          const li = document.createElement('li');
+          li.textContent = 'No exclusions recorded (tactical loop inactive).';
+          exclEl.append(li);
+        }
+
+        const logEl = get('simLog');
+        logEl.replaceChildren();
+        trace.steps.slice(0, currentStep + 1).forEach(s => {
+          const li = document.createElement('li');
+          li.textContent = s.stage + ': ' + s.transition + ' [' + s.verdict + ']';
+          logEl.append(li);
+        });
+      }
+
+      Object.keys(api.SCENARIOS).forEach(id => {
+        const sc = api.SCENARIOS[id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sim-tab';
+        btn.dataset.scenario = id;
+        btn.textContent = sc.shortLabel;
+        btn.addEventListener('click', () => {
+          currentScenario = id;
+          currentStep = 0;
+          applyDefaultOverrides(id);
+          render();
+        });
+        scenariosEl.append(btn);
+      });
+
+      [optProtected, optInsufficient, optStale, optHuman].forEach(el => {
+        el.addEventListener('change', render);
+      });
+
+      get('simPrev').addEventListener('click', () => {
+        currentStep = (currentStep - 1 + 8) % 8;
+        render();
+      });
+      get('simNext').addEventListener('click', () => {
+        currentStep = (currentStep + 1) % 8;
+        render();
+      });
+      get('simRunGate').addEventListener('click', () => {
+        const trace = api.computeTrace(currentScenario, readOverrides());
+        const firstBlocked = trace.steps.findIndex(s => s.status === 'blocked');
+        const firstBypass = trace.steps.findIndex(s => s.verdict === 'BYPASS_ROUTINE');
+        currentStep = firstBlocked !== -1 ? firstBlocked : (firstBypass !== -1 ? firstBypass : trace.steps.length - 1);
+        render();
+      });
+      get('simReset').addEventListener('click', () => {
+        currentStep = 0;
+        applyDefaultOverrides(currentScenario);
+        render();
+      });
+
+      applyDefaultOverrides(currentScenario);
+      render();
+    }());
+  </script>
+</body>
+</html>

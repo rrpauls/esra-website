@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESRA · Integrācijas navigators</title>
+  <meta name="description" content="Plānojiet avotos balstītu ESRA integrāciju savai videi, režīmam un apstiprinātajām pārbaudēm. Tikai lokāli pārlūkā.">
+  <meta name="theme-color" content="#fdf9f0">
+  <link rel="canonical" href="https://rrpauls.github.io/esra-website/assessment.lv.html">
+  <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/esra-website/assessment.html">
+  <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/esra-website/assessment.ru.html">
+  <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/esra-website/assessment.lv.html">
+  <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/esra-website/assessment.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="broadsheet.css">
+</head>
+<body>
+  <header class="shell">
+    <div class="dateline">
+      <span>Atvērta specifikācija · Apache-2.0</span>
+      <span>Navigator://ESRA/1.2</span>
+      <span>Plānotājs pārlūkā</span>
+    </div>
+    <nav aria-label="Galvenā navigācija">
+      <a class="brand" href="index.lv.html">
+        <img class="brand-logo" src="assets/logo-sign.svg" alt="" width="42" height="42">
+        <span><span class="brand-name">ESRA</span><small>Evolucionārā pašrekursīvā arhitektūra</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.lv.html#architecture">Arhitektūra</a>
+        <a href="index.lv.html#cycle">Cikls</a>
+        <a href="index.lv.html#playground">Demonstrācija</a>
+        <a href="index.lv.html#discipline">Disciplīna</a>
+        <a href="assessment.lv.html" aria-current="page">Navigators</a>
+        <a class="nav-cta" href="https://github.com/rrpauls/esra">Skatīt vietnē GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="assessment-intro">
+      <div class="eyebrow">ESRA integrācijas navigators</div>
+      <h1>Plānojiet vides iestatīšanu, balstoties uz dokumentāciju.</h1>
+      <p class="lede">Izvēlieties vidi, paredzēto darbības režīmu un esošos pārbaužu pierādījumus. Manuāla vadība ir derīga un droša izvēle, kas pati par sevi nav zemāka par citām. Pašnovērtējums neapliecina atbilstību, atļaujas vai gatavību autonomai darbībai; obligātās pārbaudes nevar aizstāt ar vidējo vērtējumu. Visi ievades dati un rezultāti paliek jūsu pārlūkā.</p>
+    </section>
+
+    <div class="assessment-grid">
+      <form id="navigatorForm" aria-label="ESRA integrācijas navigatora ievaddati">
+        <noscript>Interaktīvai plānošanai nepieciešams JavaScript. Pamatdokumenti INSTALL.md un AUTONOMOUS_HOST_GATE.md ir pieejami plānā norādītajās saitēs.</noscript>
+
+        <section class="nav-block">
+          <div class="criterion-head">
+            <h2>01 Resursdators / vide</h2>
+            <span class="label" id="hostHooksLabel">āķi: atkarīgi no izpildvides</span>
+          </div>
+          <p class="sim-prose">Izvēlieties vidi un realizācijas versiju, kurā darbosies ESRA prasmes vai āķi. Mainot vidi, režīmu vai versiju, pierādījumi tiek nošķirti katram tvērumam.</p>
+          <div class="scope-grid">
+            <div>
+              <label class="label" for="hostSelect" style="display:block;margin-bottom:8px">Mērķa vide</label>
+              <select id="hostSelect" class="nav-select"></select>
+            </div>
+            <div>
+              <label class="label" for="revisionInput" style="display:block;margin-bottom:8px">Realizācijas versija (nosaka pierādījumu tvērumu)</label>
+              <input id="revisionInput" class="nav-input" type="text" value="1044a61" placeholder="piem., 1044a61" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="host-meta" id="hostMeta"></div>
+        </section>
+
+        <section class="nav-block">
+          <div class="criterion-head">
+            <h2>02 Paredzētais darbības režīms</h2>
+            <span class="label" id="modeSupportLabel">Atbalstīts</span>
+          </div>
+          <p class="sim-prose">Izvēlieties paredzēto automatizācijas līmeni. Sāciet ar manuālu vai novērošanas režīmu, pirms ieslēdzat Tactical Joker vai autonomus ciklus.</p>
+          <div class="mode-list" id="modeList" role="radiogroup" aria-label="Paredzētais darbības režīms"></div>
+        </section>
+
+        <section class="nav-block" style="border-bottom:0">
+          <div class="criterion-head">
+            <h2>03 Pašreizējās pārbaudes un pierādījumi</h2>
+            <span class="label" id="verifiedSummary">Obligāto pārbaužu skaits: 0</span>
+          </div>
+          <p class="sim-prose">Katrai pārbaudei norādiet: apstiprināta, daļēja, trūkst, nav zināms vai nav piemērojama. Pēdējā izvēle ir derīga tikai neobligātām pārbaudēm un neatceļ obligātās. Pierādījumi tiek glabāti atsevišķi katrai videi, režīmam un versijai.</p>
+          <div id="controlsList"></div>
+        </section>
+      </form>
+
+      <aside class="ledger" aria-label="Integrācijas plāns">
+        <div class="ledger-header">
+          <span>Integrācijas plāns</span>
+          <span id="ledgerMeta">Obligāto pārbaužu skaits: 0</span>
+        </div>
+        <p class="label" style="margin-top:14px">Režīms un pārbaužu rezultāts</p>
+        <div class="verdict-box" id="verdictBox">
+          <h2 id="verdictLabel" aria-live="polite" style="margin:0 0 8px;font-size:1.35rem">Manuālais / selektīvais režīms ir gatavs</h2>
+          <p id="verdictDetail" style="margin:0"></p>
+        </div>
+
+        <h3 id="stepsHeading" style="margin-top:20px">Integrācijas soļi</h3>
+        <ol id="stepsList"></ol>
+
+        <h3 style="margin-top:20px">Obligātie šķēršļi un piezīmes</h3>
+        <ul id="blockersList"></ul>
+
+        <h3 style="margin-top:20px">Nepieciešamie pierādījumi un dokumenti</h3>
+        <ul class="ledger-links" id="docsList"></ul>
+
+        <div class="ledger-actions">
+          <button class="button primary" id="copyBrief" type="button">Kopēt plānu Markdown formātā</button>
+          <button class="button" id="downloadBrief" type="button">Lejupielādēt .md plānu</button>
+          <button class="button" id="resetNav" type="button">Atiestatīt navigatoru</button>
+        </div>
+        <p id="navFeedback" aria-live="polite"></p>
+        <textarea id="briefPreview" readonly hidden aria-label="Izveidotais Markdown plāns"></textarea>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="shell">
+    <span>ESRA · Evolucionārā pašrekursīvā arhitektūra</span>
+    <span>Atvērtais pirmkods · Apache-2.0</span>
+  </footer>
+
+  <script src="navigator.js"></script>
+  <script src="translations.js"></script>
+  <script src="language.js"></script>
+  <script>
+    (function () {
+      const api = window.EsraNavigator;
+      if (!api) return;
+      const get = id => document.getElementById(id);
+      const hostSelect = get('hostSelect');
+      const revisionInput = get('revisionInput');
+      const modeList = get('modeList');
+      const controlsList = get('controlsList');
+
+      let selectedMode = 'manual';
+      let controlStates = {};
+      const scopeEvidence = {};
+      const controlReqBadges = {};
+
+      function defaultControlStates() {
+        const next = {};
+        api.CONTROLS.forEach(c => { next[c.id] = 'unknown'; });
+        return next;
+      }
+
+      function currentRevision() {
+        const val = revisionInput.value.trim();
+        return val || api.DEFAULT_REVISION;
+      }
+
+      function getScopeKey() {
+        return hostSelect.value + '::' + selectedMode + '::' + currentRevision();
+      }
+
+      function syncControlRadios() {
+        api.CONTROLS.forEach(c => {
+          const val = controlStates[c.id] || 'unknown';
+          const radio = controlsList.querySelector('input[name="ctrl-' + c.id + '"][value="' + val + '"]');
+          if (radio) radio.checked = true;
+        });
+      }
+
+      let activeScopeKey = '';
+
+      function switchScope() {
+        if (activeScopeKey) {
+          scopeEvidence[activeScopeKey] = Object.assign({}, controlStates);
+        }
+        const nextKey = getScopeKey();
+        activeScopeKey = nextKey;
+        controlStates = scopeEvidence[nextKey]
+          ? Object.assign({}, scopeEvidence[nextKey])
+          : defaultControlStates();
+        syncControlRadios();
+        render();
+      }
+
+      controlStates = defaultControlStates();
+
+      Object.keys(api.HOSTS).forEach(id => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = api.HOSTS[id].name;
+        hostSelect.append(opt);
+      });
+
+      activeScopeKey = getScopeKey();
+
+      Object.keys(api.MODES).forEach(id => {
+        const m = api.MODES[id];
+        const label = document.createElement('label');
+        label.className = 'mode-card';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'mode';
+        radio.value = id;
+        radio.checked = id === selectedMode;
+        radio.addEventListener('change', () => {
+          selectedMode = id;
+          switchScope();
+        });
+        const title = document.createElement('strong');
+        title.textContent = m.label;
+        const small = document.createElement('small');
+        small.textContent = m.summary;
+        label.append(radio, title, small);
+        modeList.append(label);
+      });
+
+      const stateLabels = {
+        verified: 'Verified',
+        partial: 'Partial',
+        missing: 'Missing',
+        unknown: 'Unknown',
+        not_applicable: 'N/A'
+      };
+
+      api.CONTROLS.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'control-card';
+        const head = document.createElement('div');
+        head.className = 'control-head';
+        const h3 = document.createElement('h3');
+        h3.textContent = c.title;
+        const reqBadge = document.createElement('span');
+        reqBadge.className = 'control-req';
+        controlReqBadges[c.id] = reqBadge;
+        head.append(h3, reqBadge);
+
+        const p = document.createElement('p');
+        p.textContent = c.question;
+        const pills = document.createElement('div');
+        pills.className = 'state-pills';
+        pills.setAttribute('role', 'radiogroup');
+        pills.setAttribute('aria-label', c.title);
+
+        api.CONTROL_STATES.forEach(st => {
+          const lbl = document.createElement('label');
+          lbl.className = 'state-pill';
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'ctrl-' + c.id;
+          radio.value = st;
+          radio.checked = controlStates[c.id] === st;
+          radio.addEventListener('change', () => {
+            controlStates[c.id] = st;
+            scopeEvidence[activeScopeKey] = Object.assign({}, controlStates);
+            render();
+          });
+          const span = document.createElement('span');
+          span.textContent = stateLabels[st];
+          lbl.append(radio, span);
+          pills.append(lbl);
+        });
+
+        card.append(head, p, pills);
+        controlsList.append(card);
+      });
+
+      function render() {
+        const result = api.evaluateIntegration({
+          host: hostSelect.value,
+          mode: selectedMode,
+          revision: currentRevision(),
+          controls: controlStates
+        });
+
+        get('hostHooksLabel').textContent = 'hooks: ' + result.host.hooks;
+        get('hostMeta').textContent = 'Scope: ' + result.scope.key + ' · Support (' + result.mode.id + '): ' + result.modeSupportStatus + '. Verified status: ' + result.host.verification + ' Caveat: ' + result.host.caveats;
+        get('modeSupportLabel').textContent = result.modeSupported ? 'Supported (' + result.modeSupportStatus + ')' : 'Unsupported on host';
+        get('verifiedSummary').textContent = result.applicableSummary;
+        get('ledgerMeta').textContent = result.applicableSummary;
+
+        api.CONTROLS.forEach(c => {
+          const badge = controlReqBadges[c.id];
+          const isReq = result.applicability[c.id] === 'required';
+          badge.textContent = isReq ? 'Required for mode' : 'Optional / N/A allowed';
+          badge.className = 'control-req' + (isReq ? ' required' : '');
+        });
+
+        const box = get('verdictBox');
+        const code = result.verdict.code;
+        box.className = 'verdict-box ' + (
+          code === 'AUTONOMOUS_BLOCKED' || code === 'UNSUPPORTED_MODE' ? 'blocked' :
+          code === 'GATED_HOLD' ? 'warn' : 'ok'
+        );
+        get('verdictLabel').textContent = result.verdict.label;
+        get('verdictDetail').textContent = result.verdict.detail;
+
+        get('stepsHeading').textContent = result.modeSupported ? 'Integration steps' : 'Safe alternative steps';
+        const stepsEl = get('stepsList');
+        stepsEl.replaceChildren();
+        result.steps.forEach(step => {
+          const li = document.createElement('li');
+          li.textContent = step;
+          stepsEl.append(li);
+        });
+
+        const blockersEl = get('blockersList');
+        blockersEl.replaceChildren();
+        if (result.blockers.length === 0 && result.warnings.length === 0 && result.optionalImprovements.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = result.mode.id === 'manual'
+            ? 'No required control gates for Manual / selective mode. Independent host verification applies only if you opt into tactical or autonomous modes.'
+            : 'No mandatory blockers flagged for this scope. Independent host verification remains required.';
+          blockersEl.append(li);
+        } else {
+          result.blockers.forEach(b => {
+            const li = document.createElement('li');
+            li.textContent = '[Blocker · ' + b.state.toUpperCase() + '] ' + b.title + ': ' + b.action;
+            blockersEl.append(li);
+          });
+          result.warnings.forEach(w => {
+            const li = document.createElement('li');
+            li.textContent = '[Advisory · ' + w.state.toUpperCase() + '] ' + w.title + ': ' + w.action;
+            blockersEl.append(li);
+          });
+          result.optionalImprovements.forEach(o => {
+            const li = document.createElement('li');
+            li.textContent = '[Optional · ' + o.state.toUpperCase() + '] ' + o.title + ': ' + o.action;
+            blockersEl.append(li);
+          });
+        }
+
+        const docsEl = get('docsList');
+        docsEl.replaceChildren();
+        result.requiredEvidence.forEach(doc => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = doc.url;
+          a.target = '_blank';
+          a.rel = 'noreferrer';
+          a.textContent = doc.label + ' ↗';
+          li.append(a);
+          docsEl.append(li);
+        });
+
+        get('briefPreview').dataset.sourceMarkdown = result.markdownBrief;
+        get('briefPreview').value = window.ESRA_I18N
+          ? window.ESRA_I18N.translateMarkdown(result.markdownBrief)
+          : result.markdownBrief;
+        get('briefPreview').hidden = true;
+        get('navFeedback').textContent = '';
+      }
+
+      hostSelect.addEventListener('change', switchScope);
+      revisionInput.addEventListener('change', switchScope);
+
+      get('copyBrief').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(get('briefPreview').value);
+          get('navFeedback').textContent = 'Markdown brief copied to clipboard.';
+        } catch {
+          get('briefPreview').hidden = false;
+          get('briefPreview').focus();
+          get('briefPreview').select();
+          get('navFeedback').textContent = 'Clipboard unavailable. Copy the selected brief manually.';
+        }
+      });
+
+      get('downloadBrief').addEventListener('click', () => {
+        const blob = new Blob([get('briefPreview').value], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'esra-integration-brief-' + hostSelect.value + '.md';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        get('navFeedback').textContent = 'Downloaded Markdown brief locally.';
+      });
+
+      get('resetNav').addEventListener('click', () => {
+        Object.keys(scopeEvidence).forEach(k => { delete scopeEvidence[k]; });
+        hostSelect.value = 'codex';
+        revisionInput.value = api.DEFAULT_REVISION;
+        selectedMode = 'manual';
+        const manualRadio = modeList.querySelector('input[value="manual"]');
+        if (manualRadio) manualRadio.checked = true;
+        activeScopeKey = getScopeKey();
+        controlStates = defaultControlStates();
+        syncControlRadios();
+        render();
+      });
+
+      window.addEventListener('esra:languagechange', event => {
+        const brief = get('briefPreview');
+        if (brief.dataset.sourceMarkdown && window.ESRA_I18N) {
+          brief.value = window.ESRA_I18N.translateMarkdown(brief.dataset.sourceMarkdown);
+        }
+      });
+
+      render();
+    }());
+  </script>
+</body>
+</html>
