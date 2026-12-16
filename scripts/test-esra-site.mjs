@@ -56,19 +56,20 @@ export function runEsraSiteTests() {
     host: 'web-only',
     mode: 'autonomous',
     controls: {
-      selectivity: 'verified',
-      evaluation: 'verified',
-      revision: 'verified',
-      privacy: 'verified',
-      adapter: 'verified',
-      soak: 'verified'
+      selectivity: 'ready',
+      evaluation: 'ready',
+      revision: 'ready',
+      privacy: 'ready',
+      adapter: 'ready',
+      soak: 'ready'
     }
   });
   assert.equal(webAuto.modeSupported, false);
   assert.equal(webAuto.verdict.code, 'UNSUPPORTED_MODE');
+  assert.equal(webAuto.requiredCount, 0);
   count++;
 
-  // 7. Navigator: manual mode is valid, never inferior, and has no irrelevant warnings or 0/6 score
+  // 7. Navigator: manual mode is valid, never inferior, and has 0 required prerequisites
   const manualRes = navigator.evaluateIntegration({
     host: 'unknown',
     mode: 'manual',
@@ -79,64 +80,59 @@ export function runEsraSiteTests() {
   assert.equal(manualRes.blockers.length, 0);
   assert.equal(manualRes.warnings.length, 0);
   assert.equal(manualRes.requiredCount, 0);
-  assert.match(manualRes.applicableSummary, /0 required gates/);
+  assert.match(manualRes.applicableSummary, /0 required prerequisites/);
   assert.doesNotMatch(manualRes.markdownBrief, /0 \/ 6/);
   count++;
 
-  // 8. Navigator: autonomous mode cannot average away a single missing/unknown mandatory gate (on supported host)
+  // 8. Navigator: autonomous mode cannot average away a single missing/in-progress prerequisite
   const partialAuto = navigator.evaluateIntegration({
     host: 'hermes',
     mode: 'autonomous',
     controls: {
-      selectivity: 'verified',
-      evaluation: 'verified',
-      revision: 'verified',
-      privacy: 'verified',
-      adapter: 'verified',
-      soak: 'unknown'
+      selectivity: 'ready',
+      evaluation: 'ready',
+      revision: 'ready',
+      privacy: 'ready',
+      adapter: 'ready',
+      soak: 'missing'
     }
   });
   assert.equal(partialAuto.verdict.code, 'AUTONOMOUS_BLOCKED');
+  assert.equal(partialAuto.requiredCount, 6);
   assert.equal(partialAuto.blockers.length, 1);
   assert.equal(partialAuto.blockers[0].id, 'soak');
   assert.match(partialAuto.markdownBrief, /Autonomous mode BLOCKED/);
-  assert.ok(partialAuto.unknowns.includes(partialAuto.blockers[0].title));
   count++;
 
-  // 9. Navigator: cline pre-stop audit caveat is surfaced
+  // 9. Navigator: tactical mode has 3 required prerequisites and surfaces cline pre-stop caveat
   const clineRes = navigator.evaluateIntegration({
     host: 'cline',
     mode: 'tactical',
     controls: {
-      selectivity: 'verified',
-      privacy: 'verified',
-      adapter: 'verified',
-      evaluation: 'not_applicable',
-      revision: 'not_applicable',
-      soak: 'not_applicable'
+      selectivity: 'ready',
+      privacy: 'ready',
+      adapter: 'ready'
     }
   });
   assert.equal(clineRes.verdict.code, 'TACTICAL_ELIGIBLE');
   assert.equal(clineRes.requiredCount, 3);
   assert.equal(clineRes.requiredVerifiedCount, 3);
-  assert.equal(clineRes.optionalImprovements.length, 0);
   assert.match(clineRes.host.caveats, /pre-stop audit is unsupported/i);
   count++;
 
-  // 10. Navigator: N/A cannot waive a mandatory gate
-  const naMandatory = navigator.evaluateIntegration({
+  // 10. Navigator: missing/in-progress tactical prerequisite holds tactical opt-in
+  const tacticalHold = navigator.evaluateIntegration({
     host: 'codex',
     mode: 'tactical',
     controls: {
-      selectivity: 'not_applicable',
-      privacy: 'verified',
-      adapter: 'verified'
+      selectivity: 'partial',
+      privacy: 'ready',
+      adapter: 'ready'
     }
   });
-  assert.equal(naMandatory.verdict.code, 'GATED_HOLD');
-  assert.equal(naMandatory.blockers.length, 1);
-  assert.equal(naMandatory.blockers[0].state, 'not_applicable');
-  assert.match(naMandatory.blockers[0].action, /cannot waive a mandatory control/i);
+  assert.equal(tacticalHold.verdict.code, 'GATED_HOLD');
+  assert.equal(tacticalHold.blockers.length, 1);
+  assert.equal(tacticalHold.blockers[0].state, 'partial');
   count++;
 
   // 11. Navigator: CLI hosts without native autonomous controller reject autonomous mode with safe alternative steps
@@ -144,12 +140,12 @@ export function runEsraSiteTests() {
     host: 'codex',
     mode: 'autonomous',
     controls: {
-      selectivity: 'verified',
-      evaluation: 'verified',
-      revision: 'verified',
-      privacy: 'verified',
-      adapter: 'verified',
-      soak: 'verified'
+      selectivity: 'ready',
+      evaluation: 'ready',
+      revision: 'ready',
+      privacy: 'ready',
+      adapter: 'ready',
+      soak: 'ready'
     }
   });
   assert.equal(codexAuto.modeSupported, false);
@@ -158,25 +154,23 @@ export function runEsraSiteTests() {
   assert.match(codexAuto.markdownBrief, /Safe Alternative Steps/);
   count++;
 
-  // 12. Navigator: all self-reported controls verified still requires independent audit and cross-host qualification
+  // 12. Navigator: all 6 autonomous prerequisites ready still requires independent audit and outputs timeless brief
   const hermesReady = navigator.evaluateIntegration({
     host: 'hermes',
     mode: 'autonomous',
-    revision: '1044a61',
     controls: {
-      selectivity: 'verified',
-      evaluation: 'verified',
-      revision: 'verified',
-      privacy: 'verified',
-      adapter: 'verified',
-      soak: 'verified'
+      selectivity: 'ready',
+      evaluation: 'ready',
+      revision: 'ready',
+      privacy: 'ready',
+      adapter: 'ready',
+      soak: 'ready'
     }
   });
   assert.equal(hermesReady.verdict.code, 'AUTONOMOUS_READY_FOR_GATE_AUDIT');
-  assert.equal(hermesReady.scope.key, 'hermes::autonomous::1044a61');
+  assert.equal(hermesReady.scope.key, 'hermes::autonomous');
   assert.match(hermesReady.verdict.detail, /self-reported pending independent audit/i);
-  assert.match(hermesReady.markdownBrief, /a39573c/);
-  assert.match(hermesReady.markdownBrief, /1044a61/);
+  assert.doesNotMatch(hermesReady.markdownBrief, /a39573c|1044a61|0\.177\.4|1\.5\.30|0\.8\.8|3\.0\.76|2\.4\.2|Kandev/);
   count++;
 
   // 13. Localized Playground and Navigator smoke tests across en, ru, lv
@@ -206,11 +200,12 @@ export function runEsraSiteTests() {
         const res = navigator.evaluateIntegration({
           host: hostId,
           mode: modeId,
-          controls: { selectivity: 'verified', privacy: 'partial', adapter: 'unknown', evaluation: 'not_applicable' },
+          controls: { selectivity: 'ready', privacy: 'partial', adapter: 'missing' },
           lang
         });
         assert.ok(res.verdict.label && !/\{[a-zA-Z0-9_]+\}/.test(res.verdict.detail));
         assert.ok(!/\{[a-zA-Z0-9_]+\}/.test(res.markdownBrief), `Unreplaced template in ${lang} brief for ${hostId}/${modeId}`);
+        assert.doesNotMatch(res.markdownBrief, /a39573c|1044a61|0\.177\.4|1\.5\.30|0\.8\.8|3\.0\.76|2\.4\.2|Kandev/);
         if (lang === 'lv') {
           assert.doesNotMatch(res.markdownBrief, /resursdator/i);
         }

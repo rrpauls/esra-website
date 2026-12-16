@@ -1,7 +1,6 @@
-/* ESRA Integration Navigator — deterministic browser-only planner.
- * Grounded in rrpauls/esra (a39573c, ESRA 1.2, 2026-12-14) and
- * rrpauls/esra-agents (1044a61, 0.4.1).
- * All inputs, scope-isolated evidence, and generated briefs remain local to the browser.
+/* ESRA Integration Navigator — deterministic browser-only setup planner.
+ * Grounded in rrpauls/esra and rrpauls/esra-agents.
+ * All inputs, scope-isolated state, and generated briefs remain local to the browser.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -36,17 +35,6 @@
     var code = resolveLang(lang);
     return NAV_DATA[code] || NAV_DATA.en;
   }
-
-  var DEFAULT_REVISION = '1044a61';
-  var CANONICAL_SOURCES = {
-    specRepo: 'rrpauls/esra',
-    specRevision: 'a39573c',
-    specVersion: 'ESRA 1.2',
-    specDate: '2026-12-14',
-    implRepo: 'rrpauls/esra-agents',
-    implRevision: '1044a61',
-    implVersion: '0.4.1'
-  };
 
   var HOST_SPECS = {
     codex: {
@@ -136,7 +124,7 @@
     { id: 'soak', requiredFor: ['autonomous'] }
   ];
 
-  var CONTROL_STATES = ['verified', 'partial', 'missing', 'unknown', 'not_applicable'];
+  var CONTROL_STATES = ['ready', 'partial', 'missing'];
 
   function getHosts(lang) {
     var loc = getLocale(lang);
@@ -187,12 +175,6 @@
         remediation: copy.remediation || ''
       };
     });
-  }
-
-  function normalizeRevision(rev) {
-    if (typeof rev !== 'string') return DEFAULT_REVISION;
-    var trimmed = rev.trim();
-    return trimmed ? trimmed : DEFAULT_REVISION;
   }
 
   function buildUnsupportedSteps(host, mode, modes, loc) {
@@ -247,58 +229,41 @@
 
     var host = hosts[input && input.host] || hosts.unknown;
     var mode = modes[input && input.mode] || modes.manual;
-    var revision = normalizeRevision(input && input.revision);
-    var scopeKey = host.id + '::' + mode.id + '::' + revision;
+    var scopeKey = host.id + '::' + mode.id;
     var rawControls = (input && input.controls) || {};
 
+    var modeSupported = host.supportedModes.indexOf(mode.id) !== -1;
     var controls = {};
     var applicability = {};
     var blockers = [];
     var warnings = [];
-    var optionalImprovements = [];
-    var unknowns = [];
     var requiredCount = 0;
     var requiredVerifiedCount = 0;
 
     controlList.forEach(function (c) {
       var val = rawControls[c.id];
-      var state = CONTROL_STATES.indexOf(val) !== -1 ? val : 'unknown';
-      var isMandatory = c.requiredFor.indexOf(mode.id) !== -1;
+      var state = CONTROL_STATES.indexOf(val) !== -1 ? val : 'missing';
+      var isMandatory = modeSupported && c.requiredFor.indexOf(mode.id) !== -1;
 
       controls[c.id] = state;
       applicability[c.id] = isMandatory ? 'required' : 'not_required';
 
       if (isMandatory) {
         requiredCount++;
-        if (state === 'verified') {
+        if (state === 'ready') {
           requiredVerifiedCount++;
         } else {
-          var action = state === 'not_applicable'
-            ? fmt(loc.templates.waiveAction, { mode: mode.label, remediation: c.remediation })
-            : c.remediation;
           blockers.push({
             id: c.id,
             title: c.title,
             state: state,
             stateLabel: (loc.stateTags && loc.stateTags[state]) || state.toUpperCase(),
-            action: action
+            action: c.remediation
           });
-          if (state === 'unknown') {
-            unknowns.push(c.title);
-          }
         }
-      } else if (mode.id === 'tactical' && state !== 'not_applicable' && state !== 'verified') {
-        optionalImprovements.push({
-          id: c.id,
-          title: c.title,
-          state: state,
-          stateLabel: (loc.stateTags && loc.stateTags[state]) || state.toUpperCase(),
-          action: fmt(loc.templates.optionalAction, { remediation: c.remediation })
-        });
       }
     });
 
-    var modeSupported = host.supportedModes.indexOf(mode.id) !== -1;
     var modeSupportStatus = (host.implementationSupport && host.implementationSupport[mode.id]) || 'unsupported';
     var modeSupportDisplay = (loc.supportStatuses && loc.supportStatuses[modeSupportStatus]) || modeSupportStatus;
     var effectiveSteps = modeSupported ? host.steps.slice() : buildUnsupportedSteps(host, mode, modes, loc);
@@ -349,7 +314,7 @@
     }
 
     var supportedModeNames = host.supportedModes.map(function (m) {
-      return code === 'en' ? m : (modes[m] ? modes[m].label : m);
+      return modes[m] ? modes[m].label : m;
     }).join(', ');
 
     var vTemplate = loc.verdicts[verdictCode];
@@ -367,28 +332,17 @@
     var briefLines = [
       br.title,
       '',
-      '- **' + br.scopeTuple + ':** `' + host.id + '` · `' + mode.id + '` · `' + revision + '`',
       '- **' + br.host + ':** ' + host.name + ' (`' + host.id + '`)',
-      '- **' + br.intendedMode + ':** ' + mode.label + ' (`' + mode.id + '` — ' + br.supportWord + ': `' + modeSupportStatus + '`)',
+      '- **' + br.intendedMode + ':** ' + mode.label + ' (`' + mode.id + '`)',
       '- **' + br.verdict + ':** ' + verdictLabel + ' (`' + verdictCode + '`)',
-      '- **' + br.hooksRuntime + ':** ' + host.hooksLabel + ' / ' + host.runtimeLabel,
-      '- **' + br.canonicalSources + ':** `' + CANONICAL_SOURCES.specRepo + '` (`' + CANONICAL_SOURCES.specRevision + '`, ' + CANONICAL_SOURCES.specVersion + ', ' + CANONICAL_SOURCES.specDate + '), `' + CANONICAL_SOURCES.implRepo + '` (`' + CANONICAL_SOURCES.implRevision + '`, ' + CANONICAL_SOURCES.implVersion + ')',
       '',
-      fmt(br.note, { scope: scopeKey }),
+      br.note,
       '',
-      br.hostSection,
-      '- **' + br.verifiedStatus + ':** ' + host.verification,
-      '- **' + br.caveats + ':** ' + host.caveats,
+      br.notesSection,
+      host.caveats,
       '',
       modeSupported ? br.stepsSupported : br.stepsUnsupported,
-      effectiveSteps.map(function (s, idx) { return (idx + 1) + '. ' + s; }).join('\n'),
-      '',
-      fmt(br.controlsSection, { summary: applicableSummary }),
-      controlList.map(function (c) {
-        var reqTag = applicability[c.id] === 'required' ? loc.reqTags.required : loc.reqTags.notRequired;
-        var stTag = (loc.stateTags && loc.stateTags[controls[c.id]]) || controls[c.id].toUpperCase();
-        return '- `' + c.id + '` (' + c.title + ') [' + reqTag + ']: **' + stTag + '**';
-      }).join('\n')
+      effectiveSteps.map(function (s, idx) { return (idx + 1) + '. ' + s; }).join('\n')
     ];
 
     if (blockers.length > 0) {
@@ -398,21 +352,10 @@
       });
     }
 
-    if (unknowns.length > 0) {
-      briefLines.push('', br.unknownsSection, '- ' + unknowns.join(', '));
-    }
-
     if (warnings.length > 0) {
       briefLines.push('', br.warningsSection);
       warnings.forEach(function (w) {
         briefLines.push('- **' + w.title + '** (`' + w.stateLabel + '`): ' + w.action);
-      });
-    }
-
-    if (optionalImprovements.length > 0) {
-      briefLines.push('', fmt(br.optionalSection, { mode: mode.label }));
-      optionalImprovements.forEach(function (o) {
-        briefLines.push('- **' + o.title + '** (`' + o.stateLabel + '`): ' + o.action);
       });
     }
 
@@ -427,10 +370,10 @@
       scope: {
         host: host.id,
         mode: mode.id,
-        revision: revision,
         key: scopeKey
       },
       host: host,
+      supportedModeNames: supportedModeNames,
       mode: mode,
       modeSupported: modeSupported,
       modeSupportStatus: modeSupportStatus,
@@ -444,22 +387,17 @@
       steps: effectiveSteps,
       blockers: blockers,
       warnings: warnings,
-      optionalImprovements: optionalImprovements,
-      unknowns: unknowns,
       verdict: {
         code: verdictCode,
         label: verdictLabel,
         detail: verdictDetail
       },
       requiredEvidence: requiredEvidence,
-      canonicalSources: CANONICAL_SOURCES,
       markdownBrief: briefLines.join('\n')
     };
   }
 
   return {
-    DEFAULT_REVISION: DEFAULT_REVISION,
-    CANONICAL_SOURCES: CANONICAL_SOURCES,
     HOSTS: getHosts('en'),
     MODES: getModes('en'),
     CONTROLS: getControls('en'),

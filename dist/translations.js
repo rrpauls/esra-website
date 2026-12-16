@@ -448,36 +448,36 @@
         hooksPrefix: 'hooks: ',
         supportedPrefix: 'Supported ({status})',
         unsupportedLabel: 'Unsupported on host',
-        requiredBadge: 'Required for mode',
-        optionalBadge: 'Optional / N/A allowed',
-        stepsHeadingSupported: 'Integration steps',
+        modeSupportedTag: 'Supported',
+        modeUnsupportedTag: 'Not supported on this host',
+        manualPrereqNote: 'Manual / selective mode requires no host hooks or prerequisite gates — you can start immediately with portable skills.',
+        unsupportedPrereqNote: 'This mode is not supported on the selected host. Choose a supported mode in Step 02 above.',
+        requiredBadge: 'Required',
+        optionalBadge: 'Optional',
+        stepsHeadingSupported: 'Setup steps',
         stepsHeadingUnsupported: 'Safe alternative steps',
-        noBlockersManual: 'No required control gates for Manual / selective mode. Independent host verification applies only if you opt into tactical or autonomous modes.',
-        noBlockersScoped: 'No mandatory blockers flagged for this scope. Independent host verification remains required.',
-        prefixBlocker: 'Blocker',
+        noBlockersManual: 'No prerequisite gates for Manual / selective mode. Independent host verification applies only if you opt into tactical or autonomous modes.',
+        noBlockersScoped: 'All required prerequisites are marked ready. Independent host verification remains required.',
+        prefixBlocker: 'Open',
         prefixAdvisory: 'Advisory',
         prefixOptional: 'Optional',
-        metaLabels: { scope: 'Scope', support: 'Mode support', verified: 'Verified', caveat: 'Caveat' },
+        metaLabels: { supportedModes: 'Supported modes', notes: 'Environment notes' },
         clipboardCopied: 'Markdown brief copied to clipboard.',
         clipboardUnavailable: 'Clipboard unavailable. Copy the selected brief manually.',
         downloadedBrief: 'Downloaded Markdown brief locally.',
         applicableUnsupported: 'Mode unsupported on {host}',
-        applicableManual: '0 required gates (Manual / selective mode)',
-        applicableScoped: '{verified} / {total} required controls self-reported verified'
+        applicableManual: '0 required prerequisites (Manual mode)',
+        applicableScoped: '{verified} / {total} prerequisites ready'
       },
       stateLabels: {
-        verified: 'Verified',
-        partial: 'Partial',
-        missing: 'Missing',
-        unknown: 'Unknown',
-        not_applicable: 'N/A'
+        ready: 'Ready',
+        partial: 'In progress',
+        missing: 'Not yet'
       },
       stateTags: {
-        verified: 'VERIFIED',
-        partial: 'PARTIAL',
-        missing: 'MISSING',
-        unknown: 'UNKNOWN',
-        not_applicable: 'NOT_APPLICABLE'
+        ready: 'READY',
+        partial: 'IN PROGRESS',
+        missing: 'NOT YET'
       },
       reqTags: { required: 'REQUIRED', notRequired: 'NOT REQUIRED' },
       supportStatuses: {
@@ -508,30 +508,26 @@
       hosts: {
         codex: {
           name: 'OpenAI Codex CLI / Desktop',
-          verification: 'codex-cli 0.177.4 observational & tactical hooks verified; isolated marketplace add/list/remove and --repair verified.',
-          caveats: 'Hooks execute from $CODEX_HOME/hooks.json or .codex/hooks.json (SessionEnd capped at 3s) and require /hooks approval. No native autonomous controller adapter is implemented for Codex. Edge catalog is esra-agents-edge; stable branch not yet promoted.',
+          caveats: 'Hooks execute from $CODEX_HOME/hooks.json or .codex/hooks.json (SessionEnd capped at 3s) and require /hooks approval. No native autonomous controller adapter is implemented for Codex.',
           steps: [
             'Verify Python 3.10+ is available in the Codex execution environment.',
-            'Add the edge marketplace: codex plugin marketplace add https://github.com/rrpauls/esra-agents/',
-            'Install the plugin: codex plugin add esra-agents@esra-agents-edge',
-            'For lifecycle hooks, configure $CODEX_HOME/hooks.json (or .codex/hooks.json) and approve in /hooks.',
+            'Add the plugin marketplace: codex plugin marketplace add https://github.com/rrpauls/esra-agents/',
+            'Install the plugin following INSTALL.md and approve lifecycle hooks in /hooks.',
             'Keep default observational mode first; opt into tactical Joker only after verifying hook trust.'
           ]
         },
         'claude-code': {
           name: 'Claude Code',
-          verification: 'Strict plugin/marketplace manifests and isolated tracked Git install/list/update/remove verified. Default hooks/hooks.json runs observational esra_hook.py.',
-          caveats: 'Live model-backed hook dispatch, tactical opt-in hooks, and auto-update consent UI remain pending live verification. No native autonomous controller adapter is implemented.',
+          caveats: 'Default hooks/hooks.json runs observational esra_hook.py. Live model-backed hook dispatch and tactical opt-in hooks require local verification. No native autonomous controller adapter is implemented.',
           steps: [
             'Verify Python 3.10+ is available in the host environment.',
-            'Install via native marketplace or tracked Git checkout from rrpauls/esra-agents.',
+            'Install via native marketplace or tracked Git checkout from rrpauls/esra-agents (see INSTALL.md).',
             'Confirm skill discovery and observational hook registration in an isolated workspace before opting into tactical mode.'
           ]
         },
         hermes: {
           name: 'Hermes Agent / Desktop',
-          verification: 'Observational and live tactical Joker verified against isolated hermes -z; native plugin doctor and --repair verified. Isolated 10-scenario host gate passed in plugin/controller tests.',
-          caveats: 'Hermes accepts only a full 40-character commit SHA for --ref. Model-backed cron sessions, managed git update/pin, and 7-day cross-host soak remain pending (v0.3.0 not released yet).',
+          caveats: 'Native plugin doctor and --repair supported; Hermes accepts only a full 40-character commit SHA for --ref. Autonomous promotion still requires the 10-scenario host gate and 7-day soak.',
           steps: [
             'Verify Python 3.10+ and Hermes CLI availability.',
             'Install using git (pinning a full 40-character SHA for immutable --ref), local path, or verified release archive.',
@@ -540,17 +536,15 @@
         },
         antigravity: {
           name: 'Google Antigravity CLI / IDE / 2.0',
-          verification: 'Isolated agy plugin lifecycle, --repair, and live agy 1.5.30 observational and tactical hooks verified.',
           caveats: 'Local-path or release-zip install; verify SHA256SUMS when using release archives. No native autonomous controller adapter is implemented.',
           steps: [
             'Verify Python 3.10+ and agy CLI availability.',
-            'Install ESRA Agents via local path or verified release ZIP.',
+            'Install ESRA Agents via local path or verified release ZIP (see INSTALL.md).',
             'Verify observational hook execution first; enable tactical Joker opt-in explicitly per project/profile.'
           ]
         },
         mcode: {
           name: 'MiniMax Code (mcode) CLI',
-          verification: 'Live-verified on mcode 0.8.8 (fresh install, --repair, observational & tactical PTC/bash hooks, privacy & 0700/0600 permissions).',
           caveats: 'Requires local-path, release-zip, or git install; verify file permissions (0700/0600) on state directories. No native autonomous controller adapter is implemented.',
           steps: [
             'Verify Python 3.10+ and mcode CLI.',
@@ -560,8 +554,7 @@
         },
         cline: {
           name: 'Cline CLI / IDE',
-          verification: 'Live-verified on cline 3.0.76 (fresh install, --repair, PreToolUse/PostToolUse <hook_context> injection, privacy & 0700/0600).',
-          caveats: 'Pre-stop audit is unsupported in Cline file hooks. No native autonomous controller adapter is implemented.',
+          caveats: 'PreToolUse/PostToolUse file hooks are supported, but pre-stop audit is unsupported in Cline file hooks. No native autonomous controller adapter is implemented.',
           steps: [
             'Verify Python 3.10+ and Cline file-hook support.',
             'Install ESRA Agents adapter for Cline and run --repair to validate hook files.',
@@ -570,27 +563,24 @@
         },
         opencode: {
           name: 'OpenCode v2 CLI',
-          verification: 'Verified on opencode v2.4.2 (inline stall-breaker tool.execute.after, session.prompt notices, observational lifecycle, --repair).',
           caveats: 'Pre-stop audit is unsupported in the OpenCode v2 plugin API. No native autonomous controller adapter is implemented.',
           steps: [
-            'Verify OpenCode v2.4.2+ and Python 3.10+.',
-            'Install the OpenCode v2 plugin from local path, release ZIP, or git.',
+            'Verify OpenCode v2 CLI and Python 3.10+.',
+            'Install the OpenCode v2 plugin from local path, release ZIP, or git (see INSTALL.md).',
             'Note limitation: pre-stop audit is unsupported in the v2 plugin API.'
           ]
         },
         openclaw: {
           name: 'OpenClaw Gateway / CLI',
-          verification: 'v0.3.0 prerelease: compiled JS loads, registers 7 hooks, and passes isolated OPENCLAW_STATE_DIR 10-scenario host-gate tests (including Workshop revision binding & canary rollback).',
-          caveats: 'OpenClaw TypeScript plugin implements observational + Skill Workshop autonomous controller hooks rather than esra_joker.py tactical hooks. Live production gateway soak (7 days, >=20 substantial tasks, real promotion + rollback) remains required before stable autonomous claims.',
+          caveats: 'OpenClaw TypeScript plugin implements observational and Skill Workshop autonomous controller hooks rather than tactical Joker hooks. Live production gateway soak (7 days, >=20 substantial tasks, real promotion + rollback) remains required before stable autonomous claims.',
           steps: [
-            'Install the OpenClaw TypeScript adapter (v0.3.0 prerelease or verified git checkout).',
+            'Install the OpenClaw TypeScript adapter from a verified release or git checkout (see INSTALL.md).',
             'Validate hook registration in an isolated OPENCLAW_STATE_DIR.',
             'Complete the 10-scenario host gate, canary verification, and 7-day soak before claiming stable autonomous operation.'
           ]
         },
         'web-only': {
           name: 'Web-only / Manual upload (ChatGPT, Claude, Gemini, Grok Web)',
-          verification: 'Portable skill package contracts verified; web UI upload, persistence, and sync vary by provider.',
           caveats: 'Web-only clients have no general hook access, no guaranteed local filesystem persistence, no tactical Joker hooks, and no autonomous controller.',
           steps: [
             'Download the verified skills bundle (esra-agents-skills.zip or host-specific ZIP) and check SHA256SUMS.',
@@ -600,8 +590,7 @@
         },
         unknown: {
           name: 'Other / Unknown host environment',
-          verification: 'Unverified host: no ESRA adapter or lifecycle contract is confirmed for this environment.',
-          caveats: 'Kandev and similar orchestrators are orchestration environments, not automatically host adapters. Do not assume hook execution, revision binding, or autonomous promotion on an unverified host.',
+          caveats: 'Unverified host environment: do not assume hook execution, revision binding, or autonomous promotion until an adapter and host-gate controls are verified.',
           steps: [
             'Start with manual, portable SKILL.md guidance from rrpauls/esra-agents.',
             'Audit whether the host provides Python 3.10+, deterministic lifecycle hooks, and isolated state directories.',
@@ -664,16 +653,16 @@
           detail: 'Manual control is a valid, safe operating mode — not inferior by definition. No background hooks or autonomous promotion are required or enabled.'
         },
         GATED_HOLD: {
-          label: 'Hold tactical opt-in until required controls are verified',
-          detail: 'Mandatory tactical controls (selectivity, privacy allowlist, thin adapter) cannot be averaged away or waived with NOT_APPLICABLE. Self-reporting is not independent conformance evidence.'
+          label: 'Hold tactical opt-in until required prerequisites are ready',
+          detail: 'All 3 mandatory tactical prerequisites (selectivity, privacy allowlist, thin adapter) must be ready. Self-reporting is a planning aid and not independent conformance evidence.'
         },
         TACTICAL_ELIGIBLE: {
-          label: 'Self-reported controls complete for opt-in tactical Joker',
+          label: 'Self-reported prerequisites ready for opt-in tactical Joker',
           detail: 'Status remains self-reported pending local verification. Tactical opt-in does not require autonomous promotion; tactical receipts remain observations only and grant no write or promotion authority.'
         },
         AUTONOMOUS_BLOCKED: {
-          label: 'Autonomous mode BLOCKED — mandatory gates unverified',
-          detail: 'All 6 mandatory controls, the 10-scenario AUTONOMOUS_HOST_GATE, and stable cross-host qualification (7-day soak, >=20 substantial tasks, 1 real promotion + 1 rollback per host, 0 violations) are required. Missing, unknown, or NOT_APPLICABLE mandatory controls cannot pass.'
+          label: 'Autonomous mode BLOCKED — mandatory prerequisites not ready',
+          detail: 'All 6 mandatory prerequisites, the 10-scenario AUTONOMOUS_HOST_GATE, and stable cross-host qualification (7-day soak, >=20 substantial tasks, 1 real promotion + 1 rollback per host, 0 violations) are required.'
         },
         AUTONOMOUS_READY_FOR_GATE_AUDIT: {
           label: 'Self-reported controls complete — independent audit required',
@@ -700,26 +689,17 @@
         optionalAction: 'Optional for tactical-only operation (required only if advancing to Autonomous mode): {remediation}'
       },
       brief: {
-        title: '# ESRA Integration Brief',
-        scopeTuple: 'Scope Tuple',
+        title: '# ESRA Setup Plan',
         host: 'Host',
-        intendedMode: 'Intended Mode',
-        supportWord: 'support',
+        intendedMode: 'Mode',
         verdict: 'Verdict',
-        hooksRuntime: 'Hooks / Runtime',
-        canonicalSources: 'Canonical Sources',
-        note: '> Note: Browser-generated brief from local self-report scoped to `{scope}`. Self-reporting never establishes conformance, authorization, or autonomous readiness.',
-        hostSection: '## Host Verification & Caveats',
-        verifiedStatus: 'Verified status',
-        caveats: 'Caveats',
-        stepsSupported: '## Integration Steps',
+        note: '> Note: Browser-generated planning brief. Self-reporting never replaces independent host verification.',
+        notesSection: '## Environment Notes',
+        stepsSupported: '## Setup Steps',
         stepsUnsupported: '## Safe Alternative Steps (Mode Unsupported)',
-        controlsSection: '## Control & Evidence Status ({summary})',
-        blockersSection: '## Mandatory Blockers & Next Steps',
-        unknownsSection: '## Unresolved Unknowns',
+        blockersSection: '## Open Prerequisites',
         warningsSection: '## Scope & Host Advisories',
-        optionalSection: '## Optional Future Hardening (Non-Blocking for {mode})',
-        docsSection: '## Required Reference Docs'
+        docsSection: '## Reference Docs'
       }
     },
 
@@ -728,36 +708,36 @@
         hooksPrefix: 'хуки: ',
         supportedPrefix: 'Поддерживается ({status})',
         unsupportedLabel: 'Не поддерживается на хосте',
-        requiredBadge: 'Обязательно для режима',
-        optionalBadge: 'Необязательно / допускается Н/П',
-        stepsHeadingSupported: 'Шаги интеграции',
+        modeSupportedTag: 'Поддерживается',
+        modeUnsupportedTag: 'Не поддерживается на хосте',
+        manualPrereqNote: 'Ручной / выборочный режим не требует хуков хоста или обязательных проверок — вы можете начать сразу с переносимых навыков.',
+        unsupportedPrereqNote: 'Этот режим не поддерживается на выбранном хосте. Выберите поддерживаемый режим на шаге 02 выше.',
+        requiredBadge: 'Обязательно',
+        optionalBadge: 'Необязательно',
+        stepsHeadingSupported: 'Шаги настройки',
         stepsHeadingUnsupported: 'Безопасные альтернативные шаги',
         noBlockersManual: 'Для ручного / выборочного режима обязательных проверок нет. Независимая проверка хоста требуется только при переходе в тактический или автономный режим.',
-        noBlockersScoped: 'Для этой области обязательных блокеров не выявлено. Независимая проверка хоста по-прежнему обязательна.',
-        prefixBlocker: 'Блокер',
+        noBlockersScoped: 'Все обязательные требования отмечены как готовые. Независимая проверка хоста по-прежнему обязательна.',
+        prefixBlocker: 'Открыто',
         prefixAdvisory: 'Рекомендация',
         prefixOptional: 'Опционально',
-        metaLabels: { scope: 'Область', support: 'Поддержка режима', verified: 'Проверено', caveat: 'Ограничение' },
+        metaLabels: { supportedModes: 'Поддерживаемые режимы', notes: 'Особенности среды' },
         clipboardCopied: 'Сводка Markdown скопирована в буфер обмена.',
         clipboardUnavailable: 'Буфер обмена недоступен. Скопируйте выделенный текст вручную.',
         downloadedBrief: 'Файл сводки .md сохранён локально.',
         applicableUnsupported: 'Режим не поддерживается на хосте {host}',
-        applicableManual: 'Обязательных проверок: 0 (ручной / выборочный режим)',
-        applicableScoped: 'По самооценке подтверждено проверок: {verified} из {total}'
+        applicableManual: 'Обязательных требований: 0 (ручной режим)',
+        applicableScoped: 'Готово требований: {verified} из {total}'
       },
       stateLabels: {
-        verified: 'Подтверждено',
-        partial: 'Частично',
-        missing: 'Отсутствует',
-        unknown: 'Неизвестно',
-        not_applicable: 'Неприменимо'
+        ready: 'Готово',
+        partial: 'В процессе',
+        missing: 'Нет'
       },
       stateTags: {
-        verified: 'ПОДТВЕРЖДЕНО',
-        partial: 'ЧАСТИЧНО',
-        missing: 'ОТСУТСТВУЕТ',
-        unknown: 'НЕИЗВЕСТНО',
-        not_applicable: 'НЕПРИМЕНИМО'
+        ready: 'ГОТОВО',
+        partial: 'В ПРОЦЕССЕ',
+        missing: 'НЕТ'
       },
       reqTags: { required: 'ОБЯЗАТЕЛЬНО', notRequired: 'НЕОБЯЗАТЕЛЬНО' },
       supportStatuses: {
@@ -788,30 +768,26 @@
       hosts: {
         codex: {
           name: 'OpenAI Codex CLI / Desktop',
-          verification: 'Проверены хуки наблюдения и тактического режима в codex-cli 0.177.4; в изоляции проверены добавление, список, удаление из каталога и --repair.',
-          caveats: 'Хуки выполняются из $CODEX_HOME/hooks.json или .codex/hooks.json (SessionEnd ограничен 3 с) и требуют одобрения в /hooks. Нативный адаптер автономного контроллера для Codex не реализован. Используется каталог esra-agents-edge; стабильная ветка ещё не обновлена.',
+          caveats: 'Хуки выполняются из $CODEX_HOME/hooks.json или .codex/hooks.json (SessionEnd ограничен 3 с) и требуют одобрения в /hooks. Нативный адаптер автономного контроллера для Codex не реализован.',
           steps: [
             'Убедитесь, что в среде выполнения Codex доступен Python 3.10+.',
-            'Добавьте каталог edge: codex plugin marketplace add https://github.com/rrpauls/esra-agents/',
-            'Установите плагин: codex plugin add esra-agents@esra-agents-edge',
-            'Для хуков жизненного цикла настройте $CODEX_HOME/hooks.json (или .codex/hooks.json) и подтвердите их в /hooks.',
+            'Добавьте каталог плагинов: codex plugin marketplace add https://github.com/rrpauls/esra-agents/',
+            'Установите плагин по инструкции в INSTALL.md и подтвердите хуки жизненного цикла в /hooks.',
             'Сначала оставьте режим наблюдения по умолчанию; включайте тактический Joker только после проверки доверия к хукам.'
           ]
         },
         'claude-code': {
           name: 'Claude Code',
-          verification: 'Проверены строгие манифесты плагина и каталога, а также изолированные установка, список, обновление и удаление отслеживаемой Git-копии. По умолчанию hooks/hooks.json запускает esra_hook.py в режиме наблюдения.',
-          caveats: 'Запуск хуков с реальной моделью, включаемые тактические хуки и интерфейс согласия на автообновление ещё ожидают проверки в живой среде. Нативный адаптер автономного контроллера не реализован.',
+          caveats: 'По умолчанию hooks/hooks.json запускает esra_hook.py в режиме наблюдения. Запуск хуков с реальной моделью и включаемые тактические хуки требуют локальной проверки. Нативный адаптер автономного контроллера не реализован.',
           steps: [
             'Убедитесь, что в хост-среде доступен Python 3.10+.',
-            'Установите из встроенного каталога или отслеживаемой Git-копии rrpauls/esra-agents.',
+            'Установите из встроенного каталога или отслеживаемой Git-копии rrpauls/esra-agents (см. INSTALL.md).',
             'Проверьте обнаружение навыков и регистрацию хуков наблюдения в изолированной рабочей области до включения тактического режима.'
           ]
         },
         hermes: {
           name: 'Hermes Agent / Desktop',
-          verification: 'Хуки наблюдения и живой тактический Joker проверены в изолированном hermes -z; нативные plugin doctor и --repair проверены. Изолированная проверка хоста по 10 сценариям пройдена в тестах плагина и контроллера.',
-          caveats: 'Hermes принимает для --ref только полный 40-символьный SHA коммита. Cron-сессии с моделью, управляемое обновление/фиксация Git и 7-дневная проверка стабильности между хостами ещё не завершены (v0.3.0 ещё не выпущена).',
+          caveats: 'Поддерживаются встроенные plugin doctor и --repair; Hermes принимает для --ref только полный 40-символьный SHA коммита. Автономное внедрение требует прохождения 10-сценарной проверки хоста и 7-дневной выдержки.',
           steps: [
             'Проверьте наличие Python 3.10+ и Hermes CLI.',
             'Установите через Git (закрепив полный 40-символьный SHA для неизменяемого --ref), локальный путь или проверенный архив релиза.',
@@ -820,17 +796,15 @@
         },
         antigravity: {
           name: 'Google Antigravity CLI / IDE / 2.0',
-          verification: 'Проверены изолированный жизненный цикл плагина agy, --repair и живые хуки наблюдения и тактического режима в agy 1.5.30.',
           caveats: 'Установка из локального пути или ZIP-архива релиза; при использовании архивов сверяйте SHA256SUMS. Нативный адаптер автономного контроллера не реализован.',
           steps: [
             'Проверьте наличие Python 3.10+ и agy CLI.',
-            'Установите ESRA Agents из локального пути или проверенного ZIP-архива релиза.',
+            'Установите ESRA Agents из локального пути или проверенного ZIP-архива релиза (см. INSTALL.md).',
             'Сначала проверьте выполнение хуков наблюдения; тактический Joker включайте явно для каждого проекта или профиля.'
           ]
         },
         mcode: {
           name: 'MiniMax Code (mcode) CLI',
-          verification: 'Проверено в живом mcode 0.8.8: чистая установка, --repair, хуки PTC/bash для наблюдения и тактического режима, приватность и права 0700/0600.',
           caveats: 'Требуется установка из локального пути, ZIP-архива релиза или Git; проверьте права доступа (0700/0600) к каталогам состояния. Нативный адаптер автономного контроллера не реализован.',
           steps: [
             'Проверьте наличие Python 3.10+ и mcode CLI.',
@@ -840,8 +814,7 @@
         },
         cline: {
           name: 'Cline CLI / IDE',
-          verification: 'Проверено в живом cline 3.0.76: чистая установка, --repair, внедрение <hook_context> в PreToolUse/PostToolUse, приватность и права 0700/0600.',
-          caveats: 'Аудит перед остановкой не поддерживается в файловых хуках Cline. Нативный адаптер автономного контроллера не реализован.',
+          caveats: 'Поддерживаются файловые хуки PreToolUse/PostToolUse, но аудит перед остановкой в файловых хуках Cline не поддерживается. Нативный адаптер автономного контроллера не реализован.',
           steps: [
             'Проверьте наличие Python 3.10+ и поддержку файловых хуков Cline.',
             'Установите адаптер ESRA Agents для Cline и запустите --repair для проверки файлов хуков.',
@@ -850,27 +823,24 @@
         },
         opencode: {
           name: 'OpenCode v2 CLI',
-          verification: 'Проверено на opencode v2.4.2: встроенное устранение застоя через tool.execute.after, уведомления session.prompt, наблюдательный жизненный цикл и --repair.',
           caveats: 'Аудит перед остановкой не поддерживается в API плагинов OpenCode v2. Нативный адаптер автономного контроллера не реализован.',
           steps: [
-            'Проверьте наличие OpenCode v2.4.2+ и Python 3.10+.',
-            'Установите плагин OpenCode v2 из локального пути, ZIP релиза или Git.',
+            'Проверьте наличие OpenCode v2 CLI и Python 3.10+.',
+            'Установите плагин OpenCode v2 из локального пути, ZIP релиза или Git (см. INSTALL.md).',
             'Учтите ограничение: аудит перед остановкой не поддерживается в API плагинов v2.'
           ]
         },
         openclaw: {
           name: 'OpenClaw Gateway / CLI',
-          verification: 'Предварительный релиз v0.3.0: скомпилированный JS загружается, регистрирует 7 хуков и проходит изолированные тесты проверки хоста по 10 сценариям в OPENCLAW_STATE_DIR (включая привязку версий Workshop и канареечный откат).',
-          caveats: 'TypeScript-плагин OpenClaw реализует хуки наблюдения и автономного контроллера Skill Workshop, а не тактические хуки esra_joker.py. До заявлений о стабильной автономной работе по-прежнему требуется проверка живого рабочего шлюза (7 дней, >=20 существенных задач, реальное внедрение и откат).',
+          caveats: 'TypeScript-плагин OpenClaw реализует хуки наблюдения и автономного контроллера Skill Workshop, а не тактические хуки Joker. До заявлений о стабильной автономной работе требуется проверка рабочего шлюза (7 дней, >=20 существенных задач, реальное внедрение и откат).',
           steps: [
-            'Установите TypeScript-адаптер OpenClaw (предварительный релиз v0.3.0 или проверенную Git-копию).',
+            'Установите TypeScript-адаптер OpenClaw из проверенного релиза или Git-копии (см. INSTALL.md).',
             'Проверьте регистрацию хуков в изолированном OPENCLAW_STATE_DIR.',
             'Завершите проверку хоста по 10 сценариям, канареечную проверку и 7-дневную выдержку до заявлений о стабильной автономной работе.'
           ]
         },
         'web-only': {
           name: 'Только веб / ручная загрузка (ChatGPT, Claude, Gemini, Grok Web)',
-          verification: 'Проверены контракты переносимого пакета навыков; загрузка через веб-интерфейс, сохранение и синхронизация зависят от провайдера.',
           caveats: 'Веб-клиенты не дают общего доступа к хукам, гарантированного локального хранения в файловой системе, хуков тактического Joker и автономного контроллера.',
           steps: [
             'Скачайте проверенный набор навыков (esra-agents-skills.zip или архив для конкретной среды) и проверьте SHA256SUMS.',
@@ -880,8 +850,7 @@
         },
         unknown: {
           name: 'Другая или неизвестная хост-среда',
-          verification: 'Непроверенный хост: для этой среды не подтверждён ни адаптер ESRA, ни контракт жизненного цикла.',
-          caveats: 'Kandev и аналогичные оркестраторы — это среды оркестрации, а не автоматические адаптеры хоста. Не предполагайте работу хуков, привязку к версии или автономное внедрение на непроверенном хосте.',
+          caveats: 'Непроверенная хост-среда: не предполагайте работу хуков, привязку к версии или автономное внедрение, пока адаптер и контроли проверки хоста не будут подтверждены.',
           steps: [
             'Начните с ручных переносимых инструкций SKILL.md из rrpauls/esra-agents.',
             'Проверьте, предоставляет ли хост Python 3.10+, детерминированные хуки жизненного цикла и изолированные каталоги состояния.',
@@ -944,16 +913,16 @@
           detail: 'Ручное управление — допустимый и безопасный режим работы, не уступающий другим по определению. Фоновые хуки и автономное внедрение не требуются и не включены.'
         },
         GATED_HOLD: {
-          label: 'Воздержитесь от тактического режима до проверки обязательных контролей',
-          detail: 'Обязательные тактические контроли (выборочность, разрешённый список приватности, тонкий адаптер) нельзя усреднить или отменить отметкой «Неприменимо». Самооценка не является независимым подтверждением соответствия.'
+          label: 'Воздержитесь от тактического режима до готовности обязательных требований',
+          detail: 'Все 3 обязательных требования тактического режима (выборочность, разрешённый список приватности, тонкий адаптер) должны быть готовы. Самооценка — инструмент планирования, а не независимое подтверждение.'
         },
         TACTICAL_ELIGIBLE: {
-          label: 'Самооценка контролей для тактического Joker завершена',
+          label: 'Предварительные требования для тактического Joker отмечены как готовые',
           detail: 'До локальной проверки статус остаётся самооценкой. Включение тактического режима не требует автономного внедрения; тактические записи остаются лишь наблюдениями и не дают прав на запись или внедрение.'
         },
         AUTONOMOUS_BLOCKED: {
-          label: 'Автономный режим ЗАБЛОКИРОВАН — обязательные барьеры не подтверждены',
-          detail: 'Требуются все 6 обязательных контролей, 10-сценарный AUTONOMOUS_HOST_GATE и стабильная квалификация между хостами (7-дневная выдержка, >=20 существенных задач, 1 реальное внедрение + 1 откат на хост, 0 нарушений). Отсутствующие, неизвестные или отмеченные как «Неприменимо» обязательные контроли не проходят.'
+          label: 'Автономный режим ЗАБЛОКИРОВАН — обязательные требования не готовы',
+          detail: 'Требуются все 6 обязательных требований, 10-сценарный AUTONOMOUS_HOST_GATE и стабильная квалификация между хостами (7-дневная выдержка, >=20 существенных задач, 1 реальное внедрение + 1 откат на хост, 0 нарушений).'
         },
         AUTONOMOUS_READY_FOR_GATE_AUDIT: {
           label: 'Самооценка контролей завершена — требуется независимый аудит',
@@ -980,26 +949,17 @@
         optionalAction: 'Необязательно для только тактического режима (требуется только при переходе в автономный режим): {remediation}'
       },
       brief: {
-        title: '# Сводка по интеграции ESRA',
-        scopeTuple: 'Кортеж области',
+        title: '# План настройки ESRA',
         host: 'Хост',
-        intendedMode: 'Предполагаемый режим',
-        supportWord: 'поддержка',
-        verdict: 'Результат',
-        hooksRuntime: 'Хуки / среда выполнения',
-        canonicalSources: 'Канонические источники',
-        note: '> Примечание: сводка сформирована в браузере по локальной самооценке для области `{scope}`. Самооценка никогда не устанавливает соответствие, авторизацию или готовность к автономной работе.',
-        hostSection: '## Проверка хоста и ограничения',
-        verifiedStatus: 'Статус проверки',
-        caveats: 'Ограничения',
-        stepsSupported: '## Шаги интеграции',
+        intendedMode: 'Режим',
+        verdict: 'Итог',
+        note: '> Примечание: план сформирован в браузере. Самооценка никогда не заменяет независимую проверку хоста.',
+        notesSection: '## Особенности среды',
+        stepsSupported: '## Шаги настройки',
         stepsUnsupported: '## Безопасные альтернативные шаги (режим не поддерживается)',
-        controlsSection: '## Статус контролей и подтверждений ({summary})',
-        blockersSection: '## Обязательные блокеры и следующие шаги',
-        unknownsSection: '## Неразрешённые неизвестные',
+        blockersSection: '## Открытые требования',
         warningsSection: '## Предупреждения по области и хосту',
-        optionalSection: '## Опциональное усиление на будущее (не блокирует «{mode}»)',
-        docsSection: '## Необходимые справочные документы'
+        docsSection: '## Справочные документы'
       }
     },
 
@@ -1008,36 +968,36 @@
         hooksPrefix: 'āķi: ',
         supportedPrefix: 'Atbalstīts ({status})',
         unsupportedLabel: 'Darbvidē netiek atbalstīts',
-        requiredBadge: 'Obligāti šim režīmam',
-        optionalBadge: 'Neobligāti / atļauts N/P',
-        stepsHeadingSupported: 'Integrācijas soļi',
+        modeSupportedTag: 'Atbalstīts',
+        modeUnsupportedTag: 'Netiek atbalstīts darbvidē',
+        manualPrereqNote: 'Manuālajam / selektīvajam režīmam nav vajadzīgi vides āķi vai priekšnosacījumu pārbaudes — varat sākt uzreiz ar pārnesamām prasmēm.',
+        unsupportedPrereqNote: 'Šis režīms izvēlētajā darbvidē netiek atbalstīts. 02. solī augstāk izvēlieties atbalstītu režīmu.',
+        requiredBadge: 'Obligāts',
+        optionalBadge: 'Izvēles',
+        stepsHeadingSupported: 'Iestatīšanas soļi',
         stepsHeadingUnsupported: 'Droši alternatīvie soļi',
-        noBlockersManual: 'Manuālajam / selektīvajam režīmam obligātu pārbaužu nav. Neatkarīga vides pārbaude nepieciešama tikai tad, ja izvēlaties taktisko vai autonomo režīmu.',
-        noBlockersScoped: 'Šajā tvērumā obligāti šķēršļi nav konstatēti. Neatkarīga vides pārbaude joprojām ir nepieciešama.',
-        prefixBlocker: 'Šķērslis',
+        noBlockersManual: 'Manuālajam / selektīvajam režīmam obligātu priekšnosacījumu nav. Neatkarīga vides pārbaude nepieciešama tikai tad, ja izvēlaties taktisko vai autonomo režīmu.',
+        noBlockersScoped: 'Visi obligātie priekšnosacījumi atzīmēti kā gatavi. Neatkarīga vides pārbaude joprojām ir nepieciešama.',
+        prefixBlocker: 'Atvērts',
         prefixAdvisory: 'Ieteikums',
         prefixOptional: 'Izvēles',
-        metaLabels: { scope: 'Tvērums', support: 'Režīma atbalsts', verified: 'Pārbaudīts', caveat: 'Ierobežojums' },
+        metaLabels: { supportedModes: 'Atbalstītie režīmi', notes: 'Vides piezīmes' },
         clipboardCopied: 'Markdown plāns nokopēts starpliktuvē.',
         clipboardUnavailable: 'Starpliktuve nav pieejama. Nokopējiet atlasīto plānu manuāli.',
         downloadedBrief: 'Markdown plāns (.md) lejupielādēts lokāli.',
         applicableUnsupported: 'Režīms nav atbalstīts darbvidē {host}',
-        applicableManual: 'Obligāto pārbaužu skaits: 0 (manuālais / selektīvais režīms)',
-        applicableScoped: 'Pašnovērtējumā apstiprinātas {verified} no {total} obligātajām pārbaudēm'
+        applicableManual: 'Obligāto priekšnosacījumu: 0 (manuālais režīms)',
+        applicableScoped: 'Gatavi priekšnosacījumi: {verified} no {total}'
       },
       stateLabels: {
-        verified: 'Apstiprināts',
-        partial: 'Daļēji',
-        missing: 'Trūkst',
-        unknown: 'Nav zināms',
-        not_applicable: 'Nav piemērojams'
+        ready: 'Gatavs',
+        partial: 'Procesā',
+        missing: 'Nav'
       },
       stateTags: {
-        verified: 'APSTIPRINĀTS',
-        partial: 'DAĻĒJI',
-        missing: 'TRŪKST',
-        unknown: 'NAV ZINĀMS',
-        not_applicable: 'NAV PIEMĒROJAMS'
+        ready: 'GATAVS',
+        partial: 'PROCESĀ',
+        missing: 'NAV'
       },
       reqTags: { required: 'OBLIGĀTI', notRequired: 'NAV OBLIGĀTI' },
       supportStatuses: {
@@ -1068,30 +1028,26 @@
       hosts: {
         codex: {
           name: 'OpenAI Codex CLI / Desktop',
-          verification: 'Pārbaudīti codex-cli 0.177.4 novērošanas un taktiskie āķi; izolēti pārbaudīta kataloga pievienošana, saraksts, noņemšana un --repair.',
-          caveats: 'Āķi tiek izpildīti no $CODEX_HOME/hooks.json vai .codex/hooks.json (SessionEnd ierobežots līdz 3 s) un prasa apstiprinājumu sadaļā /hooks. Codex nav ieviests vietējais autonomā kontrollera adapteris. Edge katalogs ir esra-agents-edge; stabilais atzars vēl nav atjaunināts.',
+          caveats: 'Āķi tiek izpildīti no $CODEX_HOME/hooks.json vai .codex/hooks.json (SessionEnd ierobežots līdz 3 s) un prasa apstiprinājumu sadaļā /hooks. Codex nav ieviests vietējais autonomā kontrollera adapteris.',
           steps: [
             'Pārliecinieties, ka Codex izpildvidē ir pieejams Python 3.10+.',
-            'Pievienojiet edge katalogu: codex plugin marketplace add https://github.com/rrpauls/esra-agents/',
-            'Instalējiet spraudni: codex plugin add esra-agents@esra-agents-edge',
-            'Dzīves cikla āķiem konfigurējiet $CODEX_HOME/hooks.json (vai .codex/hooks.json) un apstipriniet sadaļā /hooks.',
+            'Pievienojiet spraudņu katalogu: codex plugin marketplace add https://github.com/rrpauls/esra-agents/',
+            'Instalējiet spraudni saskaņā ar INSTALL.md un apstipriniet dzīves cikla āķus sadaļā /hooks.',
             'Vispirms saglabājiet noklusēto novērošanas režīmu; taktisko Joker ieslēdziet tikai pēc āķu uzticamības pārbaudes.'
           ]
         },
         'claude-code': {
           name: 'Claude Code',
-          verification: 'Pārbaudīti stingri spraudņa un kataloga manifesti, kā arī izolēta izsekotas Git kopijas instalēšana, saraksts, atjaunināšana un noņemšana. Noklusētais hooks/hooks.json palaiž esra_hook.py novērošanas režīmā.',
-          caveats: 'Āķu izsaukšana ar reālu modeli, izvēles taktiskie āķi un automātisko atjauninājumu piekrišanas saskarne vēl gaida pārbaudi darbībā. Vietējais autonomā kontrollera adapteris nav ieviests.',
+          caveats: 'Noklusētais hooks/hooks.json palaiž esra_hook.py novērošanas režīmā. Āķu izsaukšana ar reālu modeli un izvēles taktiskie āķi jāpārbauda lokāli. Vietējais autonomā kontrollera adapteris nav ieviests.',
           steps: [
             'Pārliecinieties, ka darbvidē ir pieejams Python 3.10+.',
-            'Instalējiet no iebūvētā kataloga vai izsekotas Git kopijas rrpauls/esra-agents.',
+            'Instalējiet no iebūvētā kataloga vai izsekotas Git kopijas rrpauls/esra-agents (skatiet INSTALL.md).',
             'Pirms taktiskā režīma ieslēgšanas izolētā darbvietā pārbaudiet prasmju atrašanu un novērošanas āķu reģistrāciju.'
           ]
         },
         hermes: {
           name: 'Hermes Agent / Desktop',
-          verification: 'Novērošanas āķi un dzīvais taktiskais Joker pārbaudīti izolētā hermes -z; pārbaudīts vietējais plugin doctor un --repair. Izolēta vides pārbaude 10 scenārijos izturēta spraudņa un kontrollera testos.',
-          caveats: 'Hermes parametram --ref pieņem tikai pilnu 40 rakstzīmju komita SHA. Cron sesijas ar modeli, pārvaldīta Git atjaunināšana/fiksēšana un 7 dienu stabilitātes pārbaude dažādās vidēs vēl gaida (v0.3.0 vēl nav izlaista).',
+          caveats: 'Atbalstīti iebūvētie plugin doctor un --repair; Hermes parametram --ref pieņem tikai pilnu 40 rakstzīmju komita SHA. Autonomai ieviešanai nepieciešama 10 scenāriju vides pārbaude un 7 dienu novērošana.',
           steps: [
             'Pārbaudiet Python 3.10+ un Hermes CLI pieejamību.',
             'Instalējiet ar Git (nemainīgam --ref fiksējot pilnu 40 rakstzīmju SHA), no lokāla ceļa vai pārbaudīta laidiena arhīva.',
@@ -1100,17 +1056,15 @@
         },
         antigravity: {
           name: 'Google Antigravity CLI / IDE / 2.0',
-          verification: 'Pārbaudīts izolēts agy spraudņa dzīves cikls, --repair un dzīvie novērošanas un taktiskie āķi agy 1.5.30.',
           caveats: 'Instalēšana no lokāla ceļa vai laidiena ZIP; izmantojot arhīvus, pārbaudiet SHA256SUMS. Vietējais autonomā kontrollera adapteris nav ieviests.',
           steps: [
             'Pārbaudiet Python 3.10+ un agy CLI pieejamību.',
-            'Instalējiet ESRA Agents no lokāla ceļa vai pārbaudīta laidiena ZIP.',
+            'Instalējiet ESRA Agents no lokāla ceļa vai pārbaudīta laidiena ZIP (skatiet INSTALL.md).',
             'Vispirms pārbaudiet novērošanas āķu izpildi; taktisko Joker ieslēdziet skaidri katram projektam vai profilam.'
           ]
         },
         mcode: {
           name: 'MiniMax Code (mcode) CLI',
-          verification: 'Pārbaudīts darbojošā mcode 0.8.8: jauna instalācija, --repair, novērošanas un taktiskie PTC/bash āķi, privātums un 0700/0600 tiesības.',
           caveats: 'Nepieciešama instalēšana no lokāla ceļa, laidiena ZIP vai Git; pārbaudiet stāvokļa direktoriju piekļuves tiesības (0700/0600). Vietējais autonomā kontrollera adapteris nav ieviests.',
           steps: [
             'Pārbaudiet Python 3.10+ un mcode CLI.',
@@ -1120,8 +1074,7 @@
         },
         cline: {
           name: 'Cline CLI / IDE',
-          verification: 'Pārbaudīts darbojošā cline 3.0.76: jauna instalācija, --repair, <hook_context> ievade PreToolUse/PostToolUse, privātums un 0700/0600 tiesības.',
-          caveats: 'Cline failu āķi neatbalsta auditu pirms apturēšanas. Vietējais autonomā kontrollera adapteris nav ieviests.',
+          caveats: 'PreToolUse/PostToolUse failu āķi tiek atbalstīti, bet Cline failu āķi neatbalsta auditu pirms apturēšanas. Vietējais autonomā kontrollera adapteris nav ieviests.',
           steps: [
             'Pārbaudiet Python 3.10+ un Cline failu āķu atbalstu.',
             'Instalējiet ESRA Agents adapteri Cline un palaidiet --repair, lai pārbaudītu āķu failus.',
@@ -1130,27 +1083,24 @@
         },
         opencode: {
           name: 'OpenCode v2 CLI',
-          verification: 'Pārbaudīts opencode v2.4.2: iestrēgšanas novēršana ar tool.execute.after, session.prompt paziņojumi, novērošanas dzīves cikls un --repair.',
           caveats: 'OpenCode v2 spraudņa API neatbalsta auditu pirms apturēšanas. Vietējais autonomā kontrollera adapteris nav ieviests.',
           steps: [
-            'Pārbaudiet OpenCode v2.4.2+ un Python 3.10+.',
-            'Instalējiet OpenCode v2 spraudni no lokāla ceļa, laidiena ZIP vai Git.',
+            'Pārbaudiet OpenCode v2 CLI un Python 3.10+.',
+            'Instalējiet OpenCode v2 spraudni no lokāla ceļa, laidiena ZIP vai Git (skatiet INSTALL.md).',
             'Ierobežojums: v2 spraudņa API neatbalsta auditu pirms apturēšanas.'
           ]
         },
         openclaw: {
           name: 'OpenClaw Gateway / CLI',
-          verification: 'v0.3.0 pirmslaidiens: kompilētais JS tiek ielādēts, reģistrē 7 āķus un iztur izolētus vides pārbaudes testus 10 scenārijos OPENCLAW_STATE_DIR (tostarp Workshop versijas piesaisti un izmēģinājuma atcelšanu).',
-          caveats: 'OpenClaw TypeScript spraudnis īsteno novērošanas un Skill Workshop autonomā kontrollera āķus, nevis esra_joker.py taktiskos āķus. Pirms apgalvojumiem par stabilu autonomu darbību joprojām nepieciešama reālas produkcijas vārtejas pārbaude (7 dienas, >=20 būtiski uzdevumi, reāla ieviešana un atcelšana).',
+          caveats: 'OpenClaw TypeScript spraudnis īsteno novērošanas un Skill Workshop autonomā kontrollera āķus, nevis taktiskā Joker āķus. Pirms apgalvojumiem par stabilu autonomu darbību nepieciešama produkcijas vārtejas pārbaude (7 dienas, >=20 būtiski uzdevumi, reāla ieviešana un atcelšana).',
           steps: [
-            'Instalējiet OpenClaw TypeScript adapteri (v0.3.0 pirmslaidienu vai pārbaudītu Git kopiju).',
+            'Instalējiet OpenClaw TypeScript adapteri no pārbaudīta laidiena vai Git kopijas (skatiet INSTALL.md).',
             'Pārbaudiet āķu reģistrāciju izolētā OPENCLAW_STATE_DIR.',
             'Pabeidziet vides pārbaudi 10 scenārijos, izmēģinājuma pārbaudi un 7 dienu novērošanu, pirms apgalvojat, ka autonomā darbība ir stabila.'
           ]
         },
         'web-only': {
           name: 'Tikai tīmeklis / manuāla augšupielāde (ChatGPT, Claude, Gemini, Grok Web)',
-          verification: 'Pārnesamās prasmju pakotnes kontrakti ir pārbaudīti; augšupielāde tīmekļa saskarnē, saglabāšana un sinhronizācija ir atkarīga no pakalpojuma sniedzēja.',
           caveats: 'Tīmekļa klientiem nav vispārīgas piekļuves āķiem, garantētas saglabāšanas lokālajā failu sistēmā, taktiskā Joker āķu vai autonoma kontrollera.',
           steps: [
             'Lejupielādējiet pārbaudītu prasmju pakotni (esra-agents-skills.zip vai videi paredzētu ZIP) un pārbaudiet SHA256SUMS.',
@@ -1160,8 +1110,7 @@
         },
         unknown: {
           name: 'Cita vai nezināma darbvide',
-          verification: 'Nepārbaudīta darbvide: ESRA adapteris un dzīves cikla kontrakts šai videi nav apstiprināts.',
-          caveats: 'Kandev un līdzīgi orķestratori ir orķestrācijas vides, nevis automātiski vides adapteri. Nepārbaudītā vidē nepieņemiet, ka darbojas āķi, versijas piesaiste vai autonoma ieviešana.',
+          caveats: 'Nepārbaudīta darbvide: nepieņemiet, ka darbojas āķi, versijas piesaiste vai autonoma ieviešana, kamēr adapteris un vides pārbaudes nav apstiprinātas.',
           steps: [
             'Sāciet ar manuāli izmantojamām pārnesamām SKILL.md instrukcijām no rrpauls/esra-agents.',
             'Pārbaudiet, vai vide nodrošina Python 3.10+, deterministiskus dzīves cikla āķus un izolētas stāvokļa direktorijas.',
@@ -1224,16 +1173,16 @@
           detail: 'Manuāla vadība ir derīgs un drošs režīms, kas pats par sevi nav zemāks par citiem. Fona āķi un autonoma ieviešana nav nepieciešami un nav ieslēgti.'
         },
         GATED_HOLD: {
-          label: 'Neieslēdziet taktisko režīmu, kamēr obligātās pārbaudes nav apstiprinātas',
-          detail: 'Obligātās taktiskā režīma pārbaudes (atlase, privātuma atļauto saraksts un vienkāršs adapteris) nevar aizstāt ar vidējo vērtējumu vai atcelt ar atzīmi «Nav piemērojams». Pašnovērtējums nav neatkarīgs atbilstības pierādījums.'
+          label: 'Neieslēdziet taktisko režīmu, kamēr obligātie priekšnosacījumi nav gatavi',
+          detail: 'Visiem 3 obligātajiem taktiskā režīma priekšnosacījumiem (atlase, privātuma atļauto saraksts un vienkāršs adapteris) jābūt gataviem. Pašnovērtējums ir plānošanas palīglīdzeklis, nevis neatkarīgs pierādījums.'
         },
         TACTICAL_ELIGIBLE: {
-          label: 'Pēc pašnovērtējuma taktiskā Joker pārbaudes ir pabeigtas',
+          label: 'Taktiskā Joker priekšnosacījumi atzīmēti kā gatavi',
           detail: 'Līdz vietējai pārbaudei statuss paliek pašnovērtējums. Taktiskajam režīmam nav vajadzīga autonoma ieviešana; tā ieraksti ir tikai novērojumi un nepiešķir rakstīšanas vai ieviešanas tiesības.'
         },
         AUTONOMOUS_BLOCKED: {
-          label: 'Autonomais režīms BLOĶĒTS — obligātās pārbaudes nav apstiprinātas',
-          detail: 'Nepieciešamas visas 6 obligātās pārbaudes, AUTONOMOUS_HOST_GATE ar 10 scenārijiem un stabilitātes apstiprināšana dažādās vidēs (7 dienu novērošana, vismaz 20 būtiski uzdevumi, 1 reāla ieviešana + 1 atcelšana katrā vidē, bez pārkāpumiem). Trūkstošas, nezināmas vai kā «Nav piemērojams» atzīmētas obligātās pārbaudes netiek pieņemtas.'
+          label: 'Autonomais režīms BLOĶĒTS — obligātie priekšnosacījumi nav gatavi',
+          detail: 'Nepieciešami visi 6 obligātie priekšnosacījumi, AUTONOMOUS_HOST_GATE ar 10 scenārijiem un stabilitātes apstiprināšana dažādās vidēs (7 dienu novērošana, vismaz 20 būtiski uzdevumi, 1 reāla ieviešana + 1 atcelšana katrā vidē, bez pārkāpumiem).'
         },
         AUTONOMOUS_READY_FOR_GATE_AUDIT: {
           label: 'Pēc pašnovērtējuma pārbaudes pabeigtas — nepieciešams neatkarīgs audits',
@@ -1260,26 +1209,17 @@
         optionalAction: 'Neobligāti tikai taktiskajam režīmam (obligāti tikai pārejot uz autonomo režīmu): {remediation}'
       },
       brief: {
-        title: '# ESRA integrācijas pārskats',
-        scopeTuple: 'Tvērums',
+        title: '# ESRA iestatīšanas plāns',
         host: 'Darbvide',
-        intendedMode: 'Paredzētais režīms',
-        supportWord: 'atbalsts',
+        intendedMode: 'Režīms',
         verdict: 'Rezultāts',
-        hooksRuntime: 'Āķi / izpildvide',
-        canonicalSources: 'Pamatavoti',
-        note: '> Piezīme: pārskats veidots pārlūkā no lokāla pašnovērtējuma tvērumam `{scope}`. Pašnovērtējums nekad neapliecina atbilstību, atļaujas vai gatavību autonomai darbībai.',
-        hostSection: '## Vides pārbaude un ierobežojumi',
-        verifiedStatus: 'Pārbaudes statuss',
-        caveats: 'Ierobežojumi',
-        stepsSupported: '## Integrācijas soļi',
+        note: '> Piezīme: pārlūkā sagatavots plāns. Pašnovērtējums nekad neaizstāj neatkarīgu vides pārbaudi.',
+        notesSection: '## Vides piezīmes',
+        stepsSupported: '## Iestatīšanas soļi',
         stepsUnsupported: '## Droši alternatīvie soļi (režīms nav atbalstīts)',
-        controlsSection: '## Pārbaužu un pierādījumu statuss ({summary})',
-        blockersSection: '## Obligātie šķēršļi un nākamie soļi',
-        unknownsSection: '## Neatbildētie jautājumi',
+        blockersSection: '## Atvērtie priekšnosacījumi',
         warningsSection: '## Tvēruma un vides ieteikumi',
-        optionalSection: '## Papildu stiprināšana nākotnei (nebloķē «{mode}»)',
-        docsSection: '## Nepieciešamie dokumenti'
+        docsSection: '## Atsauces dokumenti'
       }
     }
   };
