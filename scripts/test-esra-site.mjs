@@ -179,6 +179,46 @@ export function runEsraSiteTests() {
   assert.match(hermesReady.markdownBrief, /1044a61/);
   count++;
 
+  // 13. Localized Playground and Navigator smoke tests across en, ru, lv
+  const translations = require('../dist/translations.js');
+  for (const lang of ['en', 'ru', 'lv']) {
+    const cycle = translations.cycleStages[lang];
+    assert.equal(cycle.stages.length, 8);
+    for (const scId of ['success', 'insufficient', 'protected', 'routine']) {
+      for (const overrides of [
+        {},
+        { targetProtected: true, humanApproved: false },
+        { targetProtected: true, humanApproved: true, staleRevision: true },
+        { insufficientEvidence: true }
+      ]) {
+        const trace = playground.computeTrace(scId, overrides, lang);
+        assert.equal(trace.steps.length, 8);
+        for (const step of trace.steps) {
+          assert.ok(step.stage && !/\{[a-zA-Z0-9_]+\}/.test(step.accessible), `Missing template substitution in ${lang}/${scId}`);
+          assert.ok(!/\{[a-zA-Z0-9_]+\}/.test(step.technical), `Missing technical substitution in ${lang}/${scId}`);
+          assert.ok(step.verdictLabel && step.verdictLabel.length > 0);
+        }
+      }
+    }
+    const hosts = navigator.getHosts(lang);
+    for (const hostId of Object.keys(hosts)) {
+      for (const modeId of ['manual', 'tactical', 'autonomous']) {
+        const res = navigator.evaluateIntegration({
+          host: hostId,
+          mode: modeId,
+          controls: { selectivity: 'verified', privacy: 'partial', adapter: 'unknown', evaluation: 'not_applicable' },
+          lang
+        });
+        assert.ok(res.verdict.label && !/\{[a-zA-Z0-9_]+\}/.test(res.verdict.detail));
+        assert.ok(!/\{[a-zA-Z0-9_]+\}/.test(res.markdownBrief), `Unreplaced template in ${lang} brief for ${hostId}/${modeId}`);
+        if (lang === 'lv') {
+          assert.doesNotMatch(res.markdownBrief, /resursdator/i);
+        }
+      }
+    }
+  }
+  count++;
+
   return count;
 }
 

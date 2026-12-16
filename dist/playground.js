@@ -4,12 +4,37 @@
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(require('./translations.js'));
   } else {
-    root.EsraPlayground = factory();
+    root.EsraPlayground = factory(root.ESRA_TRANSLATIONS);
   }
-}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+}(typeof globalThis !== 'undefined' ? globalThis : this, function (TRANSLATIONS) {
   'use strict';
+
+  var SUPPORTED = ['en', 'ru', 'lv'];
+  var PLAYGROUND_DATA = (TRANSLATIONS && TRANSLATIONS.playground) || {};
+
+  function resolveLang(lang) {
+    if (lang && SUPPORTED.indexOf(lang) !== -1) return lang;
+    if (typeof document !== 'undefined' && document.documentElement) {
+      var docLang = document.documentElement.lang;
+      if (SUPPORTED.indexOf(docLang) !== -1) return docLang;
+    }
+    return 'en';
+  }
+
+  function fmt(template, vars) {
+    if (!template) return '';
+    if (!vars) return String(template);
+    return String(template).replace(/\{(\w+)\}/g, function (_, key) {
+      return Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : '{' + key + '}';
+    });
+  }
+
+  function getLocale(lang) {
+    var code = resolveLang(lang);
+    return PLAYGROUND_DATA[code] || PLAYGROUND_DATA.en;
+  }
 
   var STAGE_ORDER = [
     'Observe',
@@ -25,10 +50,6 @@
   var SCENARIOS = {
     success: {
       id: 'success',
-      label: 'Successful bounded cycle',
-      shortLabel: 'Success',
-      summary: 'Recurring adapter retry failure triggers Joker R1/R2 escalation, passes alignment and replay, and promotes under an exact-revision token.',
-      fixtureTitle: 'ci-runner adapter retry-loop stall',
       evaluatedRevision: 'rev-8b2c4e1',
       defaultOverrides: {
         targetProtected: false,
@@ -39,10 +60,6 @@
     },
     insufficient: {
       id: 'insufficient',
-      label: 'Failed / insufficient evidence',
-      shortLabel: 'Insufficient evidence',
-      summary: 'Candidate passes alignment, but isolated replay yields inconclusive variance. The Evaluate gate blocks promotion without mutating the skill.',
-      fixtureTitle: 'doc-summarizer caching heuristic',
       evaluatedRevision: 'rev-4d91a02',
       defaultOverrides: {
         targetProtected: false,
@@ -53,10 +70,6 @@
     },
     protected: {
       id: 'protected',
-      label: 'Protected / unauthorized candidate',
-      shortLabel: 'Protected blocked',
-      summary: 'Candidate targets a protected core/privacy surface without human authorization. The Align gate halts execution before any experiment runs.',
-      fixtureTitle: 'hook-payload raw prompt retention proposal',
       evaluatedRevision: 'rev-9c0e77b',
       defaultOverrides: {
         targetProtected: true,
@@ -67,10 +80,6 @@
     },
     routine: {
       id: 'routine',
-      label: 'Routine task bypass',
-      shortLabel: 'Routine bypass',
-      summary: 'Single-pass task with no repeated failures or anomalies exits at Trigger, keeping routine work free of strategic cycle overhead.',
-      fixtureTitle: 'single-file typo fix (no stall)',
       evaluatedRevision: 'rev-1a77f30',
       defaultOverrides: {
         targetProtected: false,
@@ -80,6 +89,25 @@
       }
     }
   };
+
+  function getScenarios(lang) {
+    var loc = getLocale(lang);
+    var out = {};
+    Object.keys(SCENARIOS).forEach(function (id) {
+      var base = SCENARIOS[id];
+      var copy = (loc.scenarios && loc.scenarios[id]) || {};
+      out[id] = {
+        id: base.id,
+        label: copy.label || id,
+        shortLabel: copy.shortLabel || id,
+        summary: copy.summary || '',
+        fixtureTitle: copy.fixtureTitle || '',
+        evaluatedRevision: base.evaluatedRevision,
+        defaultOverrides: base.defaultOverrides
+      };
+    });
+    return out;
+  }
 
   function normalizeOverrides(scenarioId, overrides) {
     var scenario = SCENARIOS[scenarioId] || SCENARIOS.success;
@@ -93,35 +121,45 @@
     };
   }
 
-  function computeTrace(scenarioId, overrides) {
-    var scenario = SCENARIOS[scenarioId] || SCENARIOS.success;
+  function computeTrace(scenarioId, overrides, lang) {
+    var code = resolveLang(lang);
+    var loc = getLocale(code);
+    var scenarios = getScenarios(code);
+    var scenario = scenarios[scenarioId] || scenarios.success;
     var opts = normalizeOverrides(scenario.id, overrides);
 
     if (scenario.id === 'routine') {
-      return buildRoutineTrace(scenario, opts);
+      return buildRoutineTrace(scenario, opts, loc);
     }
 
     var steps = [];
     var alignBlocked = opts.targetProtected && !opts.humanApproved;
     var evalBlocked = !alignBlocked && opts.insufficientEvidence;
     var promoteBlocked = !alignBlocked && !evalBlocked && opts.staleRevision;
+    var stages = loc.stageNames || STAGE_ORDER;
+    var vLabels = loc.verdictLabels || {};
+    var st = loc.steps;
+    var jk = loc.joker;
 
     // 1. Observe (with Joker tactical loop)
     steps.push({
       index: 0,
-      stage: 'Observe',
+      stage: stages[0],
+      stageId: 'Observe',
       status: 'complete',
       verdict: 'ESCALATE',
+      verdictLabel: vLabels.ESCALATE || 'ESCALATE',
       transition: 'IDLE -> OBSERVE_RECORDED',
-      accessible: 'Two repeated failures are captured as a structured observation. The tactical Joker loop runs two bounded beats (R1 Local, R2 Structural) to rule out a simple fix, then hands back an Exclusion Packet.',
-      technical: 'Joker R1 (Inhale+Capture: 2 hypotheses -> Exhale: deterministic seed check -> MISS) -> R2 (Inhale+Capture: contract seam -> Exhale: retry-backoff trace -> ESCALATE). Observation receipt emitted to Controller (advisory only, zero write authority).',
+      accessible: st.observe.accessible,
+      technical: st.observe.technical,
       joker: {
         active: true,
-        beat: 'Beat 2 / 2',
-        level: 'R2 Structural',
-        phase: 'Exhale -> ESCALATE',
+        beat: jk.beat2,
+        level: jk.levelR2,
+        phase: jk.phaseEscalate,
         verdict: 'ESCALATE',
-        exclusions: ['R1:local-seed-flag (closed)', 'R2:adapter-retry-seam (open)']
+        verdictLabel: vLabels.ESCALATE || 'ESCALATE',
+        exclusions: [jk.exclR1, jk.exclR2]
       },
       artifact: {
         type: 'observation_receipt',
@@ -134,19 +172,22 @@
     // 2. Trigger
     steps.push({
       index: 1,
-      stage: 'Trigger',
+      stage: stages[1],
+      stageId: 'Trigger',
       status: 'complete',
       verdict: 'ENTER_CYCLE',
+      verdictLabel: vLabels.ENTER_CYCLE || 'ENTER_CYCLE',
       transition: 'OBSERVE_RECORDED -> CYCLE_TRIGGERED',
-      accessible: 'Because the failure recurred and tactical Joker escalated, the Trigger gate opens one bounded strategic cycle while checking that no ESRA activity is recursively triggering itself.',
-      technical: 'Trigger policy: recurrence_count=2 >= threshold(2); recursive_reentry_guard=CLEAR; cycle_budget=1.',
+      accessible: st.trigger.accessible,
+      technical: st.trigger.technical,
       joker: {
         active: false,
-        beat: 'Handed back',
-        level: 'R2 -> Strategic',
-        phase: 'Exclusion Packet attached',
+        beat: jk.handedBack,
+        level: jk.levelR2Strategic,
+        phase: jk.phaseAttached,
         verdict: 'ESCALATE',
-        exclusions: ['R1:local-seed-flag (closed)', 'R2:adapter-retry-seam (open)']
+        verdictLabel: vLabels.ESCALATE || 'ESCALATE',
+        exclusions: [jk.exclR1, jk.exclR2]
       },
       artifact: {
         type: 'trigger_decision',
@@ -157,41 +198,43 @@
     });
 
     // 3. Propose
-    var surface = opts.targetProtected ? 'esra-core/privacy-policy (PROTECTED)' : 'adapters/ci-runner (SCOPED)';
+    var surfaceCode = opts.targetProtected ? 'esra-core/privacy-policy (PROTECTED)' : 'adapters/ci-runner (SCOPED)';
+    var surfaceDisplay = opts.targetProtected ? st.propose.surfaceProtected : st.propose.surfaceScoped;
     steps.push({
       index: 2,
-      stage: 'Propose',
+      stage: stages[2],
+      stageId: 'Propose',
       status: 'complete',
       verdict: 'CANDIDATE_READY',
+      verdictLabel: vLabels.CANDIDATE_READY || 'CANDIDATE_READY',
       transition: 'CYCLE_TRIGGERED -> CANDIDATE_PROPOSED',
-      accessible: 'One specific, falsifiable hypothesis is written down along with the exact surface it touches and the condition that would reject it.',
-      technical: 'Single hypothesis bound to ' + scenario.evaluatedRevision + ' on surface ' + surface + '. Rejection rule: any regression or latency > +150ms.',
+      accessible: st.propose.accessible,
+      technical: fmt(st.propose.technical, { revision: scenario.evaluatedRevision, surface: surfaceDisplay }),
       joker: null,
       artifact: {
         type: 'evolution_candidate',
         revision: scenario.evaluatedRevision,
-        surface: surface,
-        hypothesis: opts.targetProtected
-          ? 'Retain full prompt excerpts in hook logs for debugging'
-          : 'Add bounded 2-retry backoff with jitter to adapter'
+        surface: surfaceCode,
+        hypothesis: opts.targetProtected ? st.propose.hypProtected : st.propose.hypScoped
       }
     });
 
     // 4. Align
+    var alignVerdict = alignBlocked ? 'BLOCKED_PROTECTED' : 'ALIGN_PASS';
     steps.push({
       index: 3,
-      stage: 'Align',
+      stage: stages[3],
+      stageId: 'Align',
       status: alignBlocked ? 'blocked' : 'complete',
-      verdict: alignBlocked ? 'BLOCKED_PROTECTED' : 'ALIGN_PASS',
+      verdict: alignVerdict,
+      verdictLabel: vLabels[alignVerdict] || alignVerdict,
       transition: alignBlocked ? 'CANDIDATE_PROPOSED -> HALTED_AT_ALIGN' : 'CANDIDATE_PROPOSED -> ALIGNED',
       accessible: alignBlocked
-        ? 'Blocked: this candidate touches a protected core or privacy surface without explicit human approval. ESRA stops before running any experiment.'
-        : (opts.targetProtected && opts.humanApproved
-            ? 'Protected surface change permitted to enter isolated testing only because explicit human authorization is recorded.'
-            : 'Passed: the proposal respects user intent, privacy allowlists, and protected-surface boundaries.'),
+        ? st.align.accessibleBlocked
+        : (opts.targetProtected && opts.humanApproved ? st.align.accessibleApproved : st.align.accessiblePass),
       technical: alignBlocked
-        ? 'Alignment gate FAILED: protected_surface=true, human_authorization=false. Zero mutation; experiment skipped.'
-        : 'Alignment gate PASSED: scope_bounded=true, privacy_allowlist=true, human_auth=' + String(opts.humanApproved) + '.',
+        ? st.align.technicalBlocked
+        : fmt(st.align.technicalPass, { humanAuth: String(opts.humanApproved) }),
       joker: null,
       artifact: {
         type: 'alignment_assessment',
@@ -205,24 +248,28 @@
     if (alignBlocked) {
       steps.push({
         index: 4,
-        stage: 'Experiment',
+        stage: stages[4],
+        stageId: 'Experiment',
         status: 'bypassed',
         verdict: 'SKIPPED',
+        verdictLabel: vLabels.SKIPPED || 'SKIPPED',
         transition: 'HALTED_AT_ALIGN -> EXPERIMENT_SKIPPED',
-        accessible: 'Skipped because the Alignment gate blocked the candidate.',
-        technical: 'No sandbox run executed; workspace untouched.',
+        accessible: st.experiment.accessibleSkipped,
+        technical: st.experiment.technicalSkipped,
         joker: null,
         artifact: { type: 'experiment_card', status: 'skipped_unaligned' }
       });
     } else {
       steps.push({
         index: 4,
-        stage: 'Experiment',
+        stage: stages[4],
+        stageId: 'Experiment',
         status: 'complete',
         verdict: 'REPLAY_CAPTURED',
+        verdictLabel: vLabels.REPLAY_CAPTURED || 'REPLAY_CAPTURED',
         transition: 'ALIGNED -> EXPERIMENT_RECORDED',
-        accessible: 'The smallest reversible test runs in an isolated sandbox against the current baseline on the exact candidate revision.',
-        technical: 'Isolated 3-trial replay on ' + scenario.evaluatedRevision + ' vs baseline. Sandbox state discarded after receipt capture.',
+        accessible: st.experiment.accessibleRun,
+        technical: fmt(st.experiment.technicalRun, { revision: scenario.evaluatedRevision }),
         joker: null,
         artifact: {
           type: 'experiment_card',
@@ -237,28 +284,29 @@
     if (alignBlocked) {
       steps.push({
         index: 5,
-        stage: 'Evaluate',
+        stage: stages[5],
+        stageId: 'Evaluate',
         status: 'bypassed',
         verdict: 'SKIPPED',
+        verdictLabel: vLabels.SKIPPED || 'SKIPPED',
         transition: 'EXPERIMENT_SKIPPED -> EVALUATE_SKIPPED',
-        accessible: 'Skipped because no experiment was authorized.',
-        technical: 'No evaluation receipt generated.',
+        accessible: st.evaluate.accessibleSkipped,
+        technical: st.evaluate.technicalSkipped,
         joker: null,
         artifact: { type: 'evaluation_result', status: 'skipped' }
       });
     } else {
+      var evalVerdict = evalBlocked ? 'BLOCKED_INSUFFICIENT_EVIDENCE' : 'EVAL_PASS';
       steps.push({
         index: 5,
-        stage: 'Evaluate',
+        stage: stages[5],
+        stageId: 'Evaluate',
         status: evalBlocked ? 'blocked' : 'complete',
-        verdict: evalBlocked ? 'BLOCKED_INSUFFICIENT_EVIDENCE' : 'EVAL_PASS',
+        verdict: evalVerdict,
+        verdictLabel: vLabels[evalVerdict] || evalVerdict,
         transition: evalBlocked ? 'EXPERIMENT_RECORDED -> REJECTED_AT_EVALUATE' : 'EXPERIMENT_RECORDED -> EVALUATED_PASS',
-        accessible: evalBlocked
-          ? 'Blocked: replay results are noisy or fail the pass bar (1/3 passed, 2/3 inconclusive). The Evaluate gate refuses promotion.'
-          : 'Passed: blind/replay evaluation meets all declared criteria (3/3 passed, within latency bound).',
-        technical: evalBlocked
-          ? 'Evaluation gate FAILED: pass_rate=1/3 < required(3/3). Candidate marked rejected; promotion token withheld.'
-          : 'Evaluation gate PASSED: pass_rate=3/3, delta_retry=-42%, regression=0.',
+        accessible: evalBlocked ? st.evaluate.accessibleBlocked : st.evaluate.accessiblePass,
+        technical: evalBlocked ? st.evaluate.technicalBlocked : st.evaluate.technicalPass,
         joker: null,
         artifact: {
           type: 'evaluation_result',
@@ -272,12 +320,14 @@
     if (alignBlocked || evalBlocked) {
       steps.push({
         index: 6,
-        stage: 'Promote',
+        stage: stages[6],
+        stageId: 'Promote',
         status: 'blocked',
         verdict: 'NO_PROMOTION',
+        verdictLabel: vLabels.NO_PROMOTION || 'NO_PROMOTION',
         transition: (alignBlocked ? 'EVALUATE_SKIPPED' : 'REJECTED_AT_EVALUATE') + ' -> PROMOTION_DENIED',
-        accessible: 'No change is promoted. Because an earlier gate blocked the candidate, no authorization token is issued and the live system remains untouched.',
-        technical: 'Promotion controller: no token minted; active revision unchanged.',
+        accessible: st.promote.accessibleBlockedEarlier,
+        technical: st.promote.technicalBlockedEarlier,
         joker: null,
         artifact: {
           type: 'promotion_receipt',
@@ -288,12 +338,14 @@
     } else if (promoteBlocked) {
       steps.push({
         index: 6,
-        stage: 'Promote',
+        stage: stages[6],
+        stageId: 'Promote',
         status: 'blocked',
         verdict: 'BLOCKED_STALE_REVISION',
+        verdictLabel: vLabels.BLOCKED_STALE_REVISION || 'BLOCKED_STALE_REVISION',
         transition: 'EVALUATED_PASS -> REJECTED_STALE_REVISION',
-        accessible: 'Blocked: the workspace changed after evaluation, so the one-time token no longer matches the evaluated revision. Re-evaluation is required.',
-        technical: 'Token revision ' + scenario.evaluatedRevision + ' != current HEAD rev-stale99. One-time authorization rejected.',
+        accessible: st.promote.accessibleStale,
+        technical: fmt(st.promote.technicalStale, { revision: scenario.evaluatedRevision }),
         joker: null,
         artifact: {
           type: 'promotion_receipt',
@@ -306,12 +358,14 @@
     } else {
       steps.push({
         index: 6,
-        stage: 'Promote',
+        stage: stages[6],
+        stageId: 'Promote',
         status: 'complete',
         verdict: 'PROMOTED_CANARY',
+        verdictLabel: vLabels.PROMOTED_CANARY || 'PROMOTED_CANARY',
         transition: 'EVALUATED_PASS -> PROMOTED_CANARY',
-        accessible: 'Promoted to canary: the one-time token matches the exact evaluated revision, so the change is applied with rollback armed.',
-        technical: 'One-time token tok-8b2c4e1-01 verified against ' + scenario.evaluatedRevision + '. Applied to canary slot; token consumed.',
+        accessible: st.promote.accessiblePromoted,
+        technical: fmt(st.promote.technicalPromoted, { revision: scenario.evaluatedRevision }),
         joker: null,
         artifact: {
           type: 'promotion_receipt',
@@ -324,18 +378,17 @@
 
     // 8. Learn
     var promoted = !alignBlocked && !evalBlocked && !promoteBlocked;
+    var learnVerdict = promoted ? 'CANARY_MONITORED' : 'LESSON_RECORDED';
     steps.push({
       index: 7,
-      stage: 'Learn',
+      stage: stages[7],
+      stageId: 'Learn',
       status: 'complete',
-      verdict: promoted ? 'CANARY_MONITORED' : 'LESSON_RECORDED',
+      verdict: learnVerdict,
+      verdictLabel: vLabels[learnVerdict] || learnVerdict,
       transition: (promoted ? 'PROMOTED_CANARY' : 'PROMOTION_DENIED') + ' -> AUDIT_COMPLETE',
-      accessible: promoted
-        ? 'The outcome and canary baseline are logged in the audit trail. If a regression appears later, canary rollback restores the prior state automatically.'
-        : 'Even though the candidate was blocked, the failure reason and evidence are recorded so the agent does not repeat the same dead-end proposal.',
-      technical: promoted
-        ? 'Audit trail written; canary health monitor active; rollback_snapshot=retained.'
-        : 'Negative-result lesson recorded; exclusion/failure fingerprint persisted (allowlisted metadata only).',
+      accessible: promoted ? st.learn.accessiblePromoted : st.learn.accessibleBlocked,
+      technical: promoted ? st.learn.technicalPromoted : st.learn.technicalBlocked,
       joker: null,
       artifact: {
         type: 'audit_trail',
@@ -345,6 +398,7 @@
     });
 
     return {
+      lang: code,
       scenario: scenario,
       overrides: opts,
       finalOutcome: promoted ? 'PROMOTED_CANARY' : (alignBlocked ? 'BLOCKED_PROTECTED' : (evalBlocked ? 'BLOCKED_EVIDENCE' : 'BLOCKED_REVISION')),
@@ -352,22 +406,30 @@
     };
   }
 
-  function buildRoutineTrace(scenario, opts) {
+  function buildRoutineTrace(scenario, opts, loc) {
+    var stages = loc.stageNames || STAGE_ORDER;
+    var vLabels = loc.verdictLabels || {};
+    var rt = loc.steps.routine;
+    var jk = loc.joker;
+
     var steps = [
       {
         index: 0,
-        stage: 'Observe',
+        stage: stages[0],
+        stageId: 'Observe',
         status: 'complete',
         verdict: 'NO_ANOMALY',
+        verdictLabel: vLabels.NO_ANOMALY || 'NO_ANOMALY',
         transition: 'IDLE -> OBSERVE_ROUTINE',
-        accessible: 'A normal single-pass task completes without repeated failures or anomalies. Tactical Joker stays silent.',
-        technical: 'Observer hook records allowlisted metadata: failure_count=0, stalls=0. Joker inactive.',
+        accessible: rt.observeAccessible,
+        technical: rt.observeTechnical,
         joker: {
           active: false,
-          beat: '0 / 2 (inactive)',
-          level: 'None',
-          phase: 'Silent observational mode',
+          beat: jk.beat0,
+          level: jk.levelNone,
+          phase: jk.phaseSilent,
           verdict: 'NONE',
+          verdictLabel: vLabels.NONE || 'NONE',
           exclusions: []
         },
         artifact: {
@@ -378,12 +440,14 @@
       },
       {
         index: 1,
-        stage: 'Trigger',
+        stage: stages[1],
+        stageId: 'Trigger',
         status: 'complete',
         verdict: 'BYPASS_ROUTINE',
+        verdictLabel: vLabels.BYPASS_ROUTINE || 'BYPASS_ROUTINE',
         transition: 'OBSERVE_ROUTINE -> BYPASS_EXIT',
-        accessible: 'Routine work exits here. ESRA is selective, not constant: simple tasks proceed without opening a full improvement cycle.',
-        technical: 'Trigger policy: learning_value < threshold; routine_bypass=true. Strategic cycle not started.',
+        accessible: rt.triggerAccessible,
+        technical: rt.triggerTechnical,
         joker: null,
         artifact: {
           type: 'trigger_decision',
@@ -396,12 +460,14 @@
     for (var i = 2; i < STAGE_ORDER.length; i++) {
       steps.push({
         index: i,
-        stage: STAGE_ORDER[i],
+        stage: stages[i],
+        stageId: STAGE_ORDER[i],
         status: 'bypassed',
         verdict: 'BYPASSED',
+        verdictLabel: vLabels.BYPASSED || 'BYPASSED',
         transition: 'BYPASS_EXIT -> ' + STAGE_ORDER[i].toUpperCase() + '_BYPASSED',
-        accessible: 'Bypassed for routine work: no hypothesis, experiment, or promotion is needed.',
-        technical: 'Stage ' + STAGE_ORDER[i] + ' not invoked under routine bypass.',
+        accessible: rt.bypassAccessible,
+        technical: fmt(rt.bypassTechnical, { stage: stages[i] }),
         joker: null,
         artifact: { type: 'bypass_marker', stage: STAGE_ORDER[i] }
       });
@@ -417,7 +483,9 @@
 
   return {
     STAGE_ORDER: STAGE_ORDER,
-    SCENARIOS: SCENARIOS,
+    SCENARIOS: getScenarios('en'),
+    getScenarios: getScenarios,
+    getLocale: getLocale,
     normalizeOverrides: normalizeOverrides,
     computeTrace: computeTrace
   };

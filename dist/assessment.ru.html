@@ -4,47 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ESRA · Навигатор интеграции</title>
-  <meta name="description" content="Спланируйте интеграцию ESRA с опорой на источники для вашей платформы, режима и подтверждённых проверок. Только локально в браузере.">
+  <meta name="description" content="Спланируйте интеграцию ESRA с опорой на первоисточники для вашего хоста, режима работы и подтверждённых контролей. Локально в браузере.">
   <meta name="theme-color" content="#fdf9f0">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rrpauls.github.io/esra-website/assessment.ru.html">
+  <meta property="og:title" content="ESRA · Навигатор интеграции">
+  <meta property="og:description" content="Спланируйте интеграцию ESRA с опорой на первоисточники для вашего хоста, режима работы и подтверждённых контролей. Локально в браузере.">
   <link rel="canonical" href="https://rrpauls.github.io/esra-website/assessment.ru.html">
   <link rel="alternate" hreflang="en" href="https://rrpauls.github.io/esra-website/assessment.html">
   <link rel="alternate" hreflang="ru" href="https://rrpauls.github.io/esra-website/assessment.ru.html">
   <link rel="alternate" hreflang="lv" href="https://rrpauls.github.io/esra-website/assessment.lv.html">
   <link rel="alternate" hreflang="x-default" href="https://rrpauls.github.io/esra-website/assessment.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="broadsheet.css">
 </head>
 <body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
   <header class="shell">
     <div class="dateline">
       <span>Открытая спецификация · Apache-2.0</span>
       <span>Navigator://ESRA/1.2</span>
       <span>Планировщик в браузере</span>
     </div>
-    <nav aria-label="Основная навигация">
-      <a class="brand" href="index.ru.html">
-        <img class="brand-logo" src="assets/logo-sign.svg" alt="" width="42" height="42">
+    <nav class="site-nav" aria-label="Основная">
+      <a class="brand" href="index.ru.html" aria-label="Главная страница ESRA">
+        <img class="brand-logo" src="assets/logo-sign.svg" alt="" width="40" height="40">
         <span><span class="brand-name">ESRA</span><small>Эволюционная саморекурсивная архитектура</small></span>
       </a>
-      <div class="nav-links">
-        <a href="index.ru.html#architecture">Архитектура</a>
-        <a href="index.ru.html#cycle">Цикл</a>
-        <a href="index.ru.html#playground">Демонстрация</a>
-        <a href="index.ru.html#discipline">Дисциплина</a>
-        <a href="assessment.ru.html" aria-current="page">Навигатор</a>
-        <a class="nav-cta" href="https://github.com/rrpauls/esra">Посмотреть на GitHub ↗</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="index.ru.html#architecture">Архитектура</a>
+          <a href="index.ru.html#cycle">Цикл</a>
+          <a href="index.ru.html#playground">Симулятор</a>
+          <a href="index.ru.html#discipline">Дисциплина</a>
+          <a href="index.ru.html#evidence">Подтверждения</a>
+          <a href="assessment.ru.html" aria-current="page">Навигатор</a>
+          <a class="nav-cta github-link" href="https://github.com/rrpauls/esra" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.28 5.68.42.36.79 1.06.79 2.14v3.26c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg><span>Открыть на <span class="nowrap-tail">GitHub&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></span></a>
+        </div>
+        <nav class="language-switcher" aria-label="Язык">
+          <a href="assessment.html" hreflang="en" lang="en">EN</a>
+          <a href="assessment.ru.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
+          <a href="assessment.lv.html" hreflang="lv" lang="lv">LV</a>
+        </nav>
       </div>
     </nav>
   </header>
 
-  <main class="shell">
+  <main id="main" class="shell">
     <section class="assessment-intro">
       <div class="eyebrow">Навигатор интеграции ESRA</div>
-      <h1>Спланируйте настройку хоста на основе исходной документации.</h1>
-      <p class="lede">Выберите среду, предполагаемый режим работы и имеющиеся подтверждения проверок. Ручное управление — допустимый и безопасный выбор, не уступающий другим по определению. Самооценка не подтверждает соответствие требованиям, наличие разрешений или готовность к автономной работе; обязательные проверки нельзя заменить средним баллом. Все данные остаются в вашем браузере.</p>
+      <h1>Спланируйте настройку хоста по первоисточникам.</h1>
+      <p class="lede">Выберите хост-среду, предполагаемый режим работы и текущие подтверждения контролей. Ручное управление — допустимый и безопасный выбор, не уступающий другим по определению. Самооценка не подтверждает соответствие требованиям, наличие разрешений или готовность к автономной работе, а обязательные барьеры нельзя усреднить. Все вводимые данные и результаты остаются локально в вашем браузере.</p>
     </section>
 
     <div class="assessment-grid">
@@ -56,14 +73,14 @@
             <h2>01 Хост / среда</h2>
             <span class="label" id="hostHooksLabel">хуки: зависят от среды выполнения</span>
           </div>
-          <p class="sim-prose">Выберите хост и версию реализации для запуска навыков или хуков ESRA. При смене хоста, режима или версии доказательства хранятся отдельно для каждой области.</p>
+          <p class="sim-prose">Выберите целевой хост и ревизию реализации, где будут запускаться навыки или хуки ESRA. При смене хоста, режима или ревизии подтверждения изолируются по каждой области.</p>
           <div class="scope-grid">
             <div>
-              <label class="label" for="hostSelect" style="display:block;margin-bottom:8px">Целевой хост</label>
+              <label class="label field-label" for="hostSelect">Целевой хост</label>
               <select id="hostSelect" class="nav-select"></select>
             </div>
             <div>
-              <label class="label" for="revisionInput" style="display:block;margin-bottom:8px">Версия реализации (определяет область доказательств)</label>
+              <label class="label field-label" for="revisionInput">Ревизия реализации (определяет область подтверждений)</label>
               <input id="revisionInput" class="nav-input" type="text" value="1044a61" placeholder="напр. 1044a61" autocomplete="off" spellcheck="false">
             </div>
           </div>
@@ -75,16 +92,16 @@
             <h2>02 Предполагаемый режим работы</h2>
             <span class="label" id="modeSupportLabel">Поддерживается</span>
           </div>
-          <p class="sim-prose">Выберите желаемый уровень автоматизации. Начните с ручного режима или наблюдения, прежде чем включать Tactical Joker или автономные циклы.</p>
+          <p class="sim-prose">Выберите желаемый уровень автоматизации. Начните с ручного режима или наблюдения, прежде чем переходить к тактическому Joker или автономным циклам.</p>
           <div class="mode-list" id="modeList" role="radiogroup" aria-label="Предполагаемый режим работы"></div>
         </section>
 
-        <section class="nav-block" style="border-bottom:0">
+        <section class="nav-block">
           <div class="criterion-head">
-            <h2>03 Текущие проверки и доказательства</h2>
+            <h2>03 Текущие контроли и подтверждения</h2>
             <span class="label" id="verifiedSummary">Обязательных проверок: 0</span>
           </div>
-          <p class="sim-prose">Для каждой проверки укажите: подтверждена, частично подтверждена, отсутствует, неизвестно или неприменима. Последний вариант допустим только для необязательных проверок и не отменяет обязательные. Доказательства сохраняются отдельно для каждого хоста, режима и версии.</p>
+          <p class="sim-prose">Отметьте каждый контроль как «Подтверждено», «Частично», «Отсутствует», «Неизвестно» или «Неприменимо». Последний вариант допустим только для необязательных контролей и никогда не отменяет обязательный барьер. Свидетельства изолированы по хосту, режиму и ревизии.</p>
           <div id="controlsList"></div>
         </section>
       </form>
@@ -94,19 +111,19 @@
           <span>План интеграции</span>
           <span id="ledgerMeta">Обязательных проверок: 0</span>
         </div>
-        <p class="label" style="margin-top:14px">Режим и результат проверок</p>
+        <p class="label ledger-kicker">Режим и итог по барьерам</p>
         <div class="verdict-box" id="verdictBox">
-          <h2 id="verdictLabel" aria-live="polite" style="margin:0 0 8px;font-size:1.35rem">Ручной / выборочный режим готов</h2>
-          <p id="verdictDetail" style="margin:0"></p>
+          <h2 id="verdictLabel" aria-live="polite" class="verdict-title">Ручной / выборочный режим готов</h2>
+          <p id="verdictDetail" class="verdict-detail"></p>
         </div>
 
-        <h3 id="stepsHeading" style="margin-top:20px">Шаги интеграции</h3>
+        <h3 id="stepsHeading">Шаги интеграции</h3>
         <ol id="stepsList"></ol>
 
-        <h3 style="margin-top:20px">Обязательные ограничения и примечания</h3>
+        <h3>Обязательные блокеры и примечания</h3>
         <ul id="blockersList"></ul>
 
-        <h3 style="margin-top:20px">Необходимые доказательства и документы</h3>
+        <h3>Необходимые артефакты и документы</h3>
         <ul class="ledger-links" id="docsList"></ul>
 
         <div class="ledger-actions">
@@ -122,16 +139,26 @@
 
   <footer class="shell">
     <span>ESRA · Эволюционная саморекурсивная архитектура</span>
-    <span>Открытый исходный код под Apache-2.0</span>
+    <span class="footer-meta">
+      <span>Открытый исходный код под Apache-2.0</span>
+      <a class="footer-author" href="https://rrpauls.github.io/index.ru.html" target="_blank" rel="noopener noreferrer"><span class="nowrap-tail">Roberts Pauls&nbsp;<span class="arrow" aria-hidden="true">↗</span></span></a>
+    </span>
   </footer>
 
-  <script src="navigator.js"></script>
   <script src="translations.js"></script>
   <script src="language.js"></script>
+  <script src="navigator.js"></script>
   <script>
     (function () {
       const api = window.EsraNavigator;
       if (!api) return;
+      const lang = window.ESRA_I18N ? window.ESRA_I18N.getLang() : 'ru';
+      const fmt = window.ESRA_I18N ? window.ESRA_I18N.format : (s => s);
+      const loc = api.getLocale(lang);
+      const hosts = api.getHosts(lang);
+      const modes = api.getModes(lang);
+      const controls = api.getControls(lang);
+
       const get = id => document.getElementById(id);
       const hostSelect = get('hostSelect');
       const revisionInput = get('revisionInput');
@@ -145,7 +172,7 @@
 
       function defaultControlStates() {
         const next = {};
-        api.CONTROLS.forEach(c => { next[c.id] = 'unknown'; });
+        controls.forEach(c => { next[c.id] = 'unknown'; });
         return next;
       }
 
@@ -159,7 +186,7 @@
       }
 
       function syncControlRadios() {
-        api.CONTROLS.forEach(c => {
+        controls.forEach(c => {
           const val = controlStates[c.id] || 'unknown';
           const radio = controlsList.querySelector('input[name="ctrl-' + c.id + '"][value="' + val + '"]');
           if (radio) radio.checked = true;
@@ -183,17 +210,17 @@
 
       controlStates = defaultControlStates();
 
-      Object.keys(api.HOSTS).forEach(id => {
+      Object.keys(hosts).forEach(id => {
         const opt = document.createElement('option');
         opt.value = id;
-        opt.textContent = api.HOSTS[id].name;
+        opt.textContent = hosts[id].name;
         hostSelect.append(opt);
       });
 
       activeScopeKey = getScopeKey();
 
-      Object.keys(api.MODES).forEach(id => {
-        const m = api.MODES[id];
+      Object.keys(modes).forEach(id => {
+        const m = modes[id];
         const label = document.createElement('label');
         label.className = 'mode-card';
         const radio = document.createElement('input');
@@ -213,15 +240,7 @@
         modeList.append(label);
       });
 
-      const stateLabels = {
-        verified: 'Verified',
-        partial: 'Partial',
-        missing: 'Missing',
-        unknown: 'Unknown',
-        not_applicable: 'N/A'
-      };
-
-      api.CONTROLS.forEach(c => {
+      controls.forEach(c => {
         const card = document.createElement('div');
         card.className = 'control-card';
         const head = document.createElement('div');
@@ -254,7 +273,7 @@
             render();
           });
           const span = document.createElement('span');
-          span.textContent = stateLabels[st];
+          span.textContent = loc.stateLabels[st];
           lbl.append(radio, span);
           pills.append(lbl);
         });
@@ -263,24 +282,51 @@
         controlsList.append(card);
       });
 
+      function renderHostMeta(result) {
+        const metaEl = get('hostMeta');
+        const labels = loc.ui.metaLabels;
+        const rows = [
+          [labels.scope, result.scope.key],
+          [labels.support, result.mode.id + ' · ' + result.modeSupportDisplay],
+          [labels.verified, result.host.verification],
+          [labels.caveat, result.host.caveats]
+        ];
+        const dl = document.createElement('dl');
+        dl.className = 'host-meta-list';
+        rows.forEach(([k, v]) => {
+          const row = document.createElement('div');
+          row.className = 'host-meta-row';
+          const dt = document.createElement('dt');
+          dt.textContent = k;
+          const dd = document.createElement('dd');
+          dd.textContent = v;
+          row.append(dt, dd);
+          dl.append(row);
+        });
+        metaEl.replaceChildren(dl);
+      }
+
       function render() {
         const result = api.evaluateIntegration({
           host: hostSelect.value,
           mode: selectedMode,
           revision: currentRevision(),
-          controls: controlStates
+          controls: controlStates,
+          lang: lang
         });
 
-        get('hostHooksLabel').textContent = 'hooks: ' + result.host.hooks;
-        get('hostMeta').textContent = 'Scope: ' + result.scope.key + ' · Support (' + result.mode.id + '): ' + result.modeSupportStatus + '. Verified status: ' + result.host.verification + ' Caveat: ' + result.host.caveats;
-        get('modeSupportLabel').textContent = result.modeSupported ? 'Supported (' + result.modeSupportStatus + ')' : 'Unsupported on host';
+        get('hostHooksLabel').textContent = loc.ui.hooksPrefix + result.host.hooksLabel;
+        renderHostMeta(result);
+        get('modeSupportLabel').textContent = result.modeSupported
+          ? fmt(loc.ui.supportedPrefix, { status: result.modeSupportDisplay })
+          : loc.ui.unsupportedLabel;
         get('verifiedSummary').textContent = result.applicableSummary;
         get('ledgerMeta').textContent = result.applicableSummary;
 
-        api.CONTROLS.forEach(c => {
+        controls.forEach(c => {
           const badge = controlReqBadges[c.id];
           const isReq = result.applicability[c.id] === 'required';
-          badge.textContent = isReq ? 'Required for mode' : 'Optional / N/A allowed';
+          badge.textContent = isReq ? loc.ui.requiredBadge : loc.ui.optionalBadge;
           badge.className = 'control-req' + (isReq ? ' required' : '');
         });
 
@@ -293,7 +339,7 @@
         get('verdictLabel').textContent = result.verdict.label;
         get('verdictDetail').textContent = result.verdict.detail;
 
-        get('stepsHeading').textContent = result.modeSupported ? 'Integration steps' : 'Safe alternative steps';
+        get('stepsHeading').textContent = result.modeSupported ? loc.ui.stepsHeadingSupported : loc.ui.stepsHeadingUnsupported;
         const stepsEl = get('stepsList');
         stepsEl.replaceChildren();
         result.steps.forEach(step => {
@@ -306,24 +352,22 @@
         blockersEl.replaceChildren();
         if (result.blockers.length === 0 && result.warnings.length === 0 && result.optionalImprovements.length === 0) {
           const li = document.createElement('li');
-          li.textContent = result.mode.id === 'manual'
-            ? 'No required control gates for Manual / selective mode. Independent host verification applies only if you opt into tactical or autonomous modes.'
-            : 'No mandatory blockers flagged for this scope. Independent host verification remains required.';
+          li.textContent = result.mode.id === 'manual' ? loc.ui.noBlockersManual : loc.ui.noBlockersScoped;
           blockersEl.append(li);
         } else {
           result.blockers.forEach(b => {
             const li = document.createElement('li');
-            li.textContent = '[Blocker · ' + b.state.toUpperCase() + '] ' + b.title + ': ' + b.action;
+            li.textContent = '[' + loc.ui.prefixBlocker + ' · ' + b.stateLabel + '] ' + b.title + ': ' + b.action;
             blockersEl.append(li);
           });
           result.warnings.forEach(w => {
             const li = document.createElement('li');
-            li.textContent = '[Advisory · ' + w.state.toUpperCase() + '] ' + w.title + ': ' + w.action;
+            li.textContent = '[' + loc.ui.prefixAdvisory + ' · ' + w.stateLabel + '] ' + w.title + ': ' + w.action;
             blockersEl.append(li);
           });
           result.optionalImprovements.forEach(o => {
             const li = document.createElement('li');
-            li.textContent = '[Optional · ' + o.state.toUpperCase() + '] ' + o.title + ': ' + o.action;
+            li.textContent = '[' + loc.ui.prefixOptional + ' · ' + o.stateLabel + '] ' + o.title + ': ' + o.action;
             blockersEl.append(li);
           });
         }
@@ -335,16 +379,13 @@
           const a = document.createElement('a');
           a.href = doc.url;
           a.target = '_blank';
-          a.rel = 'noreferrer';
+          a.rel = 'noopener noreferrer';
           a.textContent = doc.label + ' ↗';
           li.append(a);
           docsEl.append(li);
         });
 
-        get('briefPreview').dataset.sourceMarkdown = result.markdownBrief;
-        get('briefPreview').value = window.ESRA_I18N
-          ? window.ESRA_I18N.translateMarkdown(result.markdownBrief)
-          : result.markdownBrief;
+        get('briefPreview').value = result.markdownBrief;
         get('briefPreview').hidden = true;
         get('navFeedback').textContent = '';
       }
@@ -355,12 +396,12 @@
       get('copyBrief').addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(get('briefPreview').value);
-          get('navFeedback').textContent = 'Markdown brief copied to clipboard.';
+          get('navFeedback').textContent = loc.ui.clipboardCopied;
         } catch {
           get('briefPreview').hidden = false;
           get('briefPreview').focus();
           get('briefPreview').select();
-          get('navFeedback').textContent = 'Clipboard unavailable. Copy the selected brief manually.';
+          get('navFeedback').textContent = loc.ui.clipboardUnavailable;
         }
       });
 
@@ -374,7 +415,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        get('navFeedback').textContent = 'Downloaded Markdown brief locally.';
+        get('navFeedback').textContent = loc.ui.downloadedBrief;
       });
 
       get('resetNav').addEventListener('click', () => {
@@ -388,13 +429,6 @@
         controlStates = defaultControlStates();
         syncControlRadios();
         render();
-      });
-
-      window.addEventListener('esra:languagechange', event => {
-        const brief = get('briefPreview');
-        if (brief.dataset.sourceMarkdown && window.ESRA_I18N) {
-          brief.value = window.ESRA_I18N.translateMarkdown(brief.dataset.sourceMarkdown);
-        }
       });
 
       render();
