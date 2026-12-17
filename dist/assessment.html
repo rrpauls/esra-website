@@ -103,7 +103,8 @@
             <h2>03 Readiness prerequisites</h2>
             <span class="label" id="verifiedSummary">0 required prerequisites</span>
           </div>
-          <p class="sim-prose">Mark each applicable prerequisite as Ready, In progress, or Not yet. This browser check is a planning aid and never replaces independent host verification.</p>
+          <p class="sim-prose" id="prereqPrompt">Mark each applicable prerequisite as Ready, In progress, or Not yet.</p>
+          <p class="sim-prose">This browser check is a planning aid and never replaces independent host verification.</p>
           <p class="prereq-note" id="prereqNote" hidden></p>
           <div id="controlsList"></div>
         </section>
@@ -167,6 +168,7 @@
       const modeList = get('modeList');
       const controlsList = get('controlsList');
       const prereqNote = get('prereqNote');
+      const prereqPrompt = get('prereqPrompt');
 
       let selectedMode = 'manual';
       let controlStates = {};
@@ -333,16 +335,19 @@
         get('ledgerMeta').textContent = result.applicableSummary;
 
         if (selectedMode === 'manual') {
+          prereqPrompt.hidden = true;
           prereqNote.hidden = false;
           prereqNote.className = 'prereq-note';
           prereqNote.textContent = loc.ui.manualPrereqNote;
           controlsList.hidden = true;
         } else if (!result.modeSupported) {
+          prereqPrompt.hidden = true;
           prereqNote.hidden = false;
           prereqNote.className = 'prereq-note unsupported';
           prereqNote.textContent = loc.ui.unsupportedPrereqNote;
           controlsList.hidden = true;
         } else {
+          prereqPrompt.hidden = false;
           prereqNote.hidden = true;
           controlsList.hidden = false;
           controls.forEach(c => {
