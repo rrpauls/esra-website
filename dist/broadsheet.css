@@ -87,7 +87,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   padding: 18px 0;
   border-bottom: 3px double var(--ink);
 }
@@ -101,14 +101,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px 18px;
+  gap: 10px 12px;
 }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 18px;
+  gap: 10px 13px;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -137,13 +137,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .button.primary, .nav-cta:hover, .button:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .button.primary:hover { background: var(--muted); }
 .button .arrow, .nav-cta .arrow { flex-shrink: 0; }
+.nav-cta { padding: 9px 12px; font-size: 0.72rem; white-space: nowrap; }
 .github-link svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 
 .nav-controls {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 .language-switcher {
   display: inline-flex;
@@ -507,6 +508,16 @@ footer {
   justify-self: start;
   align-self: start;
   accent-color: var(--ink);
+}
+:root[data-theme="dark"] .mode-card:has(input:checked) input[type="radio"] {
+  color-scheme: light;
+  accent-color: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mode-card:has(input:checked) input[type="radio"] {
+    color-scheme: light;
+    accent-color: var(--paper);
+  }
 }
 
 .control-card { border: 1px solid var(--line); padding: 14px; margin-top: 12px; background: var(--panel); }
