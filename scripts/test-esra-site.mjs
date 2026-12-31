@@ -51,6 +51,17 @@ export function runEsraSiteTests() {
   assert.equal(routineTrace.steps[0].joker.active, false);
   count++;
 
+  // 5b: routine bypass overrides are not applicable and never change the deterministic outcome
+  const routineWithOverrides = playground.computeTrace('routine', {
+    targetProtected: true,
+    insufficientEvidence: true,
+    staleRevision: true,
+    humanApproved: true
+  });
+  assert.equal(routineWithOverrides.finalOutcome, 'BYPASS_ROUTINE');
+  assert.deepEqual(routineWithOverrides.steps.map(step => step.verdict), routineTrace.steps.map(step => step.verdict));
+  count++;
+
   // 6. Navigator: web-only host rejects autonomous mode
   const webAuto = navigator.evaluateIntegration({
     host: 'web-only',
